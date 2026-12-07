@@ -27,7 +27,7 @@ X("cc-04",
   "scale[ISOLATION, TOKEN COST]: Isolation keeps exploration noise out of the orchestrator's context. It costs more tokens and loses detail that the summary drops.",
   "scale[ONE AGENT, MULTI-AGENT]: Start with one agent. Move to multi-agent only for parallelizable work or when context pollution measurably hurts quality.")
 X("cc-05",
-  "states[AGENT, THRESHOLD, HUMAN]: Escalation triggers must be explicit: low confidence, policy boundary, repeated failure, user request or high-impact action.",
+  "states[AGENT, THRESHOLD, HUMAN]: Escalation triggers must be explicit: a policy gap, repeated failure, a user request or a high-impact action. Self-reported confidence is poorly calibrated, so it never triggers alone.",
   "lock[REFUND TOOL, APPROVAL GATE]: Enforce high-impact actions in code with an approval gate. A system prompt instruction is guidance, not a control.",
   "flow[AGENT, HUMAN, HANDOFF]: A handoff carries goal, actions taken, current state and the open question. A good handoff means the human never re-reads the transcript.")
 X("cc-06",

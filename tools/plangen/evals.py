@@ -17,6 +17,8 @@ Checks (ERROR blocks the build, WARN is reported):
   quiz       4 choices max/2 min, answer index valid, explanation present
   links      https only; hand-picked links on an allowlist of domains (no random blogs)
   safety     no names from your private blocklist (blocklist.local.txt), no patient-data words
+  exam       certification lines: every exam-guide objective in blueprint.py is taught by a learn quest,
+             every learn quest has written questions, practice/mock quests are filled, answer slots are not biased
 """
 
 import glob, json, os, random, re, sys, urllib.request
@@ -74,8 +76,9 @@ def check_topic(r, goal, t):
     for f in ["id", "title", "depth", "outcome", "keyPoints", "terms", "build"]:
         if not t.get(f):
             r.err(tid, f"missing field '{f}'")
-    if not 2 <= len(t.get("keyPoints", [])) <= 4 and t.get("kind") not in TEMPLATE_KINDS:
-        r.warn(tid, f"{len(t.get('keyPoints', []))} key points (want 2-4)")
+    kp_max = 5 if t.get("depth") == "deep" else 4
+    if not 2 <= len(t.get("keyPoints", [])) <= kp_max and t.get("kind") not in TEMPLATE_KINDS:
+        r.warn(tid, f"{len(t.get('keyPoints', []))} key points (want 2-{kp_max})")
     if t.get("depth") not in ("intro", "working", "deep"):
         r.err(tid, f"bad depth '{t.get('depth')}'")
 
@@ -135,6 +138,8 @@ def check_topic(r, goal, t):
             r.err(tid, "quiz answer index out of range")
         if not q.get("why"):
             r.err(tid, "quiz answer has no explanation")
+        if len({c.strip().lower() for c in ch}) != len(ch):
+            r.err(tid, f"quiz has duplicate choices: {q.get('q', '')[:60]}")
 
     # links
     for l in t.get("learn") or []:
@@ -175,6 +180,48 @@ def check_schedule(r, plans):
         missing = [(w, d) for w in range(1, weeks + 1) for d in range(1, 8) if (w, d) not in grid]
         if missing:
             r.err("schedule", f"{len(missing)} empty days, first {missing[:3]}")
+
+
+def topic_text(t):
+    parts = [t["title"], t.get("outcome", ""), *t.get("keyPoints", []), *t.get("terms", [])]
+    for q in t.get("questions") or []:
+        parts += [q["q"], *q["choices"], q["why"]]
+    for st in t.get("explain") or []:
+        parts += st.get("text", [])
+    return "\n".join(parts)
+
+
+def check_exam(r, plans):
+    sys.path.insert(0, os.path.dirname(__file__))
+    from blueprint import BLUEPRINTS
+    for g in plans:
+        bp = BLUEPRINTS.get(g["id"])
+        if not bp:
+            continue
+        topics = [d["topic"] for w in g["weeks"] for d in w["days"]]
+        learn = [t for t in topics if t.get("kind") in ("learn", "lab")]
+        texts = [topic_text(t) for t in learn]
+        covered = total = 0
+        for dom, objs in bp.items():
+            for name, pats in objs.items():
+                total += 1
+                if any(re.search(p, tx) for tx in texts for p in pats):
+                    covered += 1
+                else:
+                    r.err(g["id"], f"exam objective not taught: [{dom}] {name}")
+        for t in topics:
+            if t.get("kind") == "learn" and not t.get("questions"):
+                r.err(t["id"], "certification learn quest has no written questions")
+            title = t["title"].lower()
+            if (title.startswith(("practice set", "full practice exam", "mock exam")) or "practice set" in title) and len(t.get("questions") or []) < 10:
+                r.err(t["id"], f"practice/mock quest has only {len(t.get('questions') or [])} questions (want 10+)")
+        answers = [q["answer"] for t in topics if t.get("kind") == "learn" for q in t.get("questions") or []]
+        if answers:
+            top = max(answers.count(i) for i in set(answers)) / len(answers)
+            if top > 0.4:
+                r.warn(g["id"], f"{top:.0%} of answers sit in one slot (guessable); shuffle choices")
+        n = len(answers)
+        print(f"EXAM  {g['id']}: {covered}/{total} exam-guide objectives taught · {n} written questions")
 
 
 def check_links_online(r, plans):
@@ -246,6 +293,7 @@ def main():
         plans.append(json.load(open(f)))
     r = Report()
     check_schedule(r, plans)
+    check_exam(r, plans)
     for g in plans:
         for w in g["weeks"]:
             for d in w["days"]:

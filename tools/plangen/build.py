@@ -1,7 +1,8 @@
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import re, urllib.parse
-import content_claude, content_aws, content_other, content_bonus, content_explain_le
+import content_claude, content_aws, content_other, content_bonus, content_explain_le, content_exam
+import copy, hashlib, random
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -109,6 +110,60 @@ def resources(goal_id, t):
 all_ids = {t["id"] for g in GOALS for (_, _, t) in g["items"]}
 for tid in EXPLAIN:
     assert tid in all_ids, f"explanation for unknown topic {tid}"
+# Exam-coverage additions (content_exam.py): key points, depth, extra explanation steps, written questions.
+for tid in list(content_exam.KP_ADD) + list(content_exam.QUIZ) + list(content_exam.EXPLAIN_ADD):
+    assert tid in all_ids, f"content_exam entry for unknown topic {tid}"
+for g in GOALS:
+    for (_, _, t) in g["items"]:
+        t["keyPoints"] = t["keyPoints"] + content_exam.KP_ADD.get(t["id"], [])
+        t["depth"] = content_exam.DEPTH.get(t["id"], t["depth"])
+        t["questions"] = (t.get("questions") or []) + content_exam.QUIZ.get(t["id"], [])
+        if t["id"] in content_exam.EXPLAIN_ADD:
+            EXPLAIN[t["id"]] = EXPLAIN.get(t["id"], []) + [parse_step(r) for r in content_exam.EXPLAIN_ADD[t["id"]]]
+
+def shuffled(qs):
+    """Deterministic choice shuffle per question, so the right answer is not always in the same slot."""
+    out = []
+    for q in qs:
+        q = copy.deepcopy(q)
+        rng = random.Random(hashlib.sha256(q["q"].encode()).hexdigest())
+        order = list(range(len(q["choices"])))
+        rng.shuffle(order)
+        q["answer"] = order.index(q["answer"])
+        q["choices"] = [q["choices"][i] for i in order]
+        out.append(q)
+    return out
+
+def fill_practice(g):
+    """Practice sets and mock exams get real questions from the goal's own learn quests (the checkup trial)."""
+    learn = [(w, t) for (w, _, t) in g["items"] if t.get("kind") == "learn" and t.get("questions")]
+    if not learn:
+        return
+    pool = lambda pred: [q for (w, t) in learn if pred(w) for q in t["questions"]]
+    for (w, _, t) in g["items"]:
+        title, rng = t["title"].lower(), random.Random(t["id"])
+        if t.get("questions") or t.get("kind") not in ("review", "exam", "learn"):
+            continue
+        if title.startswith("practice set: week"):
+            this, past = pool(lambda x: x == w), pool(lambda x: x < w)
+            picks = this + rng.sample(past, min(len(past), max(0, 15 - len(this))))
+        elif "domain 1 practice set" in title:
+            p = pool(lambda x: x < w); picks = rng.sample(p, min(20, len(p)))
+        elif title.startswith(("full practice exam", "mock exam")):
+            p = pool(lambda x: True); picks = rng.sample(p, min(65 if g["id"] == "aws-saa-c03" else 60, len(p)))
+        elif any(k in title for k in ("rapid review", "weak domain", "final light review", "week review")):
+            p = pool(lambda x: x <= w) if "week review" in title else pool(lambda x: True); picks = rng.sample(p, min(20, len(p)))
+        elif False:
+            p = pool(lambda x: True); picks = rng.sample(p, min(20, len(p)))
+        else:
+            continue
+        t["questions"] = copy.deepcopy(picks)
+
+for g in GOALS:
+    fill_practice(g)
+    for (_, _, t) in g["items"]:
+        t["questions"] = shuffled(t.get("questions") or [])
+
 for g in GOALS:
     for (_, _, t) in g["items"]:
         t["explain"] = EXPLAIN.get(t["id"]) or template_explain(t)
