@@ -23,7 +23,9 @@ Sarwesh's public knowledge base and the study plans for the **study-quest** iPho
 | Technical communication | 4-week avg explain score ≥ 8/10 | Sun + daily vocab |
 | Financial literacy | Emergency-fund plan, savings rate tracked, IPS written | Fri |
 
-One session a day, every day: 182 topic cards in total.
+One session a day, every day: 182 scheduled topic cards.
+
+**Bonus quest lines** (not on the calendar, played in order on 3-hour days): System Design (18 quests, Hello Interview style) and System Architecture (16 quests). Plans with `"bonus": true` use `week` as the stage and `weekday` as the order.
 
 ## Weekly grid
 
