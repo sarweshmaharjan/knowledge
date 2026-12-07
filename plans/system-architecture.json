@@ -62,10 +62,10 @@
         "scene": "lock",
         "labels": [
          "DECISION",
-         "CHANGE LATER"
+         "COST OF CHANGE"
         ],
         "text": [
-         "Architecture is the set of decisions that are hard to change later."
+         "Architecture is the set of decisions that are expensive to change."
         ]
        },
        {
@@ -76,7 +76,7 @@
         ],
         "text": [
          "Every decision is a trade-off.",
-         "Write down why you chose it."
+         "Document the reasoning, not only the result."
         ]
        }
       ]
@@ -120,22 +120,23 @@
         "scene": "split",
         "labels": [
          "SYSTEM",
-         "QUALITIES",
-         "QUALITY"
+         "QUALITY ATTRIBUTES",
+         "ATTRIBUTE"
         ],
         "text": [
-         "Quality attributes are how well a system works, like speed and security."
+         "Quality attributes define how well a system works: availability, performance, security, modifiability and cost."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "EVENT",
+         "STIMULUS",
          "RESPONSE",
          "MEASURE"
         ],
         "text": [
-         "Turn each one into a test with a number."
+         "Write each as a scenario with a measurable response.",
+         "Prioritize, because you cannot maximize all."
         ]
        }
       ]
@@ -178,23 +179,23 @@
        {
         "scene": "loop",
         "labels": [
-         "CHANGE",
-         "CHECK",
+         "COMMIT",
+         "FITNESS FUNCTION",
          "PASS"
         ],
         "text": [
-         "A fitness function is an automatic check of your architecture."
+         "A fitness function is an automated check of an architectural characteristic."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "MODULE",
-         "WRONG CALL"
+         "DEPENDENCY RULE",
+         "VIOLATION"
         ],
         "text": [
-         "It runs in CI like a test.",
-         "It stops a bad change early."
+         "Examples are dependency rules, latency budgets and bundle-size limits.",
+         "They run in CI like tests."
         ]
        }
       ]
@@ -243,23 +244,23 @@
        {
         "scene": "layers",
         "labels": [
-         "UI",
-         "LOGIC",
-         "DATA"
+         "MODULE A",
+         "MODULE B",
+         "ONE DEPLOYABLE"
         ],
         "text": [
-         "A monolith is one app that you deploy as one unit."
+         "A modular monolith is one deployable with enforced module boundaries."
         ]
        },
        {
-        "scene": "split",
+        "scene": "scale",
         "labels": [
-         "MONOLITH",
-         "MODULES",
-         "MODULE"
+         "MODULAR MONOLITH",
+         "MICROSERVICES"
         ],
         "text": [
-         "Strong module walls inside it make later changes easy."
+         "Most systems should start here.",
+         "Clean boundaries make later extraction cheap."
         ]
        }
       ]
@@ -307,18 +308,18 @@
          "SERVICE"
         ],
         "text": [
-         "Microservices split a system into small services."
+         "Microservices give independent deployment and scaling, and team autonomy."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "FREEDOM",
-         "COMPLEXITY"
+         "AUTONOMY",
+         "DISTRIBUTION COST"
         ],
         "text": [
-         "Teams deploy alone, but networks fail and data is harder.",
-         "Use them only when you need them."
+         "The cost is network failure, distributed data and operational overhead.",
+         "Conway's law ties boundaries to team structure."
         ]
        }
       ]
@@ -363,23 +364,22 @@
         "scene": "flow",
         "labels": [
          "PRODUCER",
-         "CONSUMER",
-         "EVENT"
+         "BROKER",
+         "CONSUMERS"
         ],
         "text": [
-         "In event-driven systems, a service announces events.",
-         "Others react."
+         "Event-driven systems decouple producers from consumers in time and knowledge."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "LOOSE",
-         "HARD TO TRACE"
+         "DECOUPLING",
+         "VISIBILITY"
         ],
         "text": [
-         "Events decouple services.",
-         "But the flow is harder to see."
+         "Events hide the end-to-end flow.",
+         "Serverless removes servers but adds limits and cold starts."
         ]
        }
       ]
@@ -429,24 +429,24 @@
        {
         "scene": "split",
         "labels": [
-         "BUSINESS",
-         "CONTEXTS",
+         "DOMAIN",
+         "BOUNDED CONTEXTS",
          "CONTEXT"
         ],
         "text": [
-         "A bounded context is one area with one clear language."
+         "A bounded context is a model with one consistent language."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "CONTEXT A",
-         "CONTEXT B",
-         "TRANSLATE"
+         "UPSTREAM",
+         "ACL",
+         "DOWNSTREAM"
         ],
         "text": [
-         "A context map shows how areas talk.",
-         "A translation layer protects each model."
+         "A context map shows relationships.",
+         "An anti-corruption layer protects your model from another context's model."
         ]
        }
       ]
@@ -490,22 +490,22 @@
         "scene": "lock",
         "labels": [
          "OTHER SERVICE",
-         "MY DATA"
+         "OWNED DATA"
         ],
         "text": [
          "Each service owns its data.",
-         "Others ask through its API."
+         "Others access it only through its API or events."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "SHARED TABLE",
-         "OWN DATA"
+         "SHARED DATABASE",
+         "DATA OWNERSHIP"
         ],
         "text": [
-         "Shared tables tie services together.",
-         "Avoid them."
+         "A shared database couples services at the schema level.",
+         "Replicate read-only reference data instead."
         ]
        }
       ]
@@ -554,19 +554,19 @@
          "NEW SERVICE"
         ],
         "text": [
-         "Put a front door before the old system."
+         "The strangler fig routes traffic through a facade and moves one capability at a time."
         ]
        },
        {
         "scene": "states",
         "labels": [
          "OLD",
-         "BOTH",
-         "NEW"
+         "PARALLEL RUN",
+         "CUTOVER"
         ],
         "text": [
-         "Move one feature at a time to the new system.",
-         "Keep both paths until the new one works."
+         "Keep both paths until the new one proves itself.",
+         "Data synchronization is the hardest part."
         ]
        }
       ]
@@ -620,18 +620,19 @@
          "GRPC"
         ],
         "text": [
-         "REST works almost everywhere. gRPC is fast and typed for internal calls."
+         "REST gives broad compatibility. gRPC gives typed, fast internal calls.",
+         "GraphQL gives client-shaped reads."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "OLD CLIENT",
-         "NEW API"
+         "CONSUMER",
+         "BREAKING CHANGE"
         ],
         "text": [
-         "Add new fields without breaking old clients.",
-         "Make a new version only for breaking changes."
+         "Prefer backward-compatible changes and version only on breaking changes.",
+         "Consumer-driven contract tests catch breaks."
         ]
        }
       ]
@@ -674,24 +675,24 @@
        {
         "scene": "scale",
         "labels": [
-         "SYNC",
-         "ASYNC"
+         "SYNC CALL",
+         "ASYNC EVENT"
         ],
         "text": [
-         "A direct call needs the other service to be up.",
-         "An event can wait."
+         "Synchronous calls couple availability.",
+         "Asynchronous events couple schemas."
         ]
        },
        {
         "scene": "split",
         "labels": [
-         "CLIENT",
-         "GATEWAY",
-         "SERVICE"
+         "CLIENTS",
+         "GATEWAY/BFF",
+         "SERVICES"
         ],
         "text": [
-         "An API gateway handles shared jobs.",
-         "A BFF shapes the API for each client."
+         "An API gateway handles cross-cutting concerns.",
+         "A BFF tailors APIs to each client type."
         ]
        }
       ]
@@ -735,11 +736,12 @@
        {
         "scene": "lock",
         "labels": [
-         "CALL",
+         "REMOTE CALL",
          "TIMEOUT"
         ],
         "text": [
-         "Every remote call needs a time limit."
+         "Every remote call needs a timeout.",
+         "Retries need backoff and a budget."
         ]
        },
        {
@@ -747,11 +749,11 @@
         "labels": [
          "CLOSED",
          "OPEN",
-         "TRY AGAIN"
+         "HALF-OPEN"
         ],
         "text": [
-         "A circuit breaker stops calls to a failing service.",
-         "It tries again later."
+         "A circuit breaker stops calls to a failing dependency.",
+         "Bulkheads isolate failures to one resource pool."
         ]
        }
       ]
@@ -804,12 +806,12 @@
        {
         "scene": "layers",
         "labels": [
-         "DIAGRAMS",
-         "SECTIONS",
-         "DECISIONS"
+         "C4 DIAGRAMS",
+         "ARC42 SECTIONS",
+         "ADRS"
         ],
         "text": [
-         "Use C4 for pictures and arc42 for the sections of the document."
+         "C4 provides diagrams and arc42 provides a section template."
         ]
        },
        {
@@ -820,8 +822,7 @@
          "REVIEW"
         ],
         "text": [
-         "Keep docs next to the code.",
-         "Review them like code."
+         "Keep docs next to code and review them in pull requests."
         ]
        }
       ]
@@ -869,18 +870,18 @@
          "RISKS"
         ],
         "text": [
-         "Start a review from real scenarios."
+         "A lightweight ATAM review starts from quality attribute scenarios."
         ]
        },
        {
         "scene": "split",
         "labels": [
-         "REVIEW",
+         "ANALYSIS",
          "RISKS",
          "OWNER"
         ],
         "text": [
-         "The result is a list of risks with owners."
+         "The output is sensitivity points, trade-offs and risks with owners."
         ]
        }
       ]
@@ -923,23 +924,23 @@
        {
         "scene": "scale",
         "labels": [
-         "EASY TO UNDO",
-         "HARD TO UNDO"
+         "REVERSIBLE",
+         "IRREVERSIBLE"
         ],
         "text": [
-         "Decide fast when you can undo.",
-         "Decide slowly when you cannot."
+         "Make reversible decisions fast and irreversible ones carefully."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "SMALL CHANGE",
-         "SMALL CHANGE",
-         "GOAL"
+         "INCREMENT",
+         "INCREMENT",
+         "TARGET"
         ],
         "text": [
-         "Many small changes beat one big rewrite."
+         "Track debt by cost of delay.",
+         "Incremental change beats big rewrites."
         ]
        }
       ]
@@ -982,12 +983,12 @@
        {
         "scene": "states",
         "labels": [
-         "TODAY",
+         "CURRENT",
          "GAPS",
          "TARGET"
         ],
         "text": [
-         "Describe today, the target and the gaps between them."
+         "A target architecture shows current state, target state and the gaps."
         ]
        },
        {
@@ -998,8 +999,7 @@
          "PHASE 3"
         ],
         "text": [
-         "Plan phases.",
-         "Write an ADR for each key decision."
+         "Deliver it as a phased roadmap with ADRs, success metrics and risks."
         ]
        }
       ]

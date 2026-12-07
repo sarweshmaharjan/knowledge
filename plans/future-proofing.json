@@ -58,35 +58,34 @@
         "scene": "flow",
         "labels": [
          "TEXT",
-         "TOKENS",
-         "SPLIT"
+         "TOKENIZER",
+         "TOKENS"
         ],
         "text": [
-         "A model cuts text into small pieces called tokens.",
-         "It reads tokens, not letters."
+         "Models process tokens, not characters.",
+         "Cost, latency and limits are all measured in tokens."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "READ",
-         "GUESS NEXT",
-         "ADD"
+         "CONTEXT",
+         "PREDICT",
+         "APPEND"
         ],
         "text": [
-         "The model guesses the next token.",
-         "It adds that token and guesses again."
+         "The model predicts one token at a time from everything in the context window."
         ]
        },
        {
-        "scene": "layers",
+        "scene": "scale",
         "labels": [
-         "CONTEXT WINDOW",
-         "TEXT"
+         "LOW TEMPERATURE",
+         "HIGH TEMPERATURE"
         ],
         "text": [
-         "The context window is all the text the model can see at one time.",
-         "Text outside the window is lost."
+         "Temperature trades determinism for variety.",
+         "Use low values for extraction and code."
         ]
        }
       ],
@@ -132,25 +131,34 @@
         "scene": "states",
         "labels": [
          "PLAN",
-         "BUILD",
-         "CHECK"
+         "IMPLEMENT",
+         "VERIFY"
         ],
         "text": [
-         "First, make a plan with the agent.",
-         "Then build in small steps.",
-         "Then check with tests."
+         "Agentic coding works best as plan, small steps, then verification with tests."
         ]
        },
        {
-        "scene": "loop",
+        "scene": "layers",
         "labels": [
-         "AGENT WRITES",
-         "YOU REVIEW",
-         "TESTS RUN"
+         "CONTEXT",
+         "CHECKS",
+         "REVIEW"
         ],
         "text": [
-         "The agent writes code fast.",
-         "You check that the code is correct. Tests help you check."
+         "Give the agent context and automated checks.",
+         "Your leverage moves to direction, review and verification."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "AGENT OUTPUT",
+         "MERGE"
+        ],
+        "text": [
+         "Review agent code like a junior engineer's PR.",
+         "Speed without verification only ships bugs faster."
         ]
        }
       ],
@@ -197,23 +205,34 @@
         "scene": "loop",
         "labels": [
          "CHANGE",
-         "RUN EVALS",
+         "EVAL SET",
          "SCORE"
         ],
         "text": [
-         "An eval is a test for an AI feature.",
-         "It uses real examples and a pass rule."
+         "An eval is a fixed set of real cases with pass criteria and automated graders."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "OUTPUT",
+         "GRADERS",
+         "GRADER"
+        ],
+        "text": [
+         "Mix code checks, rubric grading by a model and human spot checks.",
+         "Calibrate the model grader against humans."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "BEFORE",
-         "AFTER"
+         "BASELINE",
+         "CANDIDATE"
         ],
         "text": [
-         "Run the evals before and after each change.",
-         "Keep the change only if the score stays good."
+         "Run evals on every prompt or model change.",
+         "Block releases on regressions."
         ]
        }
       ],
@@ -259,13 +278,12 @@
        {
         "scene": "flow",
         "labels": [
-         "QUESTION",
-         "NOTES",
-         "SEARCH"
+         "QUERY",
+         "RETRIEVER",
+         "CHUNKS"
         ],
         "text": [
-         "RAG finds the correct notes first.",
-         "Then the model reads the notes and answers."
+         "RAG retrieves relevant chunks, then puts them in the prompt for the model to answer from."
         ]
        },
        {
@@ -276,19 +294,19 @@
          "CHUNK"
         ],
         "text": [
-         "Long documents are cut into chunks.",
-         "The search finds the best chunks."
+         "Chunk size and boundaries decide what retrieval can find.",
+         "Bad chunking causes most bad answers."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "FIND",
-         "ANSWER"
+         "RETRIEVAL RECALL",
+         "ANSWER QUALITY"
         ],
         "text": [
-         "Most bad answers come from a bad search.",
-         "Test the search on its own."
+         "Measure retrieval recall separately from answer quality.",
+         "You cannot fix generation if the right chunk never arrives."
         ]
        }
       ],
@@ -334,12 +352,12 @@
        {
         "scene": "scale",
         "labels": [
-         "KEYWORD",
-         "VECTOR"
+         "BM25",
+         "VECTORS"
         ],
         "text": [
-         "Keyword search finds exact words.",
-         "Vector search finds similar meaning."
+         "Keyword search matches exact terms.",
+         "Vector search matches meaning."
         ]
        },
        {
@@ -347,11 +365,21 @@
         "labels": [
          "QUERY",
          "HYBRID",
-         "RESULTS"
+         "RE-RANKER"
         ],
         "text": [
-         "Hybrid search uses both.",
-         "Codes and IDs need keyword search."
+         "Hybrid search combines both and re-ranks the merged results."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CODES AND IDS",
+         "VECTOR SEARCH"
+        ],
+        "text": [
+         "Exact identifiers, like drug codes, need keyword matching.",
+         "Embeddings blur them."
         ]
        }
       ],
@@ -402,17 +430,29 @@
          "TRACE"
         ],
         "text": [
-         "Log each model call: input, output, tokens, time and cost."
+         "Trace every model call: prompt version, inputs, outputs, tool calls, tokens, latency and cost."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "REQUEST",
+         "SPANS",
+         "DASHBOARD"
+        ],
+        "text": [
+         "OpenTelemetry GenAI conventions are emerging as the standard span format."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "LOG",
-         "PRIVATE DATA"
+         "LOGS",
+         "SENSITIVE DATA"
         ],
         "text": [
-         "Remove private data before you log it."
+         "Redact sensitive data before logging.",
+         "In regulated domains, logs are part of your compliance scope."
         ]
        }
       ],
@@ -462,23 +502,34 @@
        {
         "scene": "lock",
         "labels": [
-         "HIDDEN ORDER",
+         "UNTRUSTED CONTENT",
          "AGENT"
         ],
         "text": [
-         "Outside text can hide instructions for the model.",
-         "Treat outside text as data only."
+         "Prompt injection hides instructions in content the model reads.",
+         "Treat all retrieved and user content as data."
         ]
        },
        {
         "scene": "lock",
         "labels": [
          "AGENT",
-         "BIG ACTION"
+         "HIGH-IMPACT TOOL"
         ],
         "text": [
-         "Give tools few permissions.",
-         "A person approves big actions."
+         "Excessive agency is the real risk.",
+         "Limit tool permissions and gate high-impact actions behind approval."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "THREATS",
+         "OWASP LLM TOP 10",
+         "CONTROL"
+        ],
+        "text": [
+         "Use the OWASP Top 10 for LLM applications as the review checklist."
         ]
        }
       ],
@@ -524,12 +575,23 @@
        {
         "scene": "cache",
         "labels": [
-         "APP",
-         "CACHE",
+         "REQUEST",
+         "PROMPT CACHE",
          "MODEL"
         ],
         "text": [
-         "Caching, small models and batching lower cost."
+         "Prompt caching, batching and shorter outputs cut cost without changing models."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "REQUEST",
+         "ROUTER",
+         "MODEL"
+        ],
+        "text": [
+         "Route easy steps to small models and hard steps to large ones."
         ]
        },
        {
@@ -539,7 +601,8 @@
          "QUALITY"
         ],
         "text": [
-         "Measure quality with evals before and after each change."
+         "Prove each optimization with evals.",
+         "A cheaper pipeline that fails silently is more expensive."
         ]
        }
       ],
@@ -586,23 +649,34 @@
         "scene": "split",
         "labels": [
          "WRITE",
-         "COPIES",
-         "COPY"
+         "REPLICAS",
+         "REPLICA"
         ],
         "text": [
-         "Data has copies in many places.",
-         "The copies can disagree for a short time."
+         "Replicas can disagree for a time.",
+         "Consistency models define what readers can see."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "CONSISTENT",
-         "AVAILABLE"
+         "CONSISTENCY",
+         "AVAILABILITY"
         ],
         "text": [
-         "When the network breaks, you choose correct data or an answer now.",
-         "Payments need correct data."
+         "CAP: during a partition you choose consistency or availability.",
+         "PACELC: otherwise you trade latency for consistency."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "STRONG",
+         "EVENTUAL"
+        ],
+        "text": [
+         "Choose per feature.",
+         "Payments and inventory need strong consistency; feeds and counters tolerate eventual consistency."
         ]
        }
       ],
@@ -648,36 +722,36 @@
        {
         "scene": "loop",
         "labels": [
-         "SEND",
-         "NO REPLY",
-         "SEND AGAIN"
+         "REQUEST",
+         "TIMEOUT",
+         "RETRY"
         ],
         "text": [
-         "Networks fail, so clients retry.",
-         "The server can get the same request two times."
+         "Timeouts are ambiguous: the server may have done the work.",
+         "Clients retry, so servers receive duplicates."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "REQUEST",
-         "SAME RESULT"
+         "DUPLICATE",
+         "IDEMPOTENCY KEY"
         ],
         "text": [
-         "An idempotency key lets the server spot a repeat.",
-         "It returns the first result again."
+         "An idempotency key stores the first result and replays it for duplicates.",
+         "Exactly-once delivery is a myth; exactly-once effect is the goal."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "1 SEC",
-         "2 SEC",
-         "4 SEC"
+         "1S",
+         "2S",
+         "4S + JITTER"
         ],
         "text": [
-         "Wait longer between each retry.",
-         "Add a little random time."
+         "Use exponential backoff with jitter.",
+         "Synchronized retries create retry storms that extend outages."
         ]
        }
       ],
@@ -723,24 +797,35 @@
        {
         "scene": "scale",
         "labels": [
-         "DATABASE",
-         "QUEUE"
+         "DB WRITE",
+         "QUEUE PUBLISH"
         ],
         "text": [
-         "Writing to a database and a queue separately can go wrong."
+         "Dual writes to a database and a broker can diverge when one fails."
         ]
        },
        {
         "scene": "queue",
         "labels": [
-         "ORDER",
-         "OUTBOX",
+         "TRANSACTION",
+         "OUTBOX TABLE",
          "RELAY",
-         "DLQ"
+         "BROKER"
         ],
         "text": [
-         "Write the event to an outbox table in the same transaction.",
-         "A relay sends it later."
+         "The outbox pattern writes the event in the same transaction.",
+         "A relay or CDC publishes it later."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "DUPLICATE EVENT",
+         "CONSUMER"
+        ],
+        "text": [
+         "The relay delivers at least once.",
+         "Consumers must be idempotent."
         ]
        }
       ],
@@ -787,22 +872,35 @@
         "scene": "states",
         "labels": [
          "ORDER",
-         "PAY",
-         "SHIP"
+         "PAYMENT",
+         "FULFILLMENT"
         ],
         "text": [
-         "A saga is a long business process across services."
+         "A saga splits a business transaction into local transactions across services.",
+         "There is no global lock."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "FAIL",
-         "UNDO",
-         "UNDO"
+         "STEP FAILS",
+         "COMPENSATE",
+         "CONSISTENT"
         ],
         "text": [
-         "If one step fails, earlier steps run their undo actions."
+         "Each step has a compensating action.",
+         "Compensation is semantic undo, not rollback."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ORCHESTRATION",
+         "CHOREOGRAPHY"
+        ],
+        "text": [
+         "Orchestration centralizes flow and visibility.",
+         "Choreography decouples services but hides the end-to-end flow."
         ]
        }
       ],
@@ -848,23 +946,37 @@
        {
         "scene": "lock",
         "labels": [
-         "REQUESTS",
-         "SERVICE"
+         "CLIENT",
+         "RATE LIMITER"
         ],
         "text": [
-         "A rate limiter lets only a set number of requests through."
+         "Token bucket allows bursts up to a limit.",
+         "Sliding window gives smoother, fairer limits."
         ]
        },
        {
         "scene": "queue",
         "labels": [
          "PRODUCER",
-         "BUFFER",
+         "BOUNDED BUFFER",
          "CONSUMER",
-         "DROP"
+         "SHED"
         ],
         "text": [
-         "Backpressure slows the sender when the receiver is full."
+         "Backpressure slows producers when consumers fall behind.",
+         "Bounded queues prevent memory blowups."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "SERVICE",
+         "CLIENT",
+         "429 + RETRY-AFTER"
+        ],
+        "text": [
+         "Return 429 with Retry-After.",
+         "Shed low-priority load first to protect critical paths."
         ]
        }
       ],
@@ -908,25 +1020,36 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "cache",
+        "scene": "scale",
         "labels": [
-         "APP",
-         "CACHE",
-         "DATABASE"
+         "CACHE-ASIDE",
+         "WRITE-THROUGH"
         ],
         "text": [
-         "A cache answers fast, but its data can be old."
+         "Cache-aside is simple and tolerant of cache failure.",
+         "Write-through keeps cache fresh at write cost."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "FRESH",
-         "OLD",
-         "REMOVE"
+         "TTL",
+         "EVENT",
+         "VERSIONED KEY"
         ],
         "text": [
-         "Remove old data by time or by events."
+         "Invalidate by TTL, by events or with versioned keys.",
+         "Each trades freshness for complexity."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "HOT KEY EXPIRY",
+         "DATABASE"
+        ],
+        "text": [
+         "Protect against stampedes with request coalescing and jittered TTLs."
         ]
        }
       ],
@@ -970,25 +1093,36 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "layers",
+        "scene": "scale",
         "labels": [
-         "ROOT",
-         "BRANCH",
-         "LEAF"
+         "B-TREE",
+         "LSM TREE"
         ],
         "text": [
-         "An index is like a book index.",
-         "The database finds rows without reading everything."
+         "B-trees favour reads and in-place updates.",
+         "LSM trees favour write throughput with compaction cost."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "TRANSACTION",
-         "OTHER TRANSACTION"
+         "TRANSACTION A",
+         "TRANSACTION B"
         ],
         "text": [
-         "Isolation levels decide what one transaction can see of another."
+         "Isolation levels trade anomalies for throughput: dirty reads, non-repeatable reads, phantoms and write skew."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "QUERY",
+         "PLANNER",
+         "EXPLAIN"
+        ],
+        "text": [
+         "EXPLAIN shows whether the planner uses your index.",
+         "Measure before you add indexes, because each one slows writes."
         ]
        }
       ],
@@ -1032,23 +1166,39 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "scale",
+        "scene": "layers",
         "labels": [
-         "TARGET",
-         "ACTUAL"
+         "SLI",
+         "SLO",
+         "ERROR BUDGET"
         ],
         "text": [
-         "An SLO is a target, like 99.9% of requests succeed."
+         "An SLI measures user experience.",
+         "An SLO sets the target.",
+         "The error budget is the allowed unreliability."
         ]
        },
        {
-        "scene": "coins",
+        "scene": "states",
         "labels": [
-         "WEEK"
+         "BURN RATE",
+         "ALERT",
+         "ACTION"
         ],
         "text": [
-         "The error budget is the failure you can allow.",
-         "When it is used up, fix reliability first."
+         "Alert on error-budget burn rate, not on every error.",
+         "This cuts alert fatigue."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "FEATURES",
+         "RELIABILITY"
+        ],
+        "text": [
+         "When the budget is spent, reliability work takes priority.",
+         "This turns a debate into a policy."
         ]
        }
       ],
@@ -1094,23 +1244,36 @@
        {
         "scene": "layers",
         "labels": [
-         "TEMPLATE",
-         "PIPELINE",
-         "SERVICE"
+         "GOLDEN PATH",
+         "TEMPLATES",
+         "PIPELINES"
         ],
         "text": [
-         "A platform gives teams ready paths to build and ship."
+         "Platform engineering gives teams paved roads with sensible defaults.",
+         "Developer experience is the product."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "CODE",
-         "CLOUD"
+         "TERRAFORM PLAN",
+         "POLICY"
         ],
         "text": [
-         "Infrastructure as code describes your cloud in files.",
-         "Policy as code checks the rules automatically."
+         "Reusable IaC modules encode standards.",
+         "Policy as code enforces them before apply."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "DECLARED",
+         "ACTUAL",
+         "DRIFT"
+        ],
+        "text": [
+         "Detect drift between code and the real environment.",
+         "Manual changes are the main cause."
         ]
        }
       ],
@@ -1156,22 +1319,33 @@
        {
         "scene": "split",
         "labels": [
-         "YOUR APP",
-         "LIBRARIES",
-         "LIBRARY"
+         "YOUR CODE",
+         "DEPENDENCIES",
+         "PACKAGE"
         ],
         "text": [
-         "Your app uses code from many other people."
+         "Most of your attack surface is dependencies and the build pipeline."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "BUILD",
+         "ARTIFACT",
          "SIGNATURE"
         ],
         "text": [
-         "Pin versions, scan them and sign what you build."
+         "Pin versions, generate SBOMs, sign artifacts and verify signatures at deploy time."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CI TOKEN",
+         "REPOSITORY"
+        ],
+        "text": [
+         "Give CI tokens least privilege and short lifetimes.",
+         "SLSA levels give a maturity path."
         ]
        }
       ],
@@ -1218,22 +1392,33 @@
         "scene": "flow",
         "labels": [
          "APP",
-         "LOGIN SERVER",
-         "CODE"
+         "AUTH SERVER",
+         "AUTH CODE"
         ],
         "text": [
-         "OAuth lets an app act for you without your password."
+         "OAuth 2.0 delegates authorization.",
+         "The authorization code flow exchanges a code for tokens on the back channel."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "CODE",
-         "TOKEN"
+         "PUBLIC CLIENT",
+         "PKCE"
         ],
         "text": [
-         "PKCE protects mobile apps.",
-         "OIDC adds an ID token that says who you are."
+         "PKCE protects public clients like mobile apps from code interception."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ACCESS TOKEN",
+         "ID TOKEN"
+        ],
+        "text": [
+         "OIDC adds an ID token for identity.",
+         "Access tokens are for APIs; ID tokens are for the client."
         ]
        }
       ],
@@ -1283,23 +1468,24 @@
         "scene": "layers",
         "labels": [
          "CONTEXT",
-         "CONTAINERS",
-         "COMPONENTS"
+         "CONTAINER",
+         "COMPONENT"
         ],
         "text": [
-         "C4 draws a system at different zoom levels."
+         "C4 gives four zoom levels: context, containers, components and code.",
+         "Most teams need only the first two."
         ]
        },
        {
         "scene": "split",
         "labels": [
-         "SYSTEM",
-         "ZOOM",
-         "DIAGRAM"
+         "AUDIENCE",
+         "DIAGRAM",
+         "LEVEL"
         ],
         "text": [
-         "Each diagram is for one audience.",
-         "Add a legend."
+         "Each diagram targets one audience.",
+         "Use a legend and consistent notation."
         ]
        }
       ],
@@ -1346,21 +1532,21 @@
         "labels": [
          "CONTEXT",
          "DECISION",
-         "RESULT"
+         "CONSEQUENCES"
         ],
         "text": [
-         "An ADR records one important decision and why you made it."
+         "An ADR records context, options, the decision and its consequences."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "OLD ADR",
-         "NEW ADR"
+         "ACCEPTED ADR",
+         "EDIT"
         ],
         "text": [
-         "Do not edit an old ADR.",
-         "Write a new one that replaces it."
+         "ADRs are immutable.",
+         "A new ADR supersedes an old one, so history stays readable."
         ]
        }
       ],
@@ -1411,7 +1597,7 @@
          "RISKS"
         ],
         "text": [
-         "A design doc explains the problem, the goals and the plan."
+         "A design doc states problem, goals, non-goals, proposal, alternatives and risks."
         ]
        },
        {
@@ -1421,8 +1607,8 @@
          "NON-GOALS"
         ],
         "text": [
-         "Non-goals say what you will not do.",
-         "They stop extra work."
+         "Non-goals prevent scope creep.",
+         "Ask reviewers for specific feedback, not general approval."
         ]
        }
       ],
@@ -1469,22 +1655,33 @@
         "scene": "scale",
         "labels": [
          "BATCH",
-         "STREAM"
+         "STREAMING"
         ],
         "text": [
-         "Batch moves data on a schedule.",
-         "Streaming moves it all the time."
+         "Batch is simpler and cheaper.",
+         "Streaming gives lower latency with more operational cost."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "DATABASE",
-         "PIPELINE",
-         "CHANGE"
+         "OLTP DB",
+         "CDC",
+         "PIPELINE"
         ],
         "text": [
-         "Change data capture sends each database change as an event."
+         "Change data capture streams database changes without dual writes."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "GOLD",
+         "SILVER",
+         "BRONZE"
+        ],
+        "text": [
+         "Medallion layers separate raw, cleaned and business-ready data."
         ]
        }
       ],
@@ -1530,22 +1727,32 @@
         "scene": "lock",
         "labels": [
          "USER",
-         "PRIVATE DATA"
+         "SENSITIVE DATA"
         ],
         "text": [
-         "Regulated systems control access and encrypt data."
+         "Regulated systems need access control, encryption, integrity checks and audit logs."
         ]
        },
        {
         "scene": "states",
         "labels": [
          "ACCESS",
-         "LOG",
-         "AUDIT"
+         "AUDIT LOG",
+         "REVIEW"
         ],
         "text": [
-         "They log who saw what.",
-         "Build these rules in from the start."
+         "Apply minimum necessary access and log who accessed what."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "DESIGNED IN",
+         "BOLTED ON"
+        ],
+        "text": [
+         "Compliance designed in is cheap.",
+         "Compliance bolted on later is a rewrite."
         ]
        }
       ],
@@ -1591,11 +1798,12 @@
         "scene": "split",
         "labels": [
          "REVIEW",
-         "LABEL",
+         "LABELS",
          "COMMENT"
         ],
         "text": [
-         "Separate blocking problems from small style notes."
+         "Separate blocking issues from nits and questions.",
+         "Reviewers then know what must change."
         ]
        },
        {
@@ -1603,11 +1811,11 @@
         "labels": [
          "ASK",
          "EXPLAIN",
-         "GROW"
+         "DELEGATE"
         ],
         "text": [
-         "Ask questions and explain why.",
-         "This teaches, not only blocks."
+         "Ask questions and explain the why.",
+         "Reviews that teach scale your judgment across the team."
         ]
        }
       ],
@@ -1651,11 +1859,12 @@
         "scene": "states",
         "labels": [
          "PROBLEM",
-         "DESIGN",
-         "RESULT"
+         "ARCHITECTURE",
+         "RESULTS"
         ],
         "text": [
-         "Write the story of your app: the problem, the design and the result."
+         "A case study shows problem, constraints, architecture, decisions and measured results.",
+         "Link the ADRs and diagrams."
         ]
        }
       ],

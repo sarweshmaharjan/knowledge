@@ -58,23 +58,24 @@
        {
         "scene": "scale",
         "labels": [
-         "MY OUTPUT",
-         "TEAM OUTCOME"
+         "OUTPUT",
+         "OUTCOME"
         ],
         "text": [
-         "A senior engineer delivers work.",
-         "A lead makes the whole team deliver."
+         "A senior engineer owns output.",
+         "A lead owns the team's outcomes."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "LEAD",
-         "TEAM",
-         "ENGINEER"
+         "LEVERAGE",
+         "TEAM"
         ],
         "text": [
-         "Your power comes from decisions, direction and helping others grow."
+         "Leverage comes from decisions, direction and growing others.",
+         "Your own code becomes a smaller share of your impact."
         ]
        }
       ]
@@ -115,21 +116,21 @@
         "labels": [
          "TODAY",
          "BETS",
-         "NEXT YEAR"
+         "12 MONTHS"
         ],
         "text": [
-         "A vision says where the team goes and why."
+         "A technical vision states where the team will be in a year and why."
         ]
        },
        {
         "scene": "lock",
         "labels": [
          "STRATEGY",
-         "NOT DOING"
+         "NON-GOALS"
         ],
         "text": [
-         "A strategy picks a few bets.",
-         "It also says what you will not do."
+         "Strategy picks a few bets and names what you will not do.",
+         "Tie each big decision back to it."
         ]
        }
       ]
@@ -170,22 +171,23 @@
         "labels": [
          "DECISION",
          "ROLES",
-         "PERSON"
+         "ROLE"
         ],
         "text": [
-         "Say who decides, who gives input and who gets told."
+         "Define who decides, who is consulted and who is informed.",
+         "DACI and RAPID formalize this."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "PROPOSE",
+         "RFC",
          "DECIDE",
          "COMMIT"
         ],
         "text": [
-         "Write big decisions down.",
-         "After the decision, everyone commits."
+         "Use RFCs for expensive, hard-to-reverse decisions.",
+         "Make small decisions fast."
         ]
        }
       ]
@@ -230,24 +232,24 @@
        {
         "scene": "flow",
         "labels": [
-         "YOU",
+         "LEAD",
          "ENGINEER",
          "BRIEF"
         ],
         "text": [
-         "Give the why, the limits and what done looks like."
+         "Delegate with the why, the constraints and the definition of done."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "START",
-         "CHECK",
+         "KICKOFF",
+         "CHECKPOINT",
          "DONE"
         ],
         "text": [
-         "Agree check points.",
-         "Do not watch every step."
+         "Agree checkpoints instead of watching constantly.",
+         "Match tasks to each person's growth edge."
         ]
        }
       ]
@@ -286,12 +288,12 @@
        {
         "scene": "flow",
         "labels": [
-         "THEM",
-         "YOU",
+         "REPORT",
+         "LEAD",
          "THEIR AGENDA"
         ],
         "text": [
-         "A 1:1 is for the other person.",
+         "A 1:1 belongs to the other person.",
          "Listen more than you talk."
         ]
        },
@@ -299,12 +301,12 @@
         "scene": "loop",
         "labels": [
          "ASK",
-         "LISTEN",
+         "REFLECT",
          "COMMIT"
         ],
         "text": [
-         "Ask questions before you give answers.",
-         "Write down what each person will do."
+         "Ask coaching questions before giving answers.",
+         "Track commitments on both sides."
         ]
        }
       ]
@@ -348,18 +350,18 @@
          "IMPACT"
         ],
         "text": [
-         "Good feedback says the situation, the behaviour and the impact."
+         "SBI feedback names the situation, the behaviour and its impact."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "PRAISE PUBLIC",
-         "FIX PRIVATE"
+         "PUBLIC PRAISE",
+         "PRIVATE CORRECTION"
         ],
         "text": [
-         "Give praise in public.",
-         "Give corrections in private, and soon."
+         "Praise in public, correct in private, and do both soon.",
+         "Ask for feedback on your own leadership."
         ]
        }
       ]
@@ -404,12 +406,12 @@
        {
         "scene": "states",
         "labels": [
-         "RISK FIRST",
+         "RISKIEST FIRST",
          "MILESTONE",
          "SHIP"
         ],
         "text": [
-         "Do the riskiest unknown first."
+         "Sequence work so the riskiest unknown resolves first."
         ]
        },
        {
@@ -420,7 +422,8 @@
          "MILESTONE"
         ],
         "text": [
-         "Each milestone ships something you can check."
+         "Each milestone ships something verifiable.",
+         "Make dependencies and owners visible."
         ]
        }
       ]
@@ -463,19 +466,18 @@
          "DATE"
         ],
         "text": [
-         "Protect the date by cutting scope, not by working longer."
+         "Protect dates by cutting scope, not by adding hours."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "YOU",
+         "LEAD",
          "STAKEHOLDER",
          "OPTIONS"
         ],
         "text": [
-         "Tell people early when plans change.",
-         "Give them options."
+         "Communicate changes early with options and their trade-offs."
         ]
        }
       ]
@@ -514,25 +516,25 @@
        {
         "scene": "split",
         "labels": [
-         "COMMANDER",
+         "INCIDENT COMMANDER",
          "ROLES",
-         "ROLE"
+         "RESPONDER"
         ],
         "text": [
-         "The incident commander coordinates.",
-         "Other people fix."
+         "The incident commander coordinates and does not debug.",
+         "Assign comms, operations and scribe roles."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "STOP HARM",
+         "MITIGATE",
          "UPDATE",
          "ROOT CAUSE"
         ],
         "text": [
-         "Stop the harm first.",
-         "Find the root cause later."
+         "Mitigate first, investigate later.",
+         "Keep a fixed update cadence."
         ]
        }
       ]
@@ -578,11 +580,11 @@
         "scene": "flow",
         "labels": [
          "TEAM",
-         "BUSINESS",
-         "UPDATE"
+         "STAKEHOLDER",
+         "IMPACT"
         ],
         "text": [
-         "Start with the impact on them."
+         "Lead with business impact, not technical detail."
         ]
        },
        {
@@ -593,7 +595,7 @@
          "UPDATE"
         ],
         "text": [
-         "Regular updates build trust.",
+         "Predictable updates build more trust than heroic recoveries.",
          "Bring problems with options."
         ]
        }
@@ -633,13 +635,13 @@
        {
         "scene": "layers",
         "labels": [
-         "ANSWER",
+         "BLUF",
          "CONTEXT",
          "OPTIONS",
          "ASK"
         ],
         "text": [
-         "Put the answer and the ask first."
+         "A leadership one-pager puts the bottom line and the ask first."
         ]
        },
        {
@@ -649,8 +651,8 @@
          "NUMBERS"
         ],
         "text": [
-         "Keep it to one page.",
-         "Use numbers, not adjectives."
+         "Use numbers, not adjectives.",
+         "One page, readable in five minutes."
         ]
        }
       ]
@@ -690,10 +692,10 @@
         "scene": "scale",
         "labels": [
          "VALUE",
-         "DELAY COST"
+         "COST OF DELAY"
         ],
         "text": [
-         "Rank work by value and by the cost of waiting."
+         "Prioritize by value and cost of delay."
         ]
        },
        {
@@ -703,7 +705,8 @@
          "NOT NOW"
         ],
         "text": [
-         "Say \"not now, because\" and give the trade-off."
+         "Say \"not now, because\" with the trade-off.",
+         "A visible backlog makes the cost of yes obvious."
         ]
        }
       ]
@@ -749,12 +752,11 @@
         "scene": "layers",
         "labels": [
          "STANDARDS",
-         "CHECKS",
-         "REVIEWS"
+         "AUTOMATION",
+         "REVIEW"
         ],
         "text": [
-         "Write standards down.",
-         "Let tools check what they can."
+         "Write standards down and automate what tools can check."
         ]
        },
        {
@@ -762,10 +764,11 @@
         "labels": [
          "REVIEW",
          "TEACH",
-         "REPEAT"
+         "SCALE"
         ],
         "text": [
-         "Explain why, so others can review well too."
+         "Review for design and risk, not style.",
+         "Teach the why so others can review too."
         ]
        }
       ]
@@ -807,18 +810,18 @@
          "MONTH"
         ],
         "text": [
-         "Technical debt slows every change.",
-         "It costs real money."
+         "Frame technical debt as cost: incidents, lead time or cloud spend."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "SMALL BUDGET",
+         "STEADY BUDGET",
          "BIG REWRITE"
         ],
         "text": [
-         "A small, steady budget for debt beats a big rewrite."
+         "A steady debt budget beats a big rewrite.",
+         "Report results after each payment."
         ]
        }
       ]
@@ -857,24 +860,24 @@
        {
         "scene": "flow",
         "labels": [
-         "YOU",
+         "LEAD",
          "SENIOR",
          "STRETCH WORK"
         ],
         "text": [
-         "Give stretch work with support."
+         "Grow seniors with stretch work and support."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "GOAL",
-         "PRACTICE",
-         "NEXT LEVEL"
+         "GOALS",
+         "SPONSOR",
+         "PROMOTION"
         ],
         "text": [
-         "Put their name forward.",
-         "Make growth goals clear."
+         "Sponsor them by putting their names on visible work.",
+         "Make growth goals explicit and review them."
         ]
        }
       ]
@@ -918,8 +921,7 @@
          "RESULT"
         ],
         "text": [
-         "Write three stories of your impact.",
-         "Each has a measurable result."
+         "Write three STAR impact stories with measurable results."
         ]
        },
        {
@@ -930,7 +932,8 @@
          "BUSINESS"
         ],
         "text": [
-         "Show impact beyond yourself: team, other teams and the business."
+         "Show scope beyond yourself: team, cross-team and business impact.",
+         "Keep client details generic."
         ]
        }
       ]

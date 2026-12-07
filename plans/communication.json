@@ -55,24 +55,24 @@
        {
         "scene": "states",
         "labels": [
-         "ANSWER",
+         "CONCLUSION",
          "REASON",
          "DETAIL"
         ],
         "text": [
-         "Say the answer first.",
-         "Then say why. Then give the details."
+         "BLUF puts the conclusion first, then the reason, then detail.",
+         "Readers who stop after one line still get the answer."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "ANSWER LAST",
-         "ANSWER FIRST"
+         "NARRATIVE",
+         "BLUF"
         ],
         "text": [
-         "Busy people read the first line only.",
-         "Put the most important thing there."
+         "Engineers often narrate chronologically.",
+         "Leaders read for the decision, so lead with it."
         ]
        }
       ],
@@ -116,28 +116,36 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "split",
+        "scene": "layers",
         "labels": [
-         "WORD",
-         "MEANING",
-         "TERM"
+         "AVAILABILITY",
+         "DURABILITY",
+         "RESILIENCE"
         ],
         "text": [
-         "Each reliability word has one meaning.",
-         "Use the correct word every time."
+         "Availability is the share of time a system serves requests.",
+         "Durability is the probability data survives."
         ]
        },
        {
-        "scene": "layers",
+        "scene": "scale",
         "labels": [
-         "AVAILABLE",
-         "DURABLE",
-         "RESILIENT"
+         "RESILIENCE",
+         "FAULT TOLERANCE"
         ],
         "text": [
-         "Available: the system answers now.",
-         "Durable: the data is not lost.",
-         "Resilient: the system recovers after a failure."
+         "Resilience is recovery after failure.",
+         "Fault tolerance is continued operation during failure."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CLAIM",
+         "METRIC"
+        ],
+        "text": [
+         "Never say a system is reliable without the metric and the window."
         ]
        }
       ],
@@ -183,25 +191,25 @@
        {
         "scene": "loop",
         "labels": [
-         "SEND",
-         "SEND AGAIN",
-         "SAME RESULT"
+         "OPERATION",
+         "REPEAT",
+         "SAME STATE"
         ],
         "text": [
-         "Idempotent means: do it two times, get the same result.",
-         "This makes retries safe."
+         "Idempotent means repeated execution leaves the same state.",
+         "Eventual consistency means replicas converge after writes stop."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "WRITE",
-         "REPLICA",
-         "COPY"
+         "QUORUM",
+         "NODE"
         ],
         "text": [
-         "Eventual consistency means copies agree after a short time.",
-         "For a short time, a copy can be old."
+         "A quorum is the minimum agreeing nodes for a read or write.",
+         "A partition is a network split between nodes."
         ]
        }
       ],
@@ -252,9 +260,18 @@
          "ASK"
         ],
         "text": [
-         "Give one sentence of context.",
-         "Give one sentence for the problem.",
-         "Give two options. Then ask for a decision."
+         "Present a design in 90 seconds: one-line context, one-line problem, two options with trade-offs, recommendation, ask."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "EXPLANATION",
+         "CLEAR ASK"
+        ],
+        "text": [
+         "End with a clear ask.",
+         "Without one, the meeting produces discussion, not a decision."
         ]
        }
       ],
@@ -301,23 +318,23 @@
         "labels": [
          "QUESTION",
          "DISCUSS",
-         "DECIDE"
+         "DECISION"
         ],
         "text": [
-         "Say the one question at the start.",
-         "Put other topics on a separate list for later."
+         "State the single question at the start.",
+         "Capture side topics in a parking lot with owners."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "TOPIC",
          "DRIFT",
-         "BACK"
+         "REDIRECT",
+         "DECIDE"
         ],
         "text": [
-         "When the talk drifts, bring it back to the question.",
-         "Summarize the decision at the end."
+         "Redirect drift politely and summarize decisions at the end.",
+         "This is facilitation, not control."
         ]
        }
       ],
@@ -363,23 +380,22 @@
         "scene": "lock",
         "labels": [
          "DESIGN",
-         "QUESTION"
+         "FAILURE QUESTION"
         ],
         "text": [
-         "Good review questions find risk.",
-         "Ask \"What happens when this fails?\""
+         "Strong review questions expose risk: what fails, how do we detect it, how do we roll back?"
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "YOU",
+         "REVIEWER",
          "AUTHOR",
          "ONE QUESTION"
         ],
         "text": [
-         "Ask one question at a time.",
-         "Ask about limits and rollback."
+         "Ask about assumptions and limits, one question at a time.",
+         "Curiosity gets better answers than challenge."
         ]
        }
       ],
@@ -428,19 +444,18 @@
          "BLOCKED"
         ],
         "text": [
-         "A good update has three parts: done, next and blocked."
+         "Status updates report outcomes, the single next priority and blockers with an owner who can unblock."
         ]
        },
        {
-        "scene": "flow",
+        "scene": "scale",
         "labels": [
-         "YOU",
-         "TEAM",
-         "UPDATE"
+         "ACTIVITY",
+         "OUTCOME"
         ],
         "text": [
-         "Write results, not activity.",
-         "Name who can remove a blocker."
+         "\"Worked on X\" is activity.",
+         "\"X shipped, error rate down 30%\" is outcome."
         ]
        }
       ],
@@ -486,12 +501,11 @@
         "scene": "states",
         "labels": [
          "IMPACT",
-         "ACTION",
+         "MITIGATION",
          "NEXT UPDATE"
         ],
         "text": [
-         "Say the impact first.",
-         "Then say the current action."
+         "Incident updates lead with customer impact, then current mitigation, then the next update time."
         ]
        },
        {
@@ -502,8 +516,8 @@
          "UPDATE"
         ],
         "text": [
-         "Promise the time of the next update.",
-         "Keep that promise."
+         "Keep a fixed cadence even with no news.",
+         "Silence makes stakeholders assume the worst."
         ]
        }
       ],
@@ -547,23 +561,23 @@
        {
         "scene": "scale",
         "labels": [
-         "YOUR VIEW",
-         "DECISION"
+         "CONCERN",
+         "EVIDENCE"
         ],
         "text": [
-         "Say your concern with facts.",
-         "Offer an alternative."
+         "Disagree with evidence and an alternative, not with preference."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "DISCUSS",
-         "DECIDE",
+         "DEBATE",
+         "DECISION",
          "COMMIT"
         ],
         "text": [
-         "After the decision, support it fully."
+         "After the decision, commit fully and visibly.",
+         "Relitigating erodes trust."
         ]
        }
       ],
@@ -607,22 +621,23 @@
        {
         "scene": "scale",
         "labels": [
-         "SPEED",
-         "COST"
+         "OPTIMIZE X",
+         "COST Y"
         ],
         "text": [
-         "Every choice gains one thing and loses another."
+         "Frame every decision as optimizing one property at the cost of another.",
+         "\"Best\" without context is not an argument."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "CHOICE",
-         "TEAM",
+         "DECISION",
+         "STAKEHOLDERS",
          "TRADE-OFF"
         ],
         "text": [
-         "Say it in one sentence: \"We get X, and we pay with Y.\""
+         "Naming the cost up front prevents surprise and shows judgment."
         ]
        }
       ],
@@ -671,18 +686,19 @@
          "HIGH"
         ],
         "text": [
-         "Give an estimate as a range, like 3 to 5 days."
+         "Give estimates as ranges with a confidence level.",
+         "Single numbers hide uncertainty."
         ]
        },
        {
         "scene": "lock",
         "labels": [
          "ESTIMATE",
-         "UNKNOWN"
+         "KEY UNKNOWN"
         ],
         "text": [
-         "Name the biggest unknown.",
-         "Change the estimate when you learn more."
+         "Name the biggest unknown and when you will resolve it.",
+         "Re-estimate as you learn."
         ]
        }
       ],
@@ -733,20 +749,20 @@
          "P99"
         ],
         "text": [
-         "Latency percentiles show slow requests.",
-         "The average hides them."
+         "Report latency as percentiles.",
+         "Averages hide the tail that users feel."
         ]
        },
        {
         "scene": "flow",
         "labels": [
          "REQUESTS",
-         "SERVER",
-         "PER SECOND"
+         "SERVICE",
+         "THROUGHPUT"
         ],
         "text": [
          "Throughput is work per second.",
-         "Saturation is how full a resource is."
+         "Saturation is how full a resource is, and it predicts latency spikes."
         ]
        }
       ],
@@ -792,24 +808,24 @@
        {
         "scene": "lock",
         "labels": [
-         "WHO",
-         "WHAT"
+         "IDENTITY",
+         "PERMISSION"
         ],
         "text": [
-         "Authentication checks who you are.",
-         "Authorization checks what you can do."
+         "Authentication proves identity.",
+         "Authorization decides permitted actions."
         ]
        },
        {
         "scene": "split",
         "labels": [
-         "FAILURE",
+         "COMPROMISE",
          "SYSTEM",
-         "PART"
+         "BLAST RADIUS"
         ],
         "text": [
-         "Blast radius is how much breaks when one part fails.",
-         "Least privilege makes it small."
+         "Blast radius is the damage scope of one failure or breach.",
+         "Least privilege reduces it."
         ]
        }
       ],
@@ -859,19 +875,20 @@
          "OLAP"
         ],
         "text": [
-         "OLTP handles many small transactions.",
-         "OLAP answers big questions about data."
+         "OLTP serves many small transactional reads and writes.",
+         "OLAP serves large analytical scans."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "OLD DATA",
-         "NEW RULE",
+         "SCHEMA CHANGE",
+         "MIGRATE",
          "BACKFILL"
         ],
         "text": [
-         "A backfill runs new logic on old data."
+         "Schema evolution changes structure without breaking readers.",
+         "A backfill applies new logic to historical data."
         ]
        }
       ],
@@ -917,23 +934,24 @@
         "scene": "states",
         "labels": [
          "AGENDA",
-         "TALK",
-         "OWNERS"
+         "TIMEBOX",
+         "OUTCOMES"
         ],
         "text": [
-         "Send an agenda with the decision you need.",
-         "Give each item a time limit."
+         "Send an agenda that names the decision needed.",
+         "Timebox each item."
         ]
        },
        {
         "scene": "flow",
         "labels": [
          "MEETING",
-         "TEAM",
-         "ACTIONS"
+         "ACTION ITEMS",
+         "OWNERS"
         ],
         "text": [
-         "End with owners and dates for each action."
+         "Close with owners and dates.",
+         "A meeting without them was a conversation."
         ]
        }
       ],
@@ -983,20 +1001,20 @@
          "TYPE"
         ],
         "text": [
-         "Label each review comment: blocking, nit or question."
+         "Label review comments as blocking, nit or question.",
+         "Authors then prioritize correctly."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "YOU",
+         "REVIEWER",
          "AUTHOR",
          "WHY"
         ],
         "text": [
-         "Explain why.",
-         "Suggest how.",
-         "Say what is good, too."
+         "Explain the why and suggest the how.",
+         "Specific praise reinforces good patterns."
         ]
        }
       ],
@@ -1041,23 +1059,23 @@
         "scene": "flow",
         "labels": [
          "ENGINEER",
-         "MANAGER",
+         "STAKEHOLDER",
          "IMPACT"
         ],
         "text": [
-         "Start with what changes for them.",
-         "Use no jargon."
+         "Lead with the impact on the listener's goals.",
+         "Define any necessary term once."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "TECH WORDS",
-         "SIMPLE WORDS"
+         "JARGON",
+         "ANALOGY"
         ],
         "text": [
-         "If you must use a term, explain it one time.",
-         "One example helps more than many words."
+         "One good analogy beats three technical paragraphs.",
+         "Check understanding by asking them to restate it."
         ]
        }
       ],
@@ -1102,24 +1120,23 @@
         "scene": "states",
         "labels": [
          "CONTEXT",
-         "DECISION",
-         "RESULT"
+         "OPTIONS",
+         "DECISION"
         ],
         "text": [
-         "An ADR records one decision.",
-         "It gives the context, the options and the result."
+         "Write ADRs for a reader one year from now.",
+         "Put options in a table with trade-offs."
         ]
        },
        {
-        "scene": "layers",
+        "scene": "lock",
         "labels": [
-         "TODAY",
-         "NEXT YEAR",
-         "NEW JOINER"
+         "CONSEQUENCES",
+         "HONESTY"
         ],
         "text": [
-         "Write for a new person next year.",
-         "Use short sentences."
+         "List negative consequences too.",
+         "Hidden costs make the ADR useless later."
         ]
        }
       ],
@@ -1168,19 +1185,19 @@
          "SYSTEM"
         ],
         "text": [
-         "Talk about the system, not the person.",
-         "Say \"the alert did not fire.\""
+         "Blameless language describes systems and decisions, not people."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "FAILURE",
-         "LEARN",
-         "FIX"
+         "INCIDENT",
+         "CONTRIBUTING FACTORS",
+         "ACTIONS"
         ],
         "text": [
-         "Each action fixes the system so the failure does not happen again."
+         "Identify contributing factors, not one root cause.",
+         "Actions change the system, not the people."
         ]
        }
       ],
@@ -1225,26 +1242,25 @@
        {
         "scene": "states",
         "labels": [
-         "NEEDS",
+         "REQUIREMENTS",
          "ENTITIES",
          "API",
          "DESIGN"
         ],
         "text": [
-         "Start with the requirements.",
-         "Then the entities, the API and the high-level design."
+         "Drive the interview: functional and non-functional requirements, entities, API, high-level design, deep dives."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "DESIGN",
-         "DEEP DIVE",
+         "ASSUME",
+         "STATE",
          "CHECK IN"
         ],
         "text": [
-         "Go deep on the hardest parts.",
-         "Check in with the interviewer often."
+         "State assumptions and numbers out loud.",
+         "Check in at each transition."
         ]
        }
       ],
@@ -1290,10 +1306,10 @@
         "labels": [
          "THREAD",
          "SUMMARY",
-         "LINE"
+         "ITEM"
         ],
         "text": [
-         "A summary has the decision, open questions, owners and dates."
+         "Summarize a long thread as decision, open questions, owners and dates, with a link to the source."
         ]
        },
        {
@@ -1303,7 +1319,7 @@
          "DECISION"
         ],
         "text": [
-         "Leave out history that does not change the decision."
+         "Drop history that does not change the decision."
         ]
        }
       ],
@@ -1351,20 +1367,20 @@
          "GUESS"
         ],
         "text": [
-         "When you do not know, say so.",
-         "Do not guess."
+         "Say \"I don't know yet\" instead of guessing.",
+         "Separate facts from assumptions."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "DON'T KNOW",
+         "UNKNOWN",
          "CHECK",
-         "REPLY"
+         "FOLLOW-UP"
         ],
         "text": [
-         "Say what you will check and when you will reply.",
-         "Then do it."
+         "Commit to what you will check and when you will reply.",
+         "Then reply on time."
         ]
        }
       ],
@@ -1412,9 +1428,8 @@
          "FIX"
         ],
         "text": [
-         "Record a 3-minute design explanation.",
-         "Score clarity, terms and focus.",
-         "Fix one thing."
+         "Record a three-minute design explanation.",
+         "Score clarity, precision and focus, then fix one thing."
         ]
        }
       ],
@@ -1457,12 +1472,12 @@
        {
         "scene": "scale",
         "labels": [
-         "LAST TIME",
-         "THIS TIME"
+         "PREVIOUS",
+         "CURRENT"
         ],
         "text": [
-         "Record a new topic.",
-         "Compare the score with last time."
+         "Record a new topic and compare scores.",
+         "Track the trend, not one result."
         ]
        }
       ],
@@ -1505,13 +1520,13 @@
        {
         "scene": "states",
         "labels": [
-         "NEEDS",
+         "REQUIREMENTS",
          "DESIGN",
          "DEEP DIVE"
         ],
         "text": [
-         "Do a full 45-minute mock interview.",
-         "Use the same talk-track every time."
+         "Run a full 45-minute mock with the same talk-track.",
+         "Score yourself on the rubric afterwards."
         ]
        }
       ],
@@ -1557,8 +1572,7 @@
          "WEEK"
         ],
         "text": [
-         "Look at your explain scores for four weeks.",
-         "The goal is 8 out of 10 or more."
+         "The exit criterion is a four-week average explain score of 8/10 or more."
         ]
        }
       ],

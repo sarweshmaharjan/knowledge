@@ -71,25 +71,25 @@
        {
         "scene": "states",
         "labels": [
-         "NEEDS",
+         "REQUIREMENTS",
          "ENTITIES",
          "API",
          "DESIGN"
         ],
         "text": [
-         "Use the same order every time: needs, entities, API, design, deep dives."
+         "Use a fixed order: requirements, core entities, API, high-level design, deep dives."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "DESIGN",
          "NUMBERS",
+         "DESIGN",
          "CHECK IN"
         ],
         "text": [
-         "Write numbers down.",
-         "Check in with the interviewer at each step."
+         "Write the numbers down and check in at each step.",
+         "You drive the session."
         ]
        }
       ]
@@ -136,18 +136,19 @@
          "DAY"
         ],
         "text": [
-         "Users per day times actions, divided by 86,400 seconds, gives requests per second."
+         "QPS is daily actions divided by 86,400.",
+         "Peak is two to ten times the average."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "EXACT",
-         "ROUGH"
+         "PRECISION",
+         "MAGNITUDE"
         ],
         "text": [
-         "Round the numbers.",
-         "The size of the number matters, not the exact value."
+         "Storage is items times size times retention.",
+         "The order of magnitude decides the design."
         ]
        }
       ]
@@ -192,22 +193,22 @@
         "scene": "layers",
         "labels": [
          "CDN",
-         "BALANCER",
-         "APP",
-         "DATABASE"
+         "LOAD BALANCER",
+         "SERVICES",
+         "DATA"
         ],
         "text": [
-         "A system uses a few standard blocks."
+         "The core blocks are load balancer, cache, CDN, queue, databases, blob storage and search."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "PROBLEM",
+         "BOTTLENECK",
          "BLOCK"
         ],
         "text": [
-         "Add a block only to fix a named problem."
+         "Add a block only to fix a named bottleneck: latency, throughput, durability or coupling."
         ]
        }
       ]
@@ -256,23 +257,24 @@
        {
         "scene": "split",
         "labels": [
-         "QUESTIONS",
+         "ACCESS PATTERNS",
          "CHOOSER",
          "DATABASE"
         ],
         "text": [
-         "Start from the questions you ask the data."
+         "Start from queries, not entities."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "SQL",
+         "RELATIONAL",
          "NOSQL"
         ],
         "text": [
-         "SQL is good for joins and transactions.",
-         "NoSQL is good for simple access at large scale."
+         "Relational fits joins and transactions.",
+         "Key-value and wide-column fit simple access at scale.",
+         "Denormalize deliberately."
         ]
        }
       ]
@@ -321,18 +323,20 @@
          "SHARD"
         ],
         "text": [
-         "Sharding splits data across machines by a key."
+         "The shard key decides balance and query cost.",
+         "Cross-shard queries are expensive."
         ]
        },
        {
         "scene": "loop",
         "labels": [
          "NODE",
-         "RING",
+         "HASH RING",
          "NODE"
         ],
         "text": [
-         "Consistent hashing moves only a few keys when a machine joins or leaves."
+         "Consistent hashing moves few keys when nodes change.",
+         "Hot keys need splitting or caching."
         ]
        }
       ]
@@ -377,23 +381,24 @@
         "scene": "flow",
         "labels": [
          "LEADER",
-         "FOLLOWER",
-         "COPY"
+         "FOLLOWERS",
+         "REPLICATION"
         ],
         "text": [
-         "The leader takes writes.",
-         "Followers copy the data."
+         "Leader-follower is simple and scales reads but needs failover.",
+         "Replication lag causes stale reads."
         ]
        },
        {
-        "scene": "states",
+        "scene": "split",
         "labels": [
-         "LEADER DOWN",
-         "ELECTION",
-         "NEW LEADER"
+         "WRITE",
+         "QUORUM",
+         "REPLICA"
         ],
         "text": [
-         "When the leader fails, the nodes choose a new leader."
+         "With R plus W greater than N, reads see the latest write.",
+         "Leader election uses Raft or a coordination service."
         ]
        }
       ]
@@ -442,23 +447,24 @@
        {
         "scene": "layers",
         "labels": [
-         "BROWSER",
+         "CLIENT",
          "CDN",
          "APP CACHE",
-         "DATABASE"
+         "DB CACHE"
         ],
         "text": [
-         "Caches can sit at many layers."
+         "Caches exist at every layer, and each adds invalidation cost."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "MANY REQUESTS",
+         "STAMPEDE",
          "DATABASE"
         ],
         "text": [
-         "Stop many misses from hitting the database at once."
+         "Choose cache-aside or write-through by read/write ratio.",
+         "Protect against stampedes with coalescing and jittered TTLs."
         ]
        }
       ]
@@ -504,23 +510,22 @@
         "labels": [
          "API",
          "QUEUE",
-         "WORKER",
+         "WORKERS",
          "DLQ"
         ],
         "text": [
-         "Accept the request fast.",
-         "Do the slow work later in a worker."
+         "Accept fast, process asynchronously, notify on completion.",
+         "Queues absorb spikes and workers scale independently."
         ]
        },
        {
-        "scene": "loop",
+        "scene": "lock",
         "labels": [
-         "TRY",
-         "FAIL",
-         "RETRY"
+         "DUPLICATE MESSAGE",
+         "IDEMPOTENT CONSUMER"
         ],
         "text": [
-         "Workers must handle the same message two times safely."
+         "Design for at-least-once delivery: retries, DLQs and idempotent consumers."
         ]
        }
       ]
@@ -565,22 +570,23 @@
         "scene": "scale",
         "labels": [
          "POLLING",
-         "WEBSOCKET"
+         "WEBSOCKETS"
         ],
         "text": [
-         "Polling asks again and again.",
-         "A WebSocket keeps one connection open."
+         "Polling is simple but wasteful.",
+         "WebSockets are bidirectional but stateful."
         ]
        },
        {
-        "scene": "flow",
+        "scene": "split",
         "labels": [
-         "SERVER",
-         "BROWSER",
-         "EVENT"
+         "CONNECTIONS",
+         "PUB/SUB",
+         "GATEWAYS"
         ],
         "text": [
-         "Server-Sent Events push updates one way, from server to browser."
+         "Server-Sent Events fit one-way streams.",
+         "Stateful connections need sticky routing or a pub/sub layer."
         ]
        }
       ]
@@ -635,23 +641,23 @@
         "scene": "flow",
         "labels": [
          "LONG URL",
-         "SERVICE",
+         "ID GENERATOR",
          "SHORT CODE"
         ],
         "text": [
-         "The service gives each long link a short code."
+         "Generate codes with a counter and base62, or a hash with collision checks."
         ]
        },
        {
         "scene": "cache",
         "labels": [
-         "USER",
-         "CACHE",
+         "CLIENT",
+         "CACHE/CDN",
          "DATABASE"
         ],
         "text": [
-         "Most traffic is reads.",
-         "Cache the redirects."
+         "Reads dominate, so cache redirects.",
+         "Choose 301 for cacheability or 302 for analytics, and process analytics asynchronously."
         ]
        }
       ]
@@ -694,23 +700,23 @@
        {
         "scene": "lock",
         "labels": [
-         "USER",
-         "API"
+         "CLIENT",
+         "LIMITER"
         ],
         "text": [
-         "Each user gets a set number of requests in each time window."
+         "Use a token bucket or sliding window in a shared fast store."
         ]
        },
        {
         "scene": "split",
         "labels": [
-         "SERVERS",
-         "SHARED STORE",
+         "API NODES",
+         "REDIS",
          "COUNTER"
         ],
         "text": [
-         "All servers share one fast counter.",
-         "The update must be atomic."
+         "Use atomic operations to avoid races.",
+         "Decide fail-open or fail-closed and justify it."
         ]
        }
       ]
@@ -756,23 +762,23 @@
         "labels": [
          "EVENT",
          "PREFERENCES",
-         "CHANNEL"
+         "CHANNEL QUEUE"
         ],
         "text": [
-         "Check each user's preferences, then send to push, email or SMS."
+         "Pipeline: ingest, check preferences, then per-channel queues to providers."
         ]
        },
        {
         "scene": "queue",
         "labels": [
          "EVENT",
-         "QUEUE",
-         "SENDER",
+         "CHANNEL QUEUE",
+         "PROVIDER",
          "DLQ"
         ],
         "text": [
-         "Each channel has a queue.",
-         "Retry failures and remove duplicates."
+         "Deduplicate and rate-limit per user.",
+         "Track delivery status and retry with backoff."
         ]
        }
       ]
@@ -826,24 +832,23 @@
        {
         "scene": "scale",
         "labels": [
-         "PUSH ON WRITE",
-         "PULL ON READ"
+         "FAN-OUT ON WRITE",
+         "FAN-OUT ON READ"
         ],
         "text": [
-         "Push puts each post in followers' feeds at once.",
-         "Pull builds the feed when you open it."
+         "Fan-out on write gives fast reads but is expensive for celebrity accounts."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "POST",
-         "MIX",
-         "FEED"
+         "HYBRID",
+         "TIMELINES"
         ],
         "text": [
-         "Use push for most users.",
-         "Use pull for users with very many followers."
+         "Use a hybrid: push for most accounts, pull for high-follower accounts.",
+         "Ranking can be a separate service."
         ]
        }
       ]
@@ -891,11 +896,11 @@
         "scene": "flow",
         "labels": [
          "SENDER",
-         "GATEWAY",
-         "RECEIVER"
+         "CONNECTION GATEWAY",
+         "RECIPIENT"
         ],
         "text": [
-         "Each user keeps a connection to a gateway."
+         "Persistent connections terminate at gateways that route by user."
         ]
        },
        {
@@ -906,8 +911,8 @@
          "READ"
         ],
         "text": [
-         "Sequence numbers keep messages in order.",
-         "Receipts show the status."
+         "Per-conversation sequence numbers keep order.",
+         "Store messages for offline delivery and emit receipts as events."
         ]
        }
       ]
@@ -955,11 +960,11 @@
        {
         "scene": "lock",
         "labels": [
-         "TWO USERS",
-         "ONE SEAT"
+         "CONCURRENT BUYERS",
+         "SEAT"
         ],
         "text": [
-         "Two people must not book the same seat."
+         "Prevent double booking with locks or conditional writes."
         ]
        },
        {
@@ -970,8 +975,8 @@
          "CONFIRM"
         ],
         "text": [
-         "Hold the seat for a short time.",
-         "Confirm it after payment."
+         "Use a time-limited hold, then confirm on payment.",
+         "A virtual waiting room absorbs on-sale spikes."
         ]
        }
       ]
@@ -1025,23 +1030,22 @@
         "scene": "split",
         "labels": [
          "MAP",
-         "CELLS",
+         "GEOHASH CELLS",
          "CELL"
         ],
         "text": [
-         "Split the map into cells.",
-         "Find drivers in near cells."
+         "Index driver locations with geohash, quadtrees or S2 cells.",
+         "Location data is high-write and short-lived."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "RIDER",
-         "DRIVER"
+         "MATCH",
+         "DRIVER LOCK"
         ],
         "text": [
-         "Lock a driver when you match.",
-         "No driver gets two riders."
+         "Lock the driver during matching to prevent double assignment."
         ]
        }
       ]
@@ -1085,22 +1089,22 @@
         "scene": "lock",
         "labels": [
          "RETRY",
-         "SAME PAYMENT"
+         "IDEMPOTENCY KEY"
         ],
         "text": [
-         "Every payment call has an idempotency key.",
-         "A retry never charges two times."
+         "Put an idempotency key on every external payment call.",
+         "Retries must never double-charge."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "DEBIT",
-         "CREDIT"
+         "DEBITS",
+         "CREDITS"
         ],
         "text": [
-         "A double-entry ledger records each payment two times.",
-         "The totals always match."
+         "A double-entry ledger is the source of truth.",
+         "Reconcile with provider reports to catch drift."
         ]
        }
       ]
@@ -1144,13 +1148,13 @@
        {
         "scene": "states",
         "labels": [
-         "ORDER",
-         "VERIFY",
-         "PACK",
-         "SHIP"
+         "PLACED",
+         "VERIFIED",
+         "PACKED",
+         "SHIPPED"
         ],
         "text": [
-         "An order moves through clear states."
+         "Model the order as an explicit state machine with allowed transitions."
         ]
        },
        {
@@ -1158,11 +1162,11 @@
         "labels": [
          "STEP",
          "FAIL",
-         "RETRY"
+         "COMPENSATE"
         ],
         "text": [
-         "Each step retries or undoes itself.",
-         "You can see where each order is stuck."
+         "Each step is asynchronous with retries and compensation.",
+         "Per-order observability shows where each order is stuck."
         ]
        }
       ]

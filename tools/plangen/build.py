@@ -1,7 +1,7 @@
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import re, urllib.parse
-import content_claude, content_aws, content_other, content_bonus, content_explain, content_explain2
+import content_claude, content_aws, content_other, content_bonus, content_explain_le
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -66,9 +66,8 @@ def parse_step(raw):
     sentences = [x.strip() for x in re.split(r'(?<=[.!?"])\s+(?=[A-Z"0-9])', body.strip()) if x.strip()]
     return dict(scene=scene, labels=[l.strip() for l in labels.split(",")] if labels else None, text=sentences)
 
-for tid, raws in content_explain2.R.items():
-    assert tid not in content_explain.E, f"duplicate explanation {tid}"
-    content_explain.E[tid] = [parse_step(r) for r in raws]
+EXPLAIN = {tid: [parse_step(r) for r in raws] for tid, raws in content_explain_le.R.items()}
+MAX_WORDS = 25  # ASD-STE100 limit for descriptive sentences
 
 def template_explain(t):
     """Short standard explanations for labs, practice sets and exam-day quests."""
@@ -108,21 +107,16 @@ def resources(goal_id, t):
                     url="https://www.youtube.com/results?search_query=" + urllib.parse.quote_plus(f"{q} explained")))
     return out
 all_ids = {t["id"] for g in GOALS for (_, _, t) in g["items"]}
-for tid, steps in content_explain.E.items():
+for tid in EXPLAIN:
     assert tid in all_ids, f"explanation for unknown topic {tid}"
-    for st in steps:
-        assert st["scene"] in SCENES, f"{tid}: bad scene {st['scene']}"
-        for sentence in st["text"]:
-            n = len(sentence.split())
-            assert n <= 20, f"{tid}: STE sentence too long ({n} words): {sentence}"
 for g in GOALS:
     for (_, _, t) in g["items"]:
-        t["explain"] = content_explain.E.get(t["id"]) or template_explain(t)
+        t["explain"] = EXPLAIN.get(t["id"]) or template_explain(t)
         for st in t["explain"]:
             assert st["scene"] in SCENES, f"{t['id']}: bad scene {st['scene']}"
             for sentence in st["text"]:
                 n = len(sentence.split())
-                assert n <= 20, f"{t['id']}: STE sentence too long ({n} words): {sentence}"
+                assert n <= MAX_WORDS, f"{t['id']}: STE sentence too long ({n} words): {sentence}"
         have = {l.get("url") for l in t.get("learn") or []}
         t["learn"] = (t.get("learn") or []) + [r for r in resources(g["id"], t) if r["url"] not in have]
 

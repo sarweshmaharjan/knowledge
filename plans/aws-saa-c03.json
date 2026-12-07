@@ -75,23 +75,12 @@
        {
         "scene": "lock",
         "labels": [
-         "USER",
-         "S3 BUCKET"
+         "REQUEST",
+         "EVALUATION"
         ],
         "text": [
-         "AWS checks every request against rules called policies.",
-         "A request needs an \"allow\" to pass."
-        ]
-       },
-       {
-        "scene": "scale",
-        "labels": [
-         "ALLOW",
-         "DENY"
-        ],
-        "text": [
-         "Sometimes one rule allows and another rule denies.",
-         "A deny always wins."
+         "IAM evaluates identity, resource, boundary, session and SCP policies together.",
+         "An explicit deny anywhere ends the evaluation."
         ]
        },
        {
@@ -99,11 +88,22 @@
         "labels": [
          "SCP",
          "BOUNDARY",
-         "POLICY"
+         "IDENTITY POLICY"
         ],
         "text": [
-         "Some rules set limits from above.",
-         "The request passes only if all layers allow it."
+         "The effective permission is the intersection of all applicable layers.",
+         "An allow in one layer does not override a missing allow in another."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "PRINCIPAL",
+         "CONDITIONS"
+        ],
+        "text": [
+         "Tighten access with condition keys like aws:PrincipalOrgID and aws:SourceVpce.",
+         "Least privilege is a design default, not a cleanup task."
         ]
        }
       ],
@@ -149,14 +149,26 @@
       "domain": "Secure",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "flow",
         "labels": [
-         "APP",
-         "ROLE"
+         "PRINCIPAL",
+         "STS",
+         "ASSUMEROLE"
         ],
         "text": [
-         "A role is like a visitor badge.",
-         "An app puts on the role and gets short-time keys."
+         "A role gives temporary credentials through STS AssumeRole.",
+         "No long-lived access keys exist."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "TRUST POLICY",
+         "PERMISSION POLICY"
+        ],
+        "text": [
+         "The trust policy controls who can assume the role.",
+         "The permission policy controls what the role can do."
         ]
        },
        {
@@ -164,23 +176,11 @@
         "labels": [
          "ACCOUNT A",
          "ACCOUNT B",
-         "ASSUME ROLE"
+         "CROSS-ACCOUNT"
         ],
         "text": [
-         "Account A can use a role in account B.",
-         "The trust policy says who can use the badge."
-        ]
-       },
-       {
-        "scene": "states",
-        "labels": [
-         "GET KEYS",
-         "USE",
-         "EXPIRE"
-        ],
-        "text": [
-         "The keys stop working after a short time.",
-         "No long-time keys stay in your code."
+         "For third parties, require an external ID to prevent the confused deputy problem.",
+         "For EC2, use instance profiles."
         ]
        }
       ],
@@ -235,23 +235,34 @@
         "scene": "layers",
         "labels": [
          "ORGANIZATION",
-         "TEAM GROUP",
+         "OU",
          "ACCOUNT"
         ],
         "text": [
-         "An organization holds many AWS accounts.",
-         "You put accounts into groups."
+         "Organizations groups accounts into OUs.",
+         "SCPs attach to OUs and set the maximum available permissions."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "ACCOUNT",
-         "OTHER REGION"
+         "SCP",
+         "ACCOUNT"
         ],
         "text": [
-         "An SCP sets the most an account can do.",
-         "An SCP never gives permission. It only takes it away."
+         "SCPs never grant permissions.",
+         "They do not restrict the management account, so keep workloads out of it."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "LANDING ZONE",
+         "GUARDRAILS",
+         "ACCOUNTS"
+        ],
+        "text": [
+         "Control Tower automates a landing zone with preventive and detective guardrails."
         ]
        }
       ],
@@ -301,35 +312,34 @@
         "labels": [
          "VPC",
          "SUBNET",
-         "SERVER"
+         "ROUTE TABLE"
         ],
         "text": [
-         "A VPC is your private network in AWS.",
-         "Subnets are rooms inside it. Each room is in one data center."
-        ]
-       },
-       {
-        "scene": "flow",
-        "labels": [
-         "PUBLIC SUBNET",
-         "INTERNET",
-         "ROUTE"
-        ],
-        "text": [
-         "A public subnet has a road to the internet.",
-         "A route table is the map of roads."
+         "A subnet lives in one AZ.",
+         "Its route table makes it public, with a route to an internet gateway, or private."
         ]
        },
        {
         "scene": "flow",
         "labels": [
          "PRIVATE SUBNET",
-         "NAT",
-         "OUT ONLY"
+         "NAT GATEWAY",
+         "EGRESS"
         ],
         "text": [
-         "A private subnet has no road in.",
-         "A NAT gateway lets it go out, but nobody comes in."
+         "A NAT gateway gives private subnets outbound-only internet access.",
+         "It has hourly and per-GB costs."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CIDR",
+         "PEERING"
+        ],
+        "text": [
+         "Plan CIDR ranges up front.",
+         "Overlapping ranges block peering, Transit Gateway routing and hybrid connectivity later."
         ]
        }
       ],
@@ -383,34 +393,34 @@
        {
         "scene": "lock",
         "labels": [
-         "TRAFFIC",
-         "SERVER"
+         "SECURITY GROUP",
+         "ENI"
         ],
         "text": [
-         "A security group is a guard at each server.",
-         "It remembers who went out. It lets the answer come back."
+         "Security groups are stateful and attach to ENIs.",
+         "They support allow rules only, and return traffic is automatic."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "TRAFFIC",
+         "NACL",
          "SUBNET"
         ],
         "text": [
-         "A network ACL is a guard at the room door.",
-         "It does not remember. You must allow both directions."
+         "NACLs are stateless, ordered and subnet-wide.",
+         "You must allow ephemeral return ports explicitly."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "SECURITY GROUP",
-         "NETWORK ACL"
+         "SG REFERENCE",
+         "NACL DENY"
         ],
         "text": [
-         "Use security groups for most rules.",
-         "Use network ACLs to block a bad address for the whole room."
+         "Use SG-to-SG references for tier-to-tier rules.",
+         "Use NACLs for coarse subnet-wide denies, like blocking a CIDR."
         ]
        }
       ],
@@ -456,37 +466,37 @@
       "domain": "Secure",
       "explain": [
        {
-        "scene": "lock",
-        "labels": [
-         "DATA KEY",
-         "DATA"
-        ],
-        "text": [
-         "A data key locks your data.",
-         "KMS keeps the master key that locks the data key."
-        ]
-       },
-       {
         "scene": "layers",
         "labels": [
-         "MASTER KEY",
+         "KMS KEY",
          "DATA KEY",
          "DATA"
         ],
         "text": [
-         "This is envelope encryption.",
-         "The master key never leaves KMS."
+         "KMS uses envelope encryption.",
+         "A data key encrypts data, and the KMS key encrypts the data key."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "AWS KEY",
-         "YOUR KEY"
+         "AWS MANAGED",
+         "CUSTOMER MANAGED"
         ],
         "text": [
-         "AWS can manage the key for you.",
-         "Your own key gives you more control and its own rules."
+         "Customer managed keys give you key policies, rotation control, cross-account use and audit.",
+         "AWS managed keys give convenience."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "KEY POLICY",
+         "PRINCIPAL"
+        ],
+        "text": [
+         "Key policies are resource policies.",
+         "A principal needs both the key policy and IAM to allow use."
         ]
        }
       ],
@@ -544,20 +554,31 @@
          "BUCKET"
         ],
         "text": [
-         "Block Public Access keeps buckets private.",
-         "Turn it on for the whole account."
+         "Enable Block Public Access at the account level.",
+         "Use bucket owner enforced to disable ACLs."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "YOU",
-         "FRIEND",
-         "SHORT LINK"
+         "OWNER",
+         "CLIENT",
+         "PRESIGNED URL"
         ],
         "text": [
-         "A presigned URL shares one file for a short time.",
-         "After that time, the link stops working."
+         "Presigned URLs grant time-limited access to one object.",
+         "They carry the signer's permissions, so sign with a scoped role."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "BUCKET POLICY",
+         "CONDITIONS"
+        ],
+        "text": [
+         "Restrict buckets by VPC endpoint or organization with policy conditions.",
+         "Default to SSE-KMS for sensitive data."
         ]
        }
       ],
@@ -602,25 +623,25 @@
       "domain": "Secure",
       "explain": [
        {
-        "scene": "lock",
-        "labels": [
-         "APP",
-         "SECRET"
-        ],
-        "text": [
-         "Never put passwords in your code.",
-         "Keep them in a secret store."
-        ]
-       },
-       {
         "scene": "scale",
         "labels": [
          "SECRETS MANAGER",
          "PARAMETER STORE"
         ],
         "text": [
-         "Secrets Manager changes passwords for you on a schedule.",
-         "Parameter Store is cheaper but does not change them."
+         "Secrets Manager adds native rotation and cross-region replication at a per-secret cost.",
+         "Parameter Store SecureString is cheaper but has no native rotation."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CODE",
+         "SECRET"
+        ],
+        "text": [
+         "Never store secrets in code, AMIs or images.",
+         "Fetch them at runtime with a scoped role, and cache them briefly."
         ]
        }
       ],
@@ -674,35 +695,36 @@
        {
         "scene": "flow",
         "labels": [
-         "PRIVATE APP",
-         "S3",
-         "INTERNET"
-        ],
-        "text": [
-         "Without an endpoint, traffic to S3 goes out through the internet."
-        ]
-       },
-       {
-        "scene": "flow",
-        "labels": [
-         "PRIVATE APP",
+         "PRIVATE SUBNET",
          "S3",
          "ENDPOINT"
         ],
         "text": [
-         "A VPC endpoint is a private door to the service.",
-         "The traffic stays inside AWS."
+         "VPC endpoints keep service traffic on the AWS network.",
+         "Traffic does not need a NAT gateway or internet gateway."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "GATEWAY",
-         "INTERFACE"
+         "GATEWAY ENDPOINT",
+         "INTERFACE ENDPOINT"
         ],
         "text": [
-         "Gateway endpoints are free and work for S3 and DynamoDB.",
-         "Interface endpoints work for most services but cost money each hour."
+         "Gateway endpoints serve S3 and DynamoDB through route tables at no charge.",
+         "Interface endpoints are ENIs with hourly and per-GB costs."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "CONSUMER VPC",
+         "PRIVATELINK",
+         "SERVICE"
+        ],
+        "text": [
+         "PrivateLink exposes your own service privately to other VPCs.",
+         "It avoids peering and overlapping-CIDR problems."
         ]
        }
       ],
@@ -750,25 +772,37 @@
        {
         "scene": "lock",
         "labels": [
-         "ATTACKER",
-         "WEBSITE"
+         "REQUESTS",
+         "WAF"
         ],
         "text": [
-         "WAF checks web requests and blocks bad ones.",
-         "Shield protects against floods of traffic."
+         "WAF filters layer-7 requests on CloudFront, ALB and API Gateway.",
+         "Shield Standard is automatic; Advanced adds DDoS response and cost protection."
         ]
        },
        {
         "scene": "split",
         "labels": [
-         "AWS ACCOUNT",
-         "GUARDS",
-         "ALERT"
+         "ACCOUNT",
+         "DETECTORS",
+         "FINDING"
         ],
         "text": [
-         "GuardDuty looks for strange activity.",
-         "Macie finds private data in S3.",
-         "Inspector finds weak software."
+         "GuardDuty detects threats from logs.",
+         "Macie classifies sensitive S3 data.",
+         "Inspector scans for vulnerabilities."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "FINDING",
+         "SECURITY HUB",
+         "RESPONSE"
+        ],
+        "text": [
+         "Security Hub aggregates findings.",
+         "Route high-severity findings to an automated or on-call response."
         ]
        }
       ],
@@ -820,26 +854,38 @@
       "domain": "Secure",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "flow",
         "labels": [
          "USER",
-         "APP"
+         "USER POOL",
+         "JWT"
         ],
         "text": [
-         "A Cognito user pool signs users in.",
-         "It gives the app a token."
+         "A Cognito user pool handles sign-up and sign-in.",
+         "It issues JWTs to the app."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "APP",
-         "AWS",
-         "TOKEN"
+         "JWT",
+         "IDENTITY POOL",
+         "AWS CREDENTIALS"
         ],
         "text": [
-         "An identity pool changes that token into short-time AWS keys.",
-         "Then the app can use AWS directly."
+         "An identity pool exchanges tokens for temporary AWS credentials.",
+         "The client can then call AWS services directly."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "API GATEWAY",
+         "AUTHORIZER"
+        ],
+        "text": [
+         "API Gateway validates JWTs with a Cognito or Lambda authorizer.",
+         "Authorization logic stays out of each backend."
         ]
        }
       ],
@@ -887,24 +933,36 @@
        {
         "scene": "states",
         "labels": [
-         "CALL",
-         "LOG",
-         "BUCKET"
+         "API CALL",
+         "CLOUDTRAIL",
+         "S3"
         ],
         "text": [
-         "CloudTrail writes down every API call.",
-         "It records who did what and when."
+         "CloudTrail records API activity.",
+         "An organization trail to a locked, separate log account resists tampering."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "RULES",
-         "RESOURCES"
+         "CLOUDTRAIL",
+         "CONFIG"
         ],
         "text": [
-         "Config records how each resource is set up.",
-         "Config rules tell you if a setup breaks your rules."
+         "CloudTrail answers who did what.",
+         "Config answers what the configuration was and whether it complied."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CHANGE",
+         "CONFIG RULE",
+         "REMEDIATE"
+        ],
+        "text": [
+         "Config rules evaluate compliance continuously.",
+         "Pair them with automatic remediation for common drift."
         ]
        }
       ],
@@ -958,13 +1016,14 @@
        {
         "scene": "layers",
         "labels": [
-         "VERSIONS",
+         "VERSIONING",
          "OBJECT LOCK",
-         "BACKUP"
+         "REPLICATION"
         ],
         "text": [
-         "S3 versioning keeps old copies of files.",
-         "Object Lock stops anyone from deleting them."
+         "Versioning protects against overwrite.",
+         "Object Lock gives WORM retention.",
+         "Cross-region replication protects against regional loss."
         ]
        },
        {
@@ -972,22 +1031,23 @@
         "labels": [
          "REGION A",
          "REGION B",
-         "SNAPSHOT"
+         "SNAPSHOT COPY"
         ],
         "text": [
-         "Copy snapshots to another region.",
-         "Then a disaster in one region does not lose your data."
+         "EBS and RDS snapshots are incremental.",
+         "Copy them cross-region and cross-account for ransomware resilience."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "AWS BACKUP",
-         "RULES",
+         "POLICY",
          "SERVICES"
         ],
         "text": [
-         "AWS Backup sets one backup plan for many services."
+         "AWS Backup centralizes backup plans and vault lock across services.",
+         "Test restores, because an untested backup is a hope."
         ]
        }
       ],
@@ -1034,24 +1094,36 @@
        {
         "scene": "layers",
         "labels": [
-         "LOAD BALANCER",
-         "APP",
-         "DATABASE"
+         "ALB",
+         "APP TIER",
+         "DATA TIER"
         ],
         "text": [
-         "Only the load balancer is public.",
-         "The app and the database stay private."
+         "Only the load balancer is internet-facing.",
+         "App and data tiers sit in private subnets."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "APP",
-         "DATABASE"
+         "APP TIER",
+         "DATA TIER"
         ],
         "text": [
-         "Each layer allows traffic only from the layer above it.",
-         "Use roles, not stored keys."
+         "Allow each tier only from the tier above with SG references.",
+         "Use roles, encryption and logging at every layer."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "BREACH",
+         "TIERS",
+         "BLAST RADIUS"
+        ],
+        "text": [
+         "Defense in depth limits blast radius.",
+         "One compromised tier must not give direct access to data."
         ]
        }
       ],
@@ -1103,13 +1175,13 @@
        {
         "scene": "states",
         "labels": [
-         "READ",
-         "ANSWER",
-         "RULE"
+         "TIMED SET",
+         "MISSES",
+         "RULES"
         ],
         "text": [
-         "Answer 20 security questions with a timer.",
-         "For each wrong answer, write the rule you missed."
+         "Answer 20 domain-1 questions at 90 seconds each.",
+         "Write the rule behind every miss in one line."
         ]
        }
       ],
@@ -1154,13 +1226,13 @@
        {
         "scene": "loop",
         "labels": [
-         "REDO",
+         "WEAK TOPIC",
          "EXPLAIN",
-         "CHECK"
+         "RETEST"
         ],
         "text": [
-         "Study your three weakest security topics again.",
-         "Explain each one out loud in 60 seconds."
+         "Re-study the three weakest security topics.",
+         "Explain each out loud with the exact terms, then retest."
         ]
        }
       ],
@@ -1214,13 +1286,13 @@
        {
         "scene": "split",
         "labels": [
-         "USERS",
          "REGION",
-         "ZONE"
+         "AZS",
+         "AZ"
         ],
         "text": [
-         "A region has many Availability Zones.",
-         "Each zone is a separate data center."
+         "An AZ is one or more isolated data centers.",
+         "Multi-AZ survives a facility failure inside one region."
         ]
        },
        {
@@ -1230,8 +1302,18 @@
          "MULTI-REGION"
         ],
         "text": [
-         "Multi-AZ survives the loss of one data center.",
-         "Multi-region survives the loss of a whole region, but costs more."
+         "Multi-region survives a regional outage but adds data replication, routing and cost complexity."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "TARGET",
+         "COST"
+        ],
+        "text": [
+         "Derive the topology from the availability target and RTO/RPO.",
+         "Stateless tiers make every option cheaper."
         ]
        }
       ],
@@ -1277,38 +1359,38 @@
       "domain": "Resilient",
       "explain": [
        {
-        "scene": "split",
-        "labels": [
-         "USERS",
-         "LOAD BALANCER",
-         "SERVER"
-        ],
-        "text": [
-         "A load balancer shares traffic across servers.",
-         "It sends traffic only to healthy servers."
-        ]
-       },
-       {
-        "scene": "states",
-        "labels": [
-         "LOW",
-         "BUSY",
-         "MORE SERVERS"
-        ],
-        "text": [
-         "Auto Scaling adds servers when traffic goes up.",
-         "It removes servers when traffic goes down."
-        ]
-       },
-       {
         "scene": "scale",
         "labels": [
          "ALB",
          "NLB"
         ],
         "text": [
-         "Use ALB for web traffic and path rules.",
-         "Use NLB for very fast TCP traffic and fixed IP addresses."
+         "ALB routes HTTP by host and path.",
+         "NLB handles TCP and UDP at very high throughput with static IPs."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "METRIC",
+         "TARGET TRACKING",
+         "CAPACITY"
+        ],
+        "text": [
+         "Target tracking keeps a metric, like CPU or requests per target, at a set value.",
+         "It is the default scaling policy."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "HEALTH CHECK",
+         "REPLACE",
+         "SERVE"
+        ],
+        "text": [
+         "Health checks plus multiple AZs give self-healing.",
+         "Tune deregistration delay and warm-up to avoid flapping."
         ]
        }
       ],
@@ -1493,39 +1575,39 @@
        {
         "scene": "queue",
         "labels": [
-         "APP",
-         "QUEUE",
-         "WORKER",
+         "PRODUCER",
+         "SQS",
+         "CONSUMER",
          "DLQ"
         ],
         "text": [
-         "A queue holds messages until a worker takes them.",
-         "The worker and the app do not wait for each other."
+         "SQS decouples producers from consumers and absorbs spikes.",
+         "Standard queues give at-least-once delivery; FIFO gives ordered, exactly-once processing per group."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "TAKEN",
-         "HIDDEN",
+         "RECEIVE",
+         "INVISIBLE",
          "VISIBLE"
         ],
         "text": [
-         "When a worker takes a message, the queue hides it for a time.",
-         "If the worker fails, the message comes back."
+         "Received messages become invisible for the visibility timeout.",
+         "Set the timeout above the maximum processing time, or you get duplicates."
         ]
        },
        {
         "scene": "queue",
         "labels": [
-         "APP",
-         "QUEUE",
-         "WORKER",
+         "PRODUCER",
+         "SQS",
+         "CONSUMER",
          "DLQ"
         ],
         "text": [
-         "After too many failures, the message goes to the dead-letter queue.",
-         "You fix it and send it back."
+         "maxReceiveCount moves poison messages to a DLQ.",
+         "Alarm on DLQ depth and use redrive after the fix."
         ]
        }
       ],
@@ -1573,25 +1655,36 @@
        {
         "scene": "split",
         "labels": [
-         "EVENT",
-         "SNS TOPIC",
-         "QUEUE"
+         "PUBLISHER",
+         "SNS",
+         "SQS"
         ],
         "text": [
-         "SNS sends one message to many subscribers at the same time.",
-         "This is fan-out."
+         "SNS fans out one message to many subscribers.",
+         "SNS to SQS fan-out gives each consumer a durable, independent queue."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "EVENT",
+         "SOURCE",
          "EVENTBRIDGE",
-         "RULE"
+         "TARGET"
         ],
         "text": [
-         "EventBridge sends each event to targets by rules.",
-         "A rule matches the content of the event."
+         "EventBridge routes events by content-based rules.",
+         "It supports SaaS sources, schedules, archive and replay."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SNS",
+         "EVENTBRIDGE"
+        ],
+        "text": [
+         "Use SNS for high-throughput simple fan-out.",
+         "Use EventBridge for routing by content across many producers and consumers."
         ]
        }
       ],
@@ -1776,13 +1869,13 @@
        {
         "scene": "states",
         "labels": [
-         "START",
-         "STEP",
-         "DONE"
+         "TASK",
+         "CHOICE",
+         "END"
         ],
         "text": [
-         "Step Functions runs your steps in order.",
-         "It handles retries and errors for you."
+         "Step Functions orchestrates steps as a state machine.",
+         "Built-in Retry and Catch replace custom error-handling code."
         ]
        },
        {
@@ -1792,8 +1885,7 @@
          "TASK TOKEN"
         ],
         "text": [
-         "A Wait state pauses for a set time.",
-         "A task token pauses until an outside system replies."
+         "A Wait state pauses for a duration or timestamp. .waitForTaskToken pauses until an external system calls back with the token."
         ]
        },
        {
@@ -1803,8 +1895,8 @@
          "EXPRESS"
         ],
         "text": [
-         "Standard runs long and keeps a full history.",
-         "Express runs short, fast and in high volume."
+         "Standard workflows run up to a year with exactly-once execution and full history.",
+         "Express workflows suit high-volume, short-lived events."
         ]
        }
       ],
@@ -1852,24 +1944,24 @@
        {
         "scene": "loop",
         "labels": [
-         "CALL",
+         "ASYNC INVOKE",
          "FAIL",
          "RETRY"
         ],
         "text": [
-         "Lambda retries some failed calls.",
-         "Send the final failures to a destination or a dead-letter queue."
+         "Asynchronous invocations retry twice by default.",
+         "Route final failures to an on-failure destination or DLQ."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "TRAFFIC",
+         "REGION POOL",
          "FUNCTION"
         ],
         "text": [
-         "Reserved concurrency sets a limit for one function.",
-         "Provisioned concurrency keeps functions warm and ready."
+         "Reserved concurrency caps one function and protects downstream systems.",
+         "Provisioned concurrency removes cold starts at a cost."
         ]
        },
        {
@@ -1877,11 +1969,11 @@
         "labels": [
          "START",
          "15 MIN",
-         "STOP"
+         "TIMEOUT"
         ],
         "text": [
-         "A Lambda function runs for 15 minutes or less.",
-         "Use Step Functions or containers for longer work."
+         "The 15-minute limit is a design signal.",
+         "Use Step Functions or containers for long or stateful work."
         ]
        }
       ],
@@ -2066,25 +2158,37 @@
        {
         "scene": "flow",
         "labels": [
-         "MAIN DB",
+         "PRIMARY",
          "STANDBY",
-         "COPY"
+         "SYNC REPLICATION"
         ],
         "text": [
-         "Multi-AZ keeps a standby copy in another zone.",
-         "If the main database fails, the standby takes over."
+         "Multi-AZ keeps a synchronous standby for automatic failover.",
+         "The classic standby serves no reads."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "APP",
-         "MAIN DB",
+         "PRIMARY",
          "READ REPLICA"
         ],
         "text": [
-         "Read replicas take read traffic.",
-         "They copy data a short time after the main database."
+         "Read replicas use asynchronous replication for read scaling and cross-region DR.",
+         "Reads can be stale by the replication lag."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "LAMBDA",
+         "RDS PROXY",
+         "DATABASE"
+        ],
+        "text": [
+         "RDS Proxy pools connections.",
+         "It protects the database from Lambda connection storms and shortens failover impact."
         ]
        }
       ],
@@ -2133,23 +2237,35 @@
         "scene": "split",
         "labels": [
          "WRITER",
-         "STORAGE",
-         "COPY"
+         "CLUSTER VOLUME",
+         "COPIES"
         ],
         "text": [
-         "Aurora keeps six copies of your data in three zones."
+         "Aurora separates compute from a shared storage volume with six copies across three AZs.",
+         "Failover is fast because storage is shared."
         ]
        },
        {
-        "scene": "split",
+        "scene": "flow",
         "labels": [
-         "APP",
-         "AURORA",
-         "READER"
+         "PRIMARY REGION",
+         "SECONDARY",
+         "GLOBAL DATABASE"
         ],
         "text": [
-         "You can add up to 15 readers.",
-         "Global Database copies data to other regions fast."
+         "Global Database replicates to other regions in about a second.",
+         "It supports low-latency global reads and fast regional recovery."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "PROVISIONED",
+         "SERVERLESS V2"
+        ],
+        "text": [
+         "Serverless v2 scales capacity in fine steps.",
+         "It suits variable load; steady load is often cheaper provisioned."
         ]
        }
       ],
@@ -2334,25 +2450,25 @@
        {
         "scene": "split",
         "labels": [
-         "ITEM",
-         "TABLE",
+         "ITEMS",
+         "PARTITION KEY",
          "PARTITION"
         ],
         "text": [
-         "The partition key decides where DynamoDB stores each item.",
-         "Good keys spread items evenly."
+         "The partition key decides data distribution.",
+         "A low-cardinality key creates hot partitions and throttling."
         ]
        },
        {
         "scene": "layers",
         "labels": [
-         "TABLE",
-         "INDEX",
-         "QUERY"
+         "ACCESS PATTERNS",
+         "KEYS",
+         "INDEXES"
         ],
         "text": [
-         "Design the table for your questions first.",
-         "An index lets you ask a second kind of question."
+         "Design keys from access patterns first.",
+         "A GSI adds a second access pattern with eventual consistency."
         ]
        },
        {
@@ -2363,8 +2479,8 @@
          "DYNAMODB"
         ],
         "text": [
-         "DAX is a cache in front of DynamoDB.",
-         "It gives very fast reads."
+         "DAX gives microsecond reads for read-heavy workloads.",
+         "Streams emit item changes for event-driven processing."
         ]
        }
       ],
@@ -2412,11 +2528,13 @@
        {
         "scene": "scale",
         "labels": [
-         "CHEAP",
-         "FAST"
+         "RTO/RPO",
+         "COST"
         ],
         "text": [
-         "A faster recovery costs more money."
+         "RTO is acceptable downtime.",
+         "RPO is acceptable data loss.",
+         "Both drive the DR strategy and its cost."
         ]
        },
        {
@@ -2428,20 +2546,20 @@
          "ACTIVE"
         ],
         "text": [
-         "Backup and restore is cheap but slow.",
-         "Pilot light and warm standby are faster.",
-         "Active-active is fastest and most expensive."
+         "Backup and restore is cheapest with hours of RTO.",
+         "Pilot light, warm standby and active-active trade cost for faster recovery."
         ]
        },
        {
-        "scene": "lock",
+        "scene": "loop",
         "labels": [
-         "OUTAGE",
-         "DATA"
+         "PLAN",
+         "GAME DAY",
+         "FIX"
         ],
         "text": [
-         "RTO is how long you can be down.",
-         "RPO is how much data you can lose."
+         "A DR plan without regular failover tests is untested.",
+         "Run game days and measure the real RTO."
         ]
        }
       ],
@@ -2626,24 +2744,35 @@
        {
         "scene": "split",
         "labels": [
-         "USER",
+         "DNS QUERY",
          "ROUTE 53",
-         "REGION"
+         "ENDPOINT"
         ],
         "text": [
-         "Route 53 answers \"where is this website?\"",
-         "It can send users to different places."
+         "Route 53 policies include simple, weighted, latency, failover, geolocation, geoproximity and multivalue."
         ]
        },
        {
-        "scene": "scale",
+        "scene": "states",
         "labels": [
-         "LATENCY",
+         "HEALTHY",
+         "CHECK FAILS",
          "FAILOVER"
         ],
         "text": [
-         "Latency routing sends users to the fastest region.",
-         "Failover routing sends users away from an unhealthy region."
+         "Health checks drive failover routing.",
+         "DNS TTL limits how fast clients follow a change."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "APEX",
+         "ALIAS",
+         "AWS RESOURCE"
+        ],
+        "text": [
+         "Alias records point the zone apex to AWS resources at no query cost."
         ]
        }
       ],
@@ -2696,20 +2825,31 @@
          "ORIGIN"
         ],
         "text": [
-         "CloudFront keeps copies of your content near users.",
-         "Users get content fast."
+         "CloudFront caches at edge locations.",
+         "Origin access control keeps the S3 origin private."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "USER",
-         "AWS NETWORK",
-         "FIXED IP"
+         "CLIENT",
+         "ANYCAST IP",
+         "AWS BACKBONE"
         ],
         "text": [
-         "Global Accelerator gives fixed IP addresses.",
-         "It sends traffic over the fast AWS network."
+         "Global Accelerator gives static anycast IPs and routes over the AWS backbone.",
+         "It fits non-HTTP traffic and fast regional failover."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "CLOUDFRONT",
+         "GLOBAL ACCELERATOR"
+        ],
+        "text": [
+         "Choose CloudFront for cacheable HTTP content.",
+         "Choose Global Accelerator for TCP/UDP, static IPs or instant failover."
         ]
        }
       ],
@@ -2895,12 +3035,12 @@
         "scene": "split",
         "labels": [
          "WORKLOAD",
-         "CHOOSER",
+         "FAMILY",
          "INSTANCE"
         ],
         "text": [
-         "Each instance family fits a type of work.",
-         "Some are for compute, some for memory, some for storage."
+         "Instance families target compute, memory, storage or accelerated workloads.",
+         "Graviton often gives better price-performance."
         ]
        },
        {
@@ -2910,8 +3050,20 @@
          "SPREAD"
         ],
         "text": [
-         "A cluster group puts servers close together for speed.",
-         "A spread group puts servers apart for safety."
+         "Cluster placement gives low latency inside one AZ.",
+         "Spread placement isolates instances on separate hardware."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "LARGE SYSTEM",
+         "PARTITION GROUP",
+         "RACK"
+        ],
+        "text": [
+         "Partition placement isolates groups of instances by rack.",
+         "It suits HDFS, Cassandra and Kafka."
         ]
        }
       ],
@@ -2963,8 +3115,20 @@
          "EFS"
         ],
         "text": [
-         "EBS is a disk for one server in one zone.",
-         "EFS is a shared folder for many servers."
+         "EBS is block storage for one instance in one AZ, with gp3 as the default.",
+         "EFS is a shared NFS file system across AZs."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "WORKLOAD",
+         "FSX",
+         "FILE SYSTEM"
+        ],
+        "text": [
+         "FSx gives managed Windows, Lustre, NetApp ONTAP and OpenZFS.",
+         "Choose by protocol and performance needs."
         ]
        },
        {
@@ -2974,8 +3138,8 @@
          "INSTANCE STORE"
         ],
         "text": [
-         "An instance store is very fast.",
-         "But you lose its data when the server stops."
+         "Instance store gives the highest IOPS but loses data on stop.",
+         "Use it only for caches, buffers and replicated data."
         ]
        }
       ],
@@ -3160,14 +3324,14 @@
        {
         "scene": "states",
         "labels": [
-         "HOT",
-         "COOL",
-         "COLD",
-         "FROZEN"
+         "STANDARD",
+         "IA",
+         "GLACIER IR",
+         "DEEP ARCHIVE"
         ],
         "text": [
-         "S3 has storage classes for each type of access.",
-         "Cold classes cost less but are slower to get."
+         "Storage classes trade storage price against retrieval cost and latency.",
+         "Intelligent-Tiering fits unknown access patterns."
         ]
        },
        {
@@ -3175,11 +3339,21 @@
         "labels": [
          "30 DAYS",
          "90 DAYS",
-         "DELETE"
+         "EXPIRE"
         ],
         "text": [
-         "A lifecycle rule moves files to colder classes over time.",
-         "It can also delete old files."
+         "Lifecycle rules transition and expire objects automatically.",
+         "Watch minimum storage durations and per-object transition fees."
+        ]
+       },
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "Small objects in IA classes can cost more than Standard.",
+         "Model the cost before you apply a rule."
         ]
        }
       ],
@@ -3227,24 +3401,37 @@
        {
         "scene": "split",
         "labels": [
-         "BIG FILE",
+         "LARGE OBJECT",
          "MULTIPART",
-         "PART"
+         "PARTS"
         ],
         "text": [
-         "Multipart upload sends a big file in parts at the same time.",
-         "This is faster and safer."
+         "Multipart upload parallelizes large uploads and retries only failed parts.",
+         "Byte-range fetches parallelize downloads."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "FAR USER",
+         "DISTANT CLIENT",
          "EDGE",
-         "S3"
+         "BUCKET"
         ],
         "text": [
-         "Transfer Acceleration sends uploads through a near AWS location first."
+         "Transfer Acceleration routes uploads through edge locations.",
+         "It helps long-distance uploads, not nearby ones."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "REQUESTS",
+         "PREFIXES",
+         "PREFIX"
+        ],
+        "text": [
+         "S3 scales request rates per prefix.",
+         "Spread very high request rates across prefixes."
         ]
        }
       ],
@@ -3427,26 +3614,36 @@
       "domain": "High-performing",
       "explain": [
        {
-        "scene": "cache",
+        "scene": "scale",
         "labels": [
-         "APP",
-         "ELASTICACHE",
-         "DATABASE"
+         "REDIS/VALKEY",
+         "MEMCACHED"
         ],
         "text": [
-         "ElastiCache keeps frequent data in memory.",
-         "The database gets fewer requests."
+         "Redis-compatible engines give replication, persistence and data structures.",
+         "Memcached is simple, multithreaded and has no persistence."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "LAZY LOAD",
+         "LAZY LOADING",
          "WRITE-THROUGH"
         ],
         "text": [
-         "Lazy loading fills the cache on a miss.",
-         "Write-through updates the cache on every write."
+         "Lazy loading caches on a miss and can serve stale data.",
+         "Write-through keeps data fresh but caches unread data."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "MASS EXPIRY",
+         "DATABASE"
+        ],
+        "text": [
+         "Set TTLs with jitter and coalesce requests.",
+         "Otherwise a cache stampede overloads the database."
         ]
        }
       ],
@@ -3492,25 +3689,36 @@
       "domain": "High-performing",
       "explain": [
        {
-        "scene": "lock",
-        "labels": [
-         "REQUESTS",
-         "BACKEND"
-        ],
-        "text": [
-         "API Gateway is the front door to your API.",
-         "It limits traffic so your backend stays safe."
-        ]
-       },
-       {
         "scene": "scale",
         "labels": [
          "HTTP API",
          "REST API"
         ],
         "text": [
-         "HTTP APIs are cheaper and simpler.",
-         "REST APIs have more features, like caching and usage plans."
+         "HTTP APIs are cheaper and lower latency.",
+         "REST APIs add usage plans, API keys, request validation and caching."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "TRAFFIC",
+         "THROTTLING"
+        ],
+        "text": [
+         "Throttling and usage plans protect backends from bursts and abusive clients."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "API GATEWAY",
+         "VPC LINK",
+         "PRIVATE SERVICE"
+        ],
+        "text": [
+         "VPC Link connects API Gateway to private load balancers.",
+         "Services stay out of public subnets."
         ]
        }
       ],
@@ -3693,26 +3901,25 @@
       "domain": "High-performing",
       "explain": [
        {
-        "scene": "layers",
-        "labels": [
-         "APP",
-         "CONTAINER",
-         "SERVER"
-        ],
-        "text": [
-         "A container packs an app with everything it needs."
-        ]
-       },
-       {
         "scene": "scale",
         "labels": [
          "ECS",
          "EKS"
         ],
         "text": [
-         "ECS is the AWS way to run containers.",
-         "EKS runs Kubernetes.",
-         "Fargate runs both with no servers to manage."
+         "ECS is AWS-native and simpler to operate.",
+         "EKS gives Kubernetes portability and its ecosystem, with more operational overhead."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "FARGATE",
+         "EC2 LAUNCH"
+        ],
+        "text": [
+         "Fargate removes server management and bills per task.",
+         "The EC2 launch type gives GPUs, custom AMIs and better cost at steady scale."
         ]
        }
       ],
@@ -3760,25 +3967,37 @@
        {
         "scene": "queue",
         "labels": [
-         "EVENTS",
-         "STREAM",
-         "READER",
-         "STORE"
+         "PRODUCERS",
+         "KDS SHARDS",
+         "CONSUMERS",
+         "ARCHIVE"
         ],
         "text": [
-         "A stream holds events in order.",
-         "Many readers can read the same events."
+         "Kinesis Data Streams orders records per shard and supports replay within retention.",
+         "Each shard has fixed write and read limits."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "STREAM",
+         "FIREHOSE",
+         "DESTINATION"
+        ],
+        "text": [
+         "Firehose buffers and delivers to S3, Redshift or OpenSearch with no consumer code.",
+         "It cannot replay."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "DATA STREAMS",
-         "FIREHOSE"
+         "KINESIS",
+         "MSK"
         ],
         "text": [
-         "Kinesis Data Streams gives you full control.",
-         "Firehose delivers data to storage with no code."
+         "Choose MSK when you need Kafka APIs or ecosystem tools.",
+         "Choose Kinesis for a fully managed AWS-native stream."
         ]
        }
       ],
@@ -3964,13 +4183,11 @@
         "scene": "layers",
         "labels": [
          "S3 LAKE",
-         "CATALOG",
+         "GLUE CATALOG",
          "ATHENA"
         ],
         "text": [
-         "A data lake keeps raw files in S3.",
-         "Glue describes the files.",
-         "Athena asks questions with SQL."
+         "S3 stores the data, Glue catalogs the schema and Athena queries with serverless SQL."
         ]
        },
        {
@@ -3979,8 +4196,19 @@
          "QUERY"
         ],
         "text": [
-         "Athena charges for the data it reads.",
-         "Parquet files and partitions make it read less."
+         "Athena bills per byte scanned.",
+         "Columnar Parquet and partitioning reduce cost and latency."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "ANALYST",
+         "TABLE"
+        ],
+        "text": [
+         "Lake Formation gives column- and row-level permissions.",
+         "Redshift fits heavy, repeated warehouse workloads."
         ]
        }
       ],
@@ -4027,24 +4255,23 @@
        {
         "scene": "split",
         "labels": [
-         "DATA",
+         "ACCESS PATTERN",
          "CHOOSER",
-         "DATABASE"
+         "ENGINE"
         ],
         "text": [
-         "Each database fits one kind of data.",
-         "Pick the database by the questions you ask."
+         "Choose the engine by access pattern and consistency need, not by habit."
         ]
        },
        {
         "scene": "scale",
         "labels": [
          "RELATIONAL",
-         "KEY-VALUE"
+         "PURPOSE-BUILT"
         ],
         "text": [
-         "Relational databases join tables.",
-         "Key-value databases give fast answers at very large scale."
+         "Relational engines fit joins and transactions.",
+         "DynamoDB, Neptune, OpenSearch and Timestream fit key-value, graph, search and time series."
         ]
        }
       ],
@@ -4229,24 +4456,35 @@
        {
         "scene": "scale",
         "labels": [
-         "VPN",
+         "SITE-TO-SITE VPN",
          "DIRECT CONNECT"
         ],
         "text": [
-         "A VPN connects your office over the internet.",
-         "Direct Connect is a private cable to AWS."
+         "VPN is fast to set up over the internet.",
+         "Direct Connect gives private, consistent bandwidth but takes weeks to provision."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "OFFICE",
-         "TRANSIT GW",
-         "VPC"
+         "TRANSIT GATEWAY",
+         "VPCS"
         ],
         "text": [
-         "Transit Gateway is a hub.",
-         "It connects many VPCs and offices in one place."
+         "Transit Gateway is a regional hub for VPCs and on-premises networks.",
+         "It replaces a mesh of peering connections."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "VPC A",
+         "VPC C"
+        ],
+        "text": [
+         "VPC peering is non-transitive.",
+         "Traffic cannot pass through a middle VPC."
         ]
        }
       ],
@@ -4292,27 +4530,37 @@
       "domain": "High-performing",
       "explain": [
        {
-        "scene": "flow",
+        "scene": "scale",
         "labels": [
-         "OFFICE",
-         "AWS",
-         "DATASYNC"
+         "DATASYNC",
+         "SNOWBALL"
         ],
         "text": [
-         "DataSync copies files over the network.",
-         "Snowball moves very large data in a box."
+         "DataSync moves files online with scheduling and verification.",
+         "Snow devices move very large data sets offline."
         ]
        },
        {
         "scene": "flow",
         "labels": [
-         "OLD DB",
-         "NEW DB",
-         "DMS"
+         "SOURCE DB",
+         "DMS",
+         "TARGET DB"
         ],
         "text": [
-         "DMS copies a database while it keeps running.",
-         "MGN moves whole servers."
+         "DMS migrates databases with change data capture for minimal downtime.",
+         "SCT converts schemas between engines."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "SERVERS",
+         "MGN",
+         "AWS"
+        ],
+        "text": [
+         "Application Migration Service rehosts servers with continuous replication and a short cutover."
         ]
        }
       ],
@@ -4498,22 +4746,34 @@
         "scene": "scale",
         "labels": [
          "ON-DEMAND",
-         "SAVINGS PLAN"
+         "SAVINGS PLANS"
         ],
         "text": [
-         "On-Demand has no promise and costs most.",
-         "A Savings Plan is a 1 or 3 year promise for a lower price."
+         "On-Demand gives flexibility at full price.",
+         "Savings Plans and Reserved Instances discount a one- or three-year commitment."
         ]
        },
        {
         "scene": "lock",
         "labels": [
          "SPOT",
-         "INTERRUPT"
+         "INTERRUPTION"
         ],
         "text": [
-         "Spot instances are very cheap.",
-         "But AWS can take them back with a short warning."
+         "Spot gives deep discounts but AWS reclaims capacity with a two-minute notice.",
+         "Use it for fault-tolerant, stateless work."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "SPOT BURST",
+         "ON-DEMAND",
+         "COMMITTED BASE"
+        ],
+        "text": [
+         "Commit the steady baseline, burst on On-Demand and run batch on Spot.",
+         "Right-size before you commit."
         ]
        }
       ],
@@ -4564,19 +4824,33 @@
          "MONTH"
         ],
         "text": [
-         "Cost Explorer shows how your costs change.",
-         "Budgets send an alert when costs pass a limit."
+         "Cost Explorer shows trends.",
+         "Budgets alert on thresholds.",
+         "The Cost and Usage Report gives line-item detail."
         ]
        },
        {
         "scene": "split",
         "labels": [
          "BILL",
-         "TAGS",
+         "COST TAGS",
          "TEAM"
         ],
         "text": [
-         "Tags show which team or app spends the money."
+         "Cost allocation tags attribute spend to teams and products.",
+         "Without them, no one owns the bill."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "DATA",
+         "RECOMMEND",
+         "ACT"
+        ],
+        "text": [
+         "Compute Optimizer and Trusted Advisor recommend right-sizing.",
+         "Review them on a fixed schedule."
         ]
        }
       ],
@@ -4763,19 +5037,30 @@
          "GB"
         ],
         "text": [
-         "Data that leaves AWS costs money.",
-         "Data that enters AWS is usually free."
+         "Egress to the internet and cross-AZ traffic cost money.",
+         "Ingress is usually free."
         ]
        },
        {
         "scene": "scale",
         "labels": [
          "NAT GATEWAY",
-         "ENDPOINT"
+         "GATEWAY ENDPOINT"
         ],
         "text": [
-         "A NAT gateway charges for each gigabyte.",
-         "A gateway endpoint to S3 is free."
+         "NAT gateway processing charges per GB.",
+         "Route S3 and DynamoDB traffic through free gateway endpoints."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "ORIGIN",
+         "CLOUDFRONT",
+         "USERS"
+        ],
+        "text": [
+         "CloudFront egress is often cheaper than direct S3 egress for web content."
         ]
        }
       ],
@@ -4823,23 +5108,33 @@
         "scene": "scale",
         "labels": [
          "LAMBDA",
-         "CONTAINER"
+         "CONTAINERS"
         ],
         "text": [
-         "Lambda is cheap for low or uneven traffic.",
-         "Steady, high traffic is often cheaper on containers."
+         "Lambda is cheapest for low or spiky load.",
+         "At steady high load, containers or EC2 often win."
+        ]
+       },
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "DynamoDB on-demand fits unpredictable traffic.",
+         "Provisioned capacity with auto scaling is cheaper for predictable traffic."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "NEW",
-         "OLD",
+         "UNUSED",
+         "ORPHANED",
          "DELETE"
         ],
         "text": [
-         "Old snapshots and unused disks still cost money.",
-         "Delete them."
+         "Unattached volumes, old snapshots and idle load balancers cost money every month.",
+         "Hunt them on a schedule."
         ]
        }
       ],
@@ -5023,25 +5318,37 @@
        {
         "scene": "layers",
         "labels": [
+         "OPS",
          "SECURITY",
          "RELIABILITY",
-         "PERFORMANCE",
-         "COST"
+         "PERFORMANCE"
         ],
         "text": [
-         "The Well-Architected Framework has six pillars.",
-         "Each pillar is a set of good habits."
+         "The Well-Architected Framework has six pillars, including cost and sustainability.",
+         "Each pillar has design principles and review questions."
         ]
        },
        {
         "scene": "scale",
         "labels": [
          "ONE PILLAR",
-         "OTHER PILLAR"
+         "ANOTHER PILLAR"
         ],
         "text": [
-         "Pillars can pull against each other.",
-         "Choose the balance on purpose."
+         "Pillars conflict.",
+         "Make the trade-off explicit and record it."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "REVIEW",
+         "RISKS",
+         "IMPROVE"
+        ],
+        "text": [
+         "Run reviews per workload.",
+         "The output is a prioritized list of high-risk issues."
         ]
        }
       ],
@@ -5089,13 +5396,13 @@
        {
         "scene": "flow",
         "labels": [
-         "APP",
+         "SERVICES",
          "CLOUDWATCH",
-         "METRIC"
+         "ALARM"
         ],
         "text": [
          "CloudWatch collects metrics and logs.",
-         "Alarms tell you when something is wrong."
+         "Alarm on symptoms like latency and error rate, not only on CPU."
         ]
        },
        {
@@ -5103,11 +5410,22 @@
         "labels": [
          "API",
          "LAMBDA",
-         "DATABASE"
+         "DYNAMODB"
         ],
         "text": [
-         "X-Ray follows one request across services.",
-         "It shows where time is lost."
+         "X-Ray traces a request across services and shows where latency accumulates."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "METRICS",
+         "COMPOSITE ALARM",
+         "PAGE"
+        ],
+        "text": [
+         "Composite alarms reduce noise.",
+         "Metric filters turn log patterns into metrics."
         ]
        }
       ],

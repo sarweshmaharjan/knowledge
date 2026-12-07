@@ -77,11 +77,11 @@
         "scene": "scale",
         "labels": [
          "ASSETS",
-         "DEBTS"
+         "LIABILITIES"
         ],
         "text": [
-         "Net worth is what you own minus what you owe.",
-         "Watch how it changes each month."
+         "Net worth is assets minus liabilities.",
+         "Track the trend monthly, not one snapshot."
         ]
        },
        {
@@ -89,11 +89,11 @@
         "labels": [
          "INCOME",
          "SPENDING",
-         "MONTH"
+         "CASH FLOW"
         ],
         "text": [
-         "Cash flow is money in minus money out.",
-         "Positive cash flow means you save."
+         "Cash flow is income minus spending.",
+         "Positive cash flow funds every other goal."
         ]
        }
       ],
@@ -144,19 +144,20 @@
          "MONTH"
         ],
         "text": [
-         "Savings rate is the part of your pay that you keep.",
-         "Divide what you save by what you earn."
+         "Savings rate is money saved divided by take-home pay.",
+         "Early on, it matters more than investment returns."
         ]
        },
        {
-        "scene": "scale",
+        "scene": "loop",
         "labels": [
-         "SAVE MORE",
-         "EARN MORE"
+         "TRACK",
+         "REVIEW",
+         "ADJUST"
         ],
         "text": [
-         "Early on, the savings rate matters more than returns.",
-         "Your expense tracker gives you the numbers."
+         "Measure it from real expense data every month.",
+         "Small, consistent increases compound."
         ]
        }
       ],
@@ -205,23 +206,23 @@
        {
         "scene": "lock",
         "labels": [
-         "SURPRISE BILL",
-         "SAVINGS"
+         "INCOME SHOCK",
+         "EMERGENCY FUND"
         ],
         "text": [
-         "An emergency fund protects you from surprise bills.",
-         "Keep three to six months of basic costs."
+         "An emergency fund covers three to six months of essential expenses.",
+         "It prevents forced selling and high-interest debt."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "SAFE",
-         "RISKY"
+         "LIQUIDITY",
+         "RETURN"
         ],
         "text": [
-         "Keep this money safe and easy to get.",
-         "It is protection, not an investment."
+         "Keep it liquid and safe, in savings or short fixed deposits.",
+         "It is insurance, not an investment."
         ]
        }
       ],
@@ -273,8 +274,8 @@
          "YEAR"
         ],
         "text": [
-         "Compound growth means your money earns money.",
-         "Then that money also earns money."
+         "Compounding grows returns on past returns.",
+         "Time in the market drives most of the outcome."
         ]
        },
        {
@@ -285,8 +286,8 @@
          "DOUBLE AGAIN"
         ],
         "text": [
-         "Divide 72 by the yearly rate.",
-         "The answer is about the years to double your money."
+         "The rule of 72 estimates doubling time: 72 divided by the annual rate.",
+         "Fees and inflation compound too."
         ]
        }
       ],
@@ -339,12 +340,11 @@
        {
         "scene": "scale",
         "labels": [
-         "RETURN",
+         "NOMINAL RETURN",
          "INFLATION"
         ],
         "text": [
-         "Inflation makes prices go up each year.",
-         "Your money buys less."
+         "Real return is roughly nominal return minus inflation."
         ]
        },
        {
@@ -353,8 +353,8 @@
          "YEAR"
         ],
         "text": [
-         "Real return is your return minus inflation.",
-         "A savings rate below inflation loses value."
+         "A deposit rate below inflation loses purchasing power.",
+         "Use Nepal Rastra Bank CPI data for the inflation figure."
         ]
        }
       ],
@@ -408,13 +408,13 @@
        {
         "scene": "layers",
         "labels": [
-         "LOW SLAB",
-         "MIDDLE SLAB",
-         "HIGH SLAB"
+         "SLAB 1",
+         "SLAB 2",
+         "SLAB 3"
         ],
         "text": [
-         "Nepal taxes income in slabs.",
-         "Each slab has its own rate."
+         "Nepal taxes income in progressive slabs.",
+         "Only the income inside each slab pays that slab's rate."
         ]
        },
        {
@@ -422,12 +422,11 @@
         "labels": [
          "SALARY",
          "EMPLOYER",
-         "TAX OFFICE"
+         "IRD"
         ],
         "text": [
-         "Your employer takes tax each month.",
-         "This is TDS.",
-         "Check the current slabs on the IRD website."
+         "Employers withhold TDS monthly.",
+         "Verify the current fiscal year's slabs on ird.gov.np, because they change."
         ]
        }
       ],
@@ -486,22 +485,22 @@
         "scene": "split",
         "labels": [
          "SALARY",
-         "RETIREMENT",
-         "FUND"
+         "SCHEMES",
+         "SSF/CIT/EPF"
         ],
         "text": [
-         "SSF, CIT and EPF save money for your retirement."
+         "SSF, CIT and EPF are retirement schemes with employer and employee contributions."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "SAVE NOW",
-         "LESS TAX"
+         "TAX DEDUCTION",
+         "LIQUIDITY"
         ],
         "text": [
-         "These savings can lower your taxable income, up to a limit.",
-         "Know the rules for withdrawal first."
+         "Contributions reduce taxable income up to a cap.",
+         "Check withdrawal rules before you increase contributions."
         ]
        }
       ],
@@ -551,11 +550,12 @@
        {
         "scene": "lock",
         "labels": [
-         "ACCIDENT",
-         "FAMILY"
+         "LARGE LOSS",
+         "INSURANCE"
         ],
         "text": [
-         "Insurance protects you from a big loss."
+         "Insurance transfers large, unlikely losses.",
+         "Insure what would damage your plan, not small costs."
         ]
        },
        {
@@ -565,8 +565,8 @@
          "ENDOWMENT"
         ],
         "text": [
-         "Term insurance gives the most cover for the price.",
-         "Endowment mixes saving and insurance, often with lower returns."
+         "Term life gives the most cover per rupee.",
+         "Endowment bundles savings with insurance, usually at lower returns."
         ]
        }
       ],
@@ -619,18 +619,18 @@
          "MONTH"
         ],
         "text": [
-         "A loan costs interest every month.",
-         "The EMI is the fixed monthly payment."
+         "EMI depends on principal, rate and tenure.",
+         "Compare loans by total interest paid, not the EMI alone."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "PAY EARLY",
+         "PREPAY",
          "INVEST"
         ],
         "text": [
-         "Paying off a high-interest loan early is a sure return."
+         "Prepaying high-interest debt is a guaranteed return equal to the interest rate."
         ]
        }
       ],
@@ -683,19 +683,19 @@
          "FIXED DEPOSIT"
         ],
         "text": [
-         "A savings account is easy to use.",
-         "A fixed deposit pays more but locks the money."
+         "Fixed deposits pay more for locked money.",
+         "Compare rates after withholding tax."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "INTEREST",
-         "TAX"
+         "RATE",
+         "BANK HEALTH"
         ],
         "text": [
-         "Tax is taken from interest.",
-         "Compare rates after tax."
+         "The highest rate can signal a weak bank.",
+         "Check its financial health too."
         ]
        }
       ],
@@ -753,24 +753,23 @@
        {
         "scene": "flow",
         "labels": [
-         "YOU",
-         "BROKER",
+         "INVESTOR",
+         "BROKER TMS",
          "NEPSE"
         ],
         "text": [
-         "You buy shares through a broker on NEPSE."
+         "You trade on NEPSE through a broker's TMS.",
+         "A demat account holds shares, and Meroshare manages IPO applications."
         ]
        },
        {
-        "scene": "layers",
+        "scene": "coins",
         "labels": [
-         "DEMAT",
-         "MEROSHARE",
-         "TMS"
+         "TRADE"
         ],
         "text": [
-         "A demat account holds your shares.",
-         "Meroshare and TMS are the tools you use."
+         "Brokerage, SEBON fees, DP charges and capital gains tax reduce returns.",
+         "Include them in every calculation."
         ]
        }
       ],
@@ -821,23 +820,25 @@
         "scene": "split",
         "labels": [
          "COMPANY",
-         "NUMBERS",
+         "RATIOS",
          "RATIO"
         ],
         "text": [
-         "EPS is profit for each share.",
-         "P/E compares the price with the profit."
+         "EPS is profit per share.",
+         "P/E compares price with earnings.",
+         "P/B compares price with book value."
         ]
        },
        {
         "scene": "states",
         "labels": [
          "YEAR 1",
-         "YEAR 2",
-         "YEAR 3"
+         "YEAR 3",
+         "YEAR 5"
         ],
         "text": [
-         "Look at many years, not one quarter."
+         "Read multi-year trends.",
+         "One quarter tells you little."
         ]
        }
       ],
@@ -891,12 +892,13 @@
        {
         "scene": "split",
         "labels": [
-         "MONEY",
+         "INVESTORS",
          "FUND",
-         "COMPANIES"
+         "HOLDINGS"
         ],
         "text": [
-         "A mutual fund puts many people's money into many companies."
+         "A mutual fund pools money into a diversified portfolio.",
+         "Open-ended funds trade at NAV; closed-ended funds trade on the exchange."
         ]
        },
        {
@@ -905,8 +907,8 @@
          "MONTH"
         ],
         "text": [
-         "A SIP puts in the same amount every month.",
-         "You buy at many prices."
+         "An SIP invests a fixed amount monthly and averages the purchase price.",
+         "Compare expense ratios and long-term records."
         ]
        }
       ],
@@ -955,24 +957,24 @@
        {
         "scene": "split",
         "labels": [
-         "MONEY",
-         "PLAN",
-         "ASSET"
+         "PORTFOLIO",
+         "ASSET CLASSES",
+         "CLASS"
         ],
         "text": [
-         "Do not put all your money in one place.",
-         "Spread it across types of assets."
+         "Asset allocation decides most of long-term risk and return."
         ]
        },
        {
-        "scene": "scale",
+        "scene": "loop",
         "labels": [
-         "SAFE",
-         "GROWTH"
+         "TARGET MIX",
+         "DRIFT",
+         "REBALANCE"
         ],
         "text": [
-         "Your mix decides most of your risk.",
-         "Rebalance on a schedule."
+         "Rebalance on a schedule back to the target mix.",
+         "This sells high and buys low by rule."
         ]
        }
       ],
@@ -1022,24 +1024,24 @@
        {
         "scene": "scale",
         "labels": [
-         "SHORT TIME",
-         "LONG TIME"
+         "SHORT HORIZON",
+         "LONG HORIZON"
         ],
         "text": [
-         "Money for soon must stay safe.",
-         "Money for later can take more risk."
+         "Money needed soon belongs in safe, liquid assets.",
+         "Long horizons can absorb volatility."
         ]
        },
        {
         "scene": "states",
         "labels": [
-         "HIGH",
-         "DROP",
-         "RECOVER"
+         "PEAK",
+         "DRAWDOWN",
+         "RECOVERY"
         ],
         "text": [
-         "Prices go up and down.",
-         "A long time lets prices recover."
+         "Maximum drawdown shows the worst fall.",
+         "Ask whether you can hold through it."
         ]
        }
       ],
@@ -1088,24 +1090,23 @@
        {
         "scene": "lock",
         "labels": [
-         "FEELINGS",
+         "EMOTION",
          "DECISION"
         ],
         "text": [
-         "Feelings can cause bad money choices.",
-         "Fear of loss and following the crowd are common."
+         "Loss aversion, herding, overconfidence and recency bias drive bad decisions."
         ]
        },
        {
         "scene": "states",
         "labels": [
          "RULE",
-         "AUTO SAVE",
-         "CALM"
+         "AUTOMATE",
+         "REVIEW"
         ],
         "text": [
-         "Write rules before you act.",
-         "Save automatically."
+         "Rules beat willpower.",
+         "Automate saving and write decisions down before acting."
         ]
        }
       ],
@@ -1157,17 +1158,17 @@
          "YEAR"
         ],
         "text": [
-         "A small yearly fee grows large over many years."
+         "A 1% annual fee compounds into a large gap over 20 years."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "0.5% FEE",
-         "1.5% FEE"
+         "LOW COST",
+         "HIGH COST"
         ],
         "text": [
-         "Compare the total cost, not only the returns."
+         "A higher fee must earn its cost with evidence, not promises."
         ]
        }
       ],
@@ -1216,21 +1217,22 @@
         "scene": "layers",
         "labels": [
          "GOALS",
-         "MIX",
+         "ALLOCATION",
          "RULES"
         ],
         "text": [
-         "An Investment Policy Statement is your own money rule book."
+         "An Investment Policy Statement records goals, horizon, allocation and what you will and will not do."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "CRASH",
-         "PLAN"
+         "MARKET CRASH",
+         "PREDEFINED ACTION"
         ],
         "text": [
-         "Write what you do in a market crash before the crash happens."
+         "Write your crash behaviour before the crash.",
+         "It replaces emotion with a policy."
         ]
        }
       ],
@@ -1279,11 +1281,11 @@
        {
         "scene": "scale",
         "labels": [
-         "LAND",
-         "FUND"
+         "REAL ESTATE",
+         "FUNDS"
         ],
         "text": [
-         "Land is hard to sell fast and costs a lot to buy and sell."
+         "Land and property are illiquid, concentrated and expensive to trade."
         ]
        },
        {
@@ -1292,8 +1294,8 @@
          "YEAR"
         ],
         "text": [
-         "Gold can protect against inflation.",
-         "It gives no income."
+         "Gold can hedge inflation in some periods but pays no income.",
+         "Count every cost before comparing returns."
         ]
        }
       ],
@@ -1346,24 +1348,22 @@
        {
         "scene": "flow",
         "labels": [
-         "CLIENT",
+         "FOREIGN CLIENT",
          "BANK",
-         "NPR"
+         "NPR ACCOUNT"
         ],
         "text": [
-         "Nepal Rastra Bank sets the rules for foreign currency.",
-         "The rules change."
+         "Nepal Rastra Bank sets foreign-currency rules for individuals, and they change."
         ]
        },
        {
         "scene": "lock",
         "labels": [
-         "TRANSFER",
+         "CONVERSION",
          "RECORDS"
         ],
         "text": [
-         "Know the conversion costs.",
-         "Keep records for tax."
+         "Track conversion costs and limits, and keep records for tax."
         ]
        }
       ],
@@ -1415,19 +1415,19 @@
          "YEAR"
         ],
         "text": [
-         "Retirement needs a large amount of money.",
-         "It depends on spending, inflation and returns."
+         "The retirement corpus depends on spending, inflation and returns.",
+         "Small assumption changes move it a lot."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "CAREFUL CASE",
-         "HOPEFUL CASE"
+         "CONSERVATIVE",
+         "OPTIMISTIC"
         ],
         "text": [
-         "Calculate a careful case and a hopeful case.",
-         "Plan for the careful one."
+         "The 4% rule is US-based.",
+         "Model conservative and optimistic cases, and plan on the conservative one."
         ]
        }
       ],
@@ -1487,12 +1487,12 @@
        {
         "scene": "scale",
         "labels": [
-         "SOON",
-         "LATER"
+         "NEAR GOAL",
+         "FAR GOAL"
         ],
         "text": [
-         "Goals that come soon need safe places.",
-         "Goals far away can take more risk."
+         "Near goals need safe assets.",
+         "Far goals can take equity risk."
         ]
        }
       ],
@@ -1540,23 +1540,23 @@
        {
         "scene": "split",
         "labels": [
-         "INCOME",
+         "HOUSEHOLD INCOME",
          "BUDGET",
          "SHARED"
         ],
         "text": [
-         "Agree what is shared and what is personal."
+         "Agree what is shared, what is personal and what the joint goals are."
         ]
        },
        {
         "scene": "loop",
         "labels": [
-         "TALK",
-         "PLAN",
-         "CHECK"
+         "MONTHLY TALK",
+         "REVIEW",
+         "ADJUST"
         ],
         "text": [
-         "Have a short money talk every month."
+         "A short monthly money review prevents most conflict."
         ]
        }
       ],
@@ -1608,24 +1608,24 @@
        {
         "scene": "layers",
         "labels": [
-         "INCOME",
+         "GROSS INCOME",
          "DEDUCTIONS",
-         "TAX"
+         "TAXABLE"
         ],
         "text": [
-         "Legal deductions lower your tax.",
-         "Use them fully."
+         "Use every legal deduction within its cap."
         ]
        },
        {
         "scene": "states",
         "labels": [
          "RECEIPTS",
-         "FILE",
-         "DONE"
+         "CALCULATE",
+         "FILE"
         ],
         "text": [
-         "Keep receipts and file on time."
+         "Keep statements and file on time.",
+         "Missed deadlines cost more than the tax saved."
         ]
        }
       ],
@@ -1674,12 +1674,12 @@
         "scene": "loop",
         "labels": [
          "NET WORTH",
-         "SAVINGS",
-         "GOALS"
+         "SAVINGS RATE",
+         "ALLOCATION"
         ],
         "text": [
-         "Once a year, check net worth, savings rate and goals.",
-         "Make one change for next year."
+         "Once a year, review net worth, savings rate, allocation drift and goals.",
+         "Change one thing."
         ]
        }
       ],
@@ -1731,7 +1731,7 @@
          "IPS"
         ],
         "text": [
-         "Check the three deliverables: emergency fund plan, savings rate tracking and your rule book."
+         "Confirm the three deliverables: emergency fund plan, monthly savings-rate tracking and a written IPS."
         ]
        }
       ],
