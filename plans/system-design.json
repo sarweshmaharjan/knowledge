@@ -52,13 +52,47 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: The interview framework",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+The+interview+framework"
+       },
+       {
+        "title": "Videos: The interview framework explained",
+        "url": "https://www.youtube.com/results?search_query=The+interview+framework+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain the interview framework as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "NEEDS",
+         "ENTITIES",
+         "API",
+         "DESIGN"
+        ],
+        "text": [
+         "Use the same order every time: needs, entities, API, design, deep dives."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "DESIGN",
+         "NUMBERS",
+         "CHECK IN"
+        ],
+        "text": [
+         "Write numbers down.",
+         "Check in with the interviewer at each step."
+        ]
+       }
+      ]
      }
     },
     {
@@ -80,12 +114,43 @@
        "retention"
       ],
       "build": "Free: estimate for 3 apps you use daily.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Back-of-envelope estimation",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Back-of-envelope+estimation"
+       },
+       {
+        "title": "Videos: Back-of-envelope estimation explained",
+        "url": "https://www.youtube.com/results?search_query=Back-of-envelope+estimation+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain back-of-envelope estimation as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "DAY"
+        ],
+        "text": [
+         "Users per day times actions, divided by 86,400 seconds, gives requests per second."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "EXACT",
+         "ROUGH"
+        ],
+        "text": [
+         "Round the numbers.",
+         "The size of the number matters, not the exact value."
+        ]
+       }
+      ]
      }
     },
     {
@@ -107,12 +172,45 @@
        "search index"
       ],
       "build": "Free: one-page cheat sheet: block -> problem it solves -> cost.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Building blocks map",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Building+blocks+map"
+       },
+       {
+        "title": "Videos: Building blocks map explained",
+        "url": "https://www.youtube.com/results?search_query=Building+blocks+map+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain building blocks map as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "CDN",
+         "BALANCER",
+         "APP",
+         "DATABASE"
+        ],
+        "text": [
+         "A system uses a few standard blocks."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "PROBLEM",
+         "BLOCK"
+        ],
+        "text": [
+         "Add a block only to fix a named problem."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -139,12 +237,45 @@
        "secondary index"
       ],
       "build": "Free: model a booking system twice (SQL and DynamoDB-style) and compare.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Choosing a database and modeling data",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Choosing+a+database+and+modeling+data"
+       },
+       {
+        "title": "Videos: Choosing a database and modeling data explained",
+        "url": "https://www.youtube.com/results?search_query=Choosing+a+database+and+modeling+data+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain choosing a database and modeling data as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "QUESTIONS",
+         "CHOOSER",
+         "DATABASE"
+        ],
+        "text": [
+         "Start from the questions you ask the data."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SQL",
+         "NOSQL"
+        ],
+        "text": [
+         "SQL is good for joins and transactions.",
+         "NoSQL is good for simple access at large scale."
+        ]
+       }
+      ]
      }
     },
     {
@@ -166,12 +297,45 @@
        "rebalancing"
       ],
       "build": "Free: simulate consistent hashing with 3 to 4 nodes in a 40-line script.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Sharding and consistent hashing",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Sharding+and+consistent+hashing"
+       },
+       {
+        "title": "Videos: Sharding and consistent hashing explained",
+        "url": "https://www.youtube.com/results?search_query=Sharding+and+consistent+hashing+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain sharding and consistent hashing as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "DATA",
+         "SHARD KEY",
+         "SHARD"
+        ],
+        "text": [
+         "Sharding splits data across machines by a key."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "NODE",
+         "RING",
+         "NODE"
+        ],
+        "text": [
+         "Consistent hashing moves only a few keys when a machine joins or leaves."
+        ]
+       }
+      ]
      }
     },
     {
@@ -193,12 +357,46 @@
        "Raft"
       ],
       "build": "Free: draw what happens to writes during a leader failover.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Replication and leader election",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Replication+and+leader+election"
+       },
+       {
+        "title": "Videos: Replication and leader election explained",
+        "url": "https://www.youtube.com/results?search_query=Replication+and+leader+election+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain replication and leader election as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "LEADER",
+         "FOLLOWER",
+         "COPY"
+        ],
+        "text": [
+         "The leader takes writes.",
+         "Followers copy the data."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "LEADER DOWN",
+         "ELECTION",
+         "NEW LEADER"
+        ],
+        "text": [
+         "When the leader fails, the nodes choose a new leader."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -225,12 +423,45 @@
        "eviction policy"
       ],
       "build": "Free: add caching to your URL shortener design and estimate hit ratio.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Caching at scale",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Caching+at+scale"
+       },
+       {
+        "title": "Videos: Caching at scale explained",
+        "url": "https://www.youtube.com/results?search_query=Caching+at+scale+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain caching at scale as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "BROWSER",
+         "CDN",
+         "APP CACHE",
+         "DATABASE"
+        ],
+        "text": [
+         "Caches can sit at many layers."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "MANY REQUESTS",
+         "DATABASE"
+        ],
+        "text": [
+         "Stop many misses from hitting the database at once."
+        ]
+       }
+      ]
      }
     },
     {
@@ -252,12 +483,47 @@
        "at-least-once"
       ],
       "build": "Free: design an image-processing pipeline with a queue.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Async processing with queues",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Async+processing+with+queues"
+       },
+       {
+        "title": "Videos: Async processing with queues explained",
+        "url": "https://www.youtube.com/results?search_query=Async+processing+with+queues+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain async processing with queues as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "queue",
+        "labels": [
+         "API",
+         "QUEUE",
+         "WORKER",
+         "DLQ"
+        ],
+        "text": [
+         "Accept the request fast.",
+         "Do the slow work later in a worker."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "TRY",
+         "FAIL",
+         "RETRY"
+        ],
+        "text": [
+         "Workers must handle the same message two times safely."
+        ]
+       }
+      ]
      }
     },
     {
@@ -279,12 +545,45 @@
        "pub/sub"
       ],
       "build": "Free: compare the 4 options in a table for a live order-status page.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Real-time updates",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Real-time+updates"
+       },
+       {
+        "title": "Videos: Real-time updates explained",
+        "url": "https://www.youtube.com/results?search_query=Real-time+updates+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain real-time updates as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "POLLING",
+         "WEBSOCKET"
+        ],
+        "text": [
+         "Polling asks again and again.",
+         "A WebSocket keeps one connection open."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "SERVER",
+         "BROWSER",
+         "EVENT"
+        ],
+        "text": [
+         "Server-Sent Events push updates one way, from server to browser."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -316,13 +615,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a URL shortener",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+URL+shortener"
+       },
+       {
+        "title": "Videos: Design a URL shortener explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+URL+shortener+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a url shortener as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "LONG URL",
+         "SERVICE",
+         "SHORT CODE"
+        ],
+        "text": [
+         "The service gives each long link a short code."
+        ]
+       },
+       {
+        "scene": "cache",
+        "labels": [
+         "USER",
+         "CACHE",
+         "DATABASE"
+        ],
+        "text": [
+         "Most traffic is reads.",
+         "Cache the redirects."
+        ]
+       }
+      ]
      }
     },
     {
@@ -343,12 +675,45 @@
        "fail open"
       ],
       "build": "Free: draw it and write the Redis operations.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design a distributed rate limiter",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+distributed+rate+limiter"
+       },
+       {
+        "title": "Videos: Design a distributed rate limiter explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+distributed+rate+limiter+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design a distributed rate limiter as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "USER",
+         "API"
+        ],
+        "text": [
+         "Each user gets a set number of requests in each time window."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "SERVERS",
+         "SHARED STORE",
+         "COUNTER"
+        ],
+        "text": [
+         "All servers share one fast counter.",
+         "The update must be atomic."
+        ]
+       }
+      ]
      }
     },
     {
@@ -370,12 +735,47 @@
        "deduplication"
       ],
       "build": "Free: full design doc, one page.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design a notification system",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+notification+system"
+       },
+       {
+        "title": "Videos: Design a notification system explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+notification+system+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design a notification system as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "EVENT",
+         "PREFERENCES",
+         "CHANNEL"
+        ],
+        "text": [
+         "Check each user's preferences, then send to push, email or SMS."
+        ]
+       },
+       {
+        "scene": "queue",
+        "labels": [
+         "EVENT",
+         "QUEUE",
+         "SENDER",
+         "DLQ"
+        ],
+        "text": [
+         "Each channel has a queue.",
+         "Retry failures and remove duplicates."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -407,13 +807,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a news feed",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+news+feed"
+       },
+       {
+        "title": "Videos: Design a news feed explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+news+feed+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a news feed as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "PUSH ON WRITE",
+         "PULL ON READ"
+        ],
+        "text": [
+         "Push puts each post in followers' feeds at once.",
+         "Pull builds the feed when you open it."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "POST",
+         "MIX",
+         "FEED"
+        ],
+        "text": [
+         "Use push for most users.",
+         "Use pull for users with very many followers."
+        ]
+       }
+      ]
      }
     },
     {
@@ -438,13 +871,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a chat app",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+chat+app"
+       },
+       {
+        "title": "Videos: Design a chat app explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+chat+app+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a chat app as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "SENDER",
+         "GATEWAY",
+         "RECEIVER"
+        ],
+        "text": [
+         "Each user keeps a connection to a gateway."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "SENT",
+         "DELIVERED",
+         "READ"
+        ],
+        "text": [
+         "Sequence numbers keep messages in order.",
+         "Receipts show the status."
+        ]
+       }
+      ]
      }
     },
     {
@@ -470,13 +936,45 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design a ticket booking system",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+ticket+booking+system"
+       },
+       {
+        "title": "Videos: Design a ticket booking system explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+ticket+booking+system+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design a ticket booking system as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "TWO USERS",
+         "ONE SEAT"
+        ],
+        "text": [
+         "Two people must not book the same seat."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "HOLD",
+         "PAY",
+         "CONFIRM"
+        ],
+        "text": [
+         "Hold the seat for a short time.",
+         "Confirm it after payment."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -507,13 +1005,46 @@
        {
         "title": "Hello Interview (your subscription)",
         "url": "https://www.hellointerview.com"
+       },
+       {
+        "title": "Search Hello Interview: Design ride matching",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+ride+matching"
+       },
+       {
+        "title": "Videos: Design ride matching explained",
+        "url": "https://www.youtube.com/results?search_query=Design+ride+matching+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain design ride matching as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "MAP",
+         "CELLS",
+         "CELL"
+        ],
+        "text": [
+         "Split the map into cells.",
+         "Find drivers in near cells."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "RIDER",
+         "DRIVER"
+        ],
+        "text": [
+         "Lock a driver when you match.",
+         "No driver gets two riders."
+        ]
+       }
+      ]
      }
     },
     {
@@ -534,12 +1065,45 @@
        "reconciliation"
       ],
       "build": "Free: draw the payment state machine with failure states.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design a payment system",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+a+payment+system"
+       },
+       {
+        "title": "Videos: Design a payment system explained",
+        "url": "https://www.youtube.com/results?search_query=Design+a+payment+system+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design a payment system as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "RETRY",
+         "SAME PAYMENT"
+        ],
+        "text": [
+         "Every payment call has an idempotency key.",
+         "A retry never charges two times."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "DEBIT",
+         "CREDIT"
+        ],
+        "text": [
+         "A double-entry ledger records each payment two times.",
+         "The totals always match."
+        ]
+       }
+      ]
      }
     },
     {
@@ -561,12 +1125,47 @@
        "stuck order"
       ],
       "build": "Free: generic e-commerce version only, no employer or client details.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Hello Interview: Design an order fulfillment pipeline (generic)",
+        "url": "https://www.google.com/search?q=site%3Ahellointerview.com+Design+an+order+fulfillment+pipeline+%28generic%29"
+       },
+       {
+        "title": "Videos: Design an order fulfillment pipeline (generic) explained",
+        "url": "https://www.youtube.com/results?search_query=Design+an+order+fulfillment+pipeline+%28generic%29+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain design an order fulfillment pipeline (generic) as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "System Design",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "ORDER",
+         "VERIFY",
+         "PACK",
+         "SHIP"
+        ],
+        "text": [
+         "An order moves through clear states."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "STEP",
+         "FAIL",
+         "RETRY"
+        ],
+        "text": [
+         "Each step retries or undoes itself.",
+         "You can see where each order is stuck."
+        ]
+       }
+      ]
      }
     }
    ]

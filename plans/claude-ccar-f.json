@@ -61,6 +61,14 @@
        {
         "title": "Anthropic Academy: Building with the Claude API",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Messages API and the request loop",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Messages+API+and+the+request+loop"
+       },
+       {
+        "title": "Videos: Messages API and the request loop explained",
+        "url": "https://www.youtube.com/results?search_query=Messages+API+and+the+request+loop+explained"
        }
       ],
       "questions": [
@@ -167,6 +175,14 @@
        {
         "title": "Tool use overview",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       },
+       {
+        "title": "Search Claude docs: Tool use loop and tool_choice",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Tool+use+loop+and+tool_choice"
+       },
+       {
+        "title": "Videos: Tool use loop and tool_choice explained",
+        "url": "https://www.youtube.com/results?search_query=Tool+use+loop+and+tool_choice+explained"
        }
       ],
       "questions": [
@@ -277,6 +293,14 @@
        {
         "title": "Agent SDK overview",
         "url": "https://docs.claude.com/en/api/agent-sdk/overview"
+       },
+       {
+        "title": "Search Claude docs: Agent SDK loop and session state",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Agent+SDK+loop+and+session+state"
+       },
+       {
+        "title": "Videos: Agent SDK loop and session state explained",
+        "url": "https://www.youtube.com/results?search_query=Agent+SDK+loop+and+session+state+explained"
        }
       ],
       "questions": [
@@ -359,6 +383,14 @@
        {
         "title": "Anthropic engineering blog: building effective agents",
         "url": "https://www.anthropic.com/engineering"
+       },
+       {
+        "title": "Search Claude docs: Orchestration patterns and subagents",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Orchestration+patterns+and+subagents"
+       },
+       {
+        "title": "Videos: Orchestration patterns and subagents explained",
+        "url": "https://www.youtube.com/results?search_query=Orchestration+patterns+and+subagents+explained"
        }
       ],
       "questions": [
@@ -457,6 +489,14 @@
        {
         "title": "Claude docs: guardrails and reducing hallucinations",
         "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+       },
+       {
+        "title": "Search Claude docs: Escalation and human-in-the-loop",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Escalation+and+human-in-the-loop"
+       },
+       {
+        "title": "Videos: Escalation and human-in-the-loop explained",
+        "url": "https://www.youtube.com/results?search_query=Escalation+and+human-in-the-loop+explained"
        }
       ],
       "questions": [
@@ -538,6 +578,14 @@
        {
         "title": "Prompt engineering overview",
         "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+       },
+       {
+        "title": "Search Claude docs: System prompts and instruction hierarchy",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+System+prompts+and+instruction+hierarchy"
+       },
+       {
+        "title": "Videos: System prompts and instruction hierarchy explained",
+        "url": "https://www.youtube.com/results?search_query=System+prompts+and+instruction+hierarchy+explained"
        }
       ],
       "questions": [
@@ -624,6 +672,14 @@
        {
         "title": "Structured outputs / tool use for JSON",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       },
+       {
+        "title": "Search Claude docs: Structured output with validation and retry",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Structured+output+with+validation+and+retry"
+       },
+       {
+        "title": "Videos: Structured output with validation and retry explained",
+        "url": "https://www.youtube.com/results?search_query=Structured+output+with+validation+and+retry+explained"
        }
       ],
       "questions": [
@@ -706,6 +762,14 @@
        {
         "title": "Tool use: define tools",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+       },
+       {
+        "title": "Search Claude docs: Designing tools: descriptions and error contracts",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Designing+tools%3A+descriptions+and+error+contracts"
+       },
+       {
+        "title": "Videos: Designing tools: descriptions and error contracts explained",
+        "url": "https://www.youtube.com/results?search_query=Designing+tools%3A+descriptions+and+error+contracts+explained"
        }
       ],
       "questions": [
@@ -797,6 +861,14 @@
        {
         "title": "Anthropic Academy: Introduction to MCP",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Model Context Protocol (MCP)",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Model+Context+Protocol+%28MCP%29"
+       },
+       {
+        "title": "Videos: Model Context Protocol (MCP) explained",
+        "url": "https://www.youtube.com/results?search_query=Model+Context+Protocol+%28MCP%29+explained"
        }
       ],
       "questions": [
@@ -882,6 +954,14 @@
        {
         "title": "Anthropic Academy: Claude Code in Action",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Claude Code: CLAUDE.md and Plan Mode",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Claude+Code%3A+CLAUDE.md+and+Plan+Mode"
+       },
+       {
+        "title": "Videos: Claude Code: CLAUDE.md and Plan Mode explained",
+        "url": "https://www.youtube.com/results?search_query=Claude+Code%3A+CLAUDE.md+and+Plan+Mode+explained"
        }
       ],
       "questions": [
@@ -969,6 +1049,14 @@
        {
         "title": "Claude Code hooks",
         "url": "https://docs.claude.com/en/docs/claude-code/hooks"
+       },
+       {
+        "title": "Search Claude docs: Claude Code: skills, hooks and subagents",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Claude+Code%3A+skills%2C+hooks+and+subagents"
+       },
+       {
+        "title": "Videos: Claude Code: skills, hooks and subagents explained",
+        "url": "https://www.youtube.com/results?search_query=Claude+Code%3A+skills%2C+hooks+and+subagents+explained"
        }
       ],
       "questions": [
@@ -1050,6 +1138,14 @@
        {
         "title": "Claude Code overview",
         "url": "https://docs.claude.com/en/docs/claude-code/overview"
+       },
+       {
+        "title": "Search Claude docs: Claude Code headless mode in CI/CD",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Claude+Code+headless+mode+in+CI%2FCD"
+       },
+       {
+        "title": "Videos: Claude Code headless mode in CI/CD explained",
+        "url": "https://www.youtube.com/results?search_query=Claude+Code+headless+mode+in+CI%2FCD+explained"
        }
       ],
       "questions": [
@@ -1137,6 +1233,14 @@
        {
         "title": "Prompt caching",
         "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+       },
+       {
+        "title": "Search Claude docs: Context windows, compaction and prompt caching",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Context+windows%2C+compaction+and+prompt+caching"
+       },
+       {
+        "title": "Videos: Context windows, compaction and prompt caching explained",
+        "url": "https://www.youtube.com/results?search_query=Context+windows%2C+compaction+and+prompt+caching+explained"
        }
       ],
       "questions": [
@@ -1230,6 +1334,14 @@
        {
         "title": "Define success criteria and build evaluations",
         "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+       },
+       {
+        "title": "Search Claude docs: Long-horizon memory, evals and reliability",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Long-horizon+memory%2C+evals+and+reliability"
+       },
+       {
+        "title": "Videos: Long-horizon memory, evals and reliability explained",
+        "url": "https://www.youtube.com/results?search_query=Long-horizon+memory%2C+evals+and+reliability+explained"
        }
       ],
       "questions": [
@@ -1317,6 +1429,14 @@
        {
         "title": "Official exam guide (Anthropic Academy)",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Scenario drill: the six exam scenarios",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Scenario+drill%3A+the+six+exam+scenarios"
+       },
+       {
+        "title": "Videos: Scenario drill: the six exam scenarios explained",
+        "url": "https://www.youtube.com/results?search_query=Scenario+drill%3A+the+six+exam+scenarios+explained"
        }
       ],
       "questions": [],
@@ -1373,6 +1493,14 @@
        {
         "title": "Anthropic Academy",
         "url": "https://anthropic.skilljar.com"
+       },
+       {
+        "title": "Search Claude docs: Mock exam and weak-domain fix",
+        "url": "https://www.google.com/search?q=site%3Adocs.claude.com+Mock+exam+and+weak-domain+fix"
+       },
+       {
+        "title": "Videos: Mock exam and weak-domain fix explained",
+        "url": "https://www.youtube.com/results?search_query=Mock+exam+and+weak-domain+fix+explained"
        }
       ],
       "questions": [],

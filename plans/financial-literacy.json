@@ -58,7 +58,16 @@
        "cash flow"
       ],
       "build": "Free: build a one-page net-worth sheet (private, not in any repo).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Net worth and cash flow",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Net+worth+and+cash+flow"
+       },
+       {
+        "title": "Videos: Net worth and cash flow explained",
+        "url": "https://www.youtube.com/results?search_query=Net+worth+and+cash+flow+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain net worth and cash flow in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
@@ -114,7 +123,16 @@
        "take-home pay"
       ],
       "build": "Free: compute last month's savings rate from Coin Quest data. Deliverable: savings rate tracked monthly.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Savings rate",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Savings+rate"
+       },
+       {
+        "title": "Videos: Savings rate explained",
+        "url": "https://www.youtube.com/results?search_query=Savings+rate+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain savings rate in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
@@ -169,7 +187,16 @@
        "fixed deposit"
       ],
       "build": "Free: write the emergency fund plan. Deliverable #1.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Emergency fund",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Emergency+fund"
+       },
+       {
+        "title": "Videos: Emergency fund explained",
+        "url": "https://www.youtube.com/results?search_query=Emergency+fund+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain emergency fund in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
@@ -225,7 +252,16 @@
        "CAGR"
       ],
       "build": "Free: spreadsheet of 10,000/month for 20 years at 4%, 8%, 12%.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Compounding and the rule of 72",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Compounding+and+the+rule+of+72"
+       },
+       {
+        "title": "Videos: Compounding and the rule of 72 explained",
+        "url": "https://www.youtube.com/results?search_query=Compounding+and+the+rule+of+72+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain compounding and the rule of 72 in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
@@ -285,12 +321,43 @@
        {
         "title": "Nepal Rastra Bank",
         "url": "https://www.nrb.org.np"
+       },
+       {
+        "title": "Search Nepal official sites: Inflation and real returns",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Inflation+and+real+returns"
+       },
+       {
+        "title": "Videos: Inflation and real returns explained",
+        "url": "https://www.youtube.com/results?search_query=Inflation+and+real+returns+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain inflation and real returns in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "RETURN",
+         "INFLATION"
+        ],
+        "text": [
+         "Inflation makes prices go up each year.",
+         "Your money buys less."
+        ]
+       },
+       {
+        "scene": "coins",
+        "labels": [
+         "YEAR"
+        ],
+        "text": [
+         "Real return is your return minus inflation.",
+         "A savings rate below inflation loses value."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -323,12 +390,47 @@
        {
         "title": "Inland Revenue Department Nepal (verify current slabs)",
         "url": "https://ird.gov.np"
+       },
+       {
+        "title": "Search Nepal official sites: Nepal income tax and TDS",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Nepal+income+tax+and+TDS"
+       },
+       {
+        "title": "Videos: Nepal income tax and TDS explained",
+        "url": "https://www.youtube.com/results?search_query=Nepal+income+tax+and+TDS+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain nepal income tax and tds in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "LOW SLAB",
+         "MIDDLE SLAB",
+         "HIGH SLAB"
+        ],
+        "text": [
+         "Nepal taxes income in slabs.",
+         "Each slab has its own rate."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "SALARY",
+         "EMPLOYER",
+         "TAX OFFICE"
+        ],
+        "text": [
+         "Your employer takes tax each month.",
+         "This is TDS.",
+         "Check the current slabs on the IRD website."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -365,12 +467,44 @@
        {
         "title": "Inland Revenue Department Nepal (verify current slabs)",
         "url": "https://ird.gov.np"
+       },
+       {
+        "title": "Search Nepal official sites: SSF, CIT and EPF",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+SSF%2C+CIT+and+EPF"
+       },
+       {
+        "title": "Videos: SSF, CIT and EPF explained",
+        "url": "https://www.youtube.com/results?search_query=SSF%2C+CIT+and+EPF+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain ssf, cit and epf in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "SALARY",
+         "RETIREMENT",
+         "FUND"
+        ],
+        "text": [
+         "SSF, CIT and EPF save money for your retirement."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SAVE NOW",
+         "LESS TAX"
+        ],
+        "text": [
+         "These savings can lower your taxable income, up to a limit.",
+         "Know the rules for withdrawal first."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -399,11 +533,43 @@
        "sum assured"
       ],
       "build": "Free: list your current policies with cover vs premium.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Insurance basics",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Insurance+basics"
+       },
+       {
+        "title": "Videos: Insurance basics explained",
+        "url": "https://www.youtube.com/results?search_query=Insurance+basics+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain insurance basics in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "ACCIDENT",
+         "FAMILY"
+        ],
+        "text": [
+         "Insurance protects you from a big loss."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "TERM",
+         "ENDOWMENT"
+        ],
+        "text": [
+         "Term insurance gives the most cover for the price.",
+         "Endowment mixes saving and insurance, often with lower returns."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -432,11 +598,42 @@
        "prepayment"
       ],
       "build": "Free: amortization table for a sample loan.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Debt and interest math",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Debt+and+interest+math"
+       },
+       {
+        "title": "Videos: Debt and interest math explained",
+        "url": "https://www.youtube.com/results?search_query=Debt+and+interest+math+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain debt and interest math in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "A loan costs interest every month.",
+         "The EMI is the fixed monthly payment."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "PAY EARLY",
+         "INVEST"
+        ],
+        "text": [
+         "Paying off a high-interest loan early is a sure return."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -464,11 +661,44 @@
        "withholding tax"
       ],
       "build": "Free: compare 5 banks' current FD rates in a table.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Bank products in Nepal",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Bank+products+in+Nepal"
+       },
+       {
+        "title": "Videos: Bank products in Nepal explained",
+        "url": "https://www.youtube.com/results?search_query=Bank+products+in+Nepal+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain bank products in nepal in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "SAVINGS",
+         "FIXED DEPOSIT"
+        ],
+        "text": [
+         "A savings account is easy to use.",
+         "A fixed deposit pays more but locks the money."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "INTEREST",
+         "TAX"
+        ],
+        "text": [
+         "Tax is taken from interest.",
+         "Compare rates after tax."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -505,12 +735,45 @@
        {
         "title": "Securities Board of Nepal (investor education)",
         "url": "https://www.sebon.gov.np"
+       },
+       {
+        "title": "Search Nepal official sites: Stock market basics: NEPSE",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Stock+market+basics%3A+NEPSE"
+       },
+       {
+        "title": "Videos: Stock market basics: NEPSE explained",
+        "url": "https://www.youtube.com/results?search_query=Stock+market+basics%3A+NEPSE+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain stock market basics: nepse in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "BROKER",
+         "NEPSE"
+        ],
+        "text": [
+         "You buy shares through a broker on NEPSE."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "DEMAT",
+         "MEROSHARE",
+         "TMS"
+        ],
+        "text": [
+         "A demat account holds your shares.",
+         "Meroshare and TMS are the tools you use."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -539,11 +802,45 @@
        "dividend yield"
       ],
       "build": "Free: one-page analysis of one listed company (learning only).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Reading a company",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Reading+a+company"
+       },
+       {
+        "title": "Videos: Reading a company explained",
+        "url": "https://www.youtube.com/results?search_query=Reading+a+company+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain reading a company in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "COMPANY",
+         "NUMBERS",
+         "RATIO"
+        ],
+        "text": [
+         "EPS is profit for each share.",
+         "P/E compares the price with the profit."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "YEAR 1",
+         "YEAR 2",
+         "YEAR 3"
+        ],
+        "text": [
+         "Look at many years, not one quarter."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -576,12 +873,43 @@
        {
         "title": "Securities Board of Nepal (investor education)",
         "url": "https://www.sebon.gov.np"
+       },
+       {
+        "title": "Search Nepal official sites: Mutual funds and SIP in Nepal",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Mutual+funds+and+SIP+in+Nepal"
+       },
+       {
+        "title": "Videos: Mutual funds and SIP in Nepal explained",
+        "url": "https://www.youtube.com/results?search_query=Mutual+funds+and+SIP+in+Nepal+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain mutual funds and sip in nepal in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "MONEY",
+         "FUND",
+         "COMPANIES"
+        ],
+        "text": [
+         "A mutual fund puts many people's money into many companies."
+        ]
+       },
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "A SIP puts in the same amount every month.",
+         "You buy at many prices."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -609,11 +937,45 @@
        "rebalancing"
       ],
       "build": "Free: draft your target allocation percentages.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Diversification and asset allocation",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Diversification+and+asset+allocation"
+       },
+       {
+        "title": "Videos: Diversification and asset allocation explained",
+        "url": "https://www.youtube.com/results?search_query=Diversification+and+asset+allocation+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain diversification and asset allocation in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "MONEY",
+         "PLAN",
+         "ASSET"
+        ],
+        "text": [
+         "Do not put all your money in one place.",
+         "Spread it across types of assets."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SAFE",
+         "GROWTH"
+        ],
+        "text": [
+         "Your mix decides most of your risk.",
+         "Rebalance on a schedule."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -642,11 +1004,45 @@
        "risk tolerance"
       ],
       "build": "Free: assign each of your goals a horizon and risk level.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Risk, volatility and time horizon",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Risk%2C+volatility+and+time+horizon"
+       },
+       {
+        "title": "Videos: Risk, volatility and time horizon explained",
+        "url": "https://www.youtube.com/results?search_query=Risk%2C+volatility+and+time+horizon+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain risk, volatility and time horizon in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "SHORT TIME",
+         "LONG TIME"
+        ],
+        "text": [
+         "Money for soon must stay safe.",
+         "Money for later can take more risk."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "HIGH",
+         "DROP",
+         "RECOVER"
+        ],
+        "text": [
+         "Prices go up and down.",
+         "A long time lets prices recover."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -674,11 +1070,45 @@
        "anchoring"
       ],
       "build": "Free: journal one money decision this week and the bias risk.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Behavioral finance",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Behavioral+finance"
+       },
+       {
+        "title": "Videos: Behavioral finance explained",
+        "url": "https://www.youtube.com/results?search_query=Behavioral+finance+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain behavioral finance in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "FEELINGS",
+         "DECISION"
+        ],
+        "text": [
+         "Feelings can cause bad money choices.",
+         "Fear of loss and following the crowd are common."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "RULE",
+         "AUTO SAVE",
+         "CALM"
+        ],
+        "text": [
+         "Write rules before you act.",
+         "Save automatically."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -706,11 +1136,41 @@
        "total cost"
       ],
       "build": "Free: spreadsheet of 0.5% vs 1.5% fee over 20 years.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Fees and costs",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Fees+and+costs"
+       },
+       {
+        "title": "Videos: Fees and costs explained",
+        "url": "https://www.youtube.com/results?search_query=Fees+and+costs+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain fees and costs in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "YEAR"
+        ],
+        "text": [
+         "A small yearly fee grows large over many years."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "0.5% FEE",
+         "1.5% FEE"
+        ],
+        "text": [
+         "Compare the total cost, not only the returns."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -737,11 +1197,43 @@
        "rebalancing rule"
       ],
       "build": "Free: write your IPS. Deliverable #3.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Investment Policy Statement",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Investment+Policy+Statement"
+       },
+       {
+        "title": "Videos: Investment Policy Statement explained",
+        "url": "https://www.youtube.com/results?search_query=Investment+Policy+Statement+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain investment policy statement in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "GOALS",
+         "MIX",
+         "RULES"
+        ],
+        "text": [
+         "An Investment Policy Statement is your own money rule book."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CRASH",
+         "PLAN"
+        ],
+        "text": [
+         "Write what you do in a market crash before the crash happens."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -769,11 +1261,42 @@
        "concentration risk"
       ],
       "build": "Free: compare one property idea vs a diversified fund in a table.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Gold, land and real estate",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Gold%2C+land+and+real+estate"
+       },
+       {
+        "title": "Videos: Gold, land and real estate explained",
+        "url": "https://www.youtube.com/results?search_query=Gold%2C+land+and+real+estate+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain gold, land and real estate in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "LAND",
+         "FUND"
+        ],
+        "text": [
+         "Land is hard to sell fast and costs a lot to buy and sell."
+        ]
+       },
+       {
+        "scene": "coins",
+        "labels": [
+         "YEAR"
+        ],
+        "text": [
+         "Gold can protect against inflation.",
+         "It gives no income."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -805,12 +1328,45 @@
        {
         "title": "Nepal Rastra Bank",
         "url": "https://www.nrb.org.np"
+       },
+       {
+        "title": "Search Nepal official sites: Foreign-currency income basics",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Foreign-currency+income+basics"
+       },
+       {
+        "title": "Videos: Foreign-currency income basics explained",
+        "url": "https://www.youtube.com/results?search_query=Foreign-currency+income+basics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain foreign-currency income basics in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CLIENT",
+         "BANK",
+         "NPR"
+        ],
+        "text": [
+         "Nepal Rastra Bank sets the rules for foreign currency.",
+         "The rules change."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "TRANSFER",
+         "RECORDS"
+        ],
+        "text": [
+         "Know the conversion costs.",
+         "Keep records for tax."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -838,11 +1394,43 @@
        "assumption"
       ],
       "build": "Free: three-scenario retirement spreadsheet.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Retirement math",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Retirement+math"
+       },
+       {
+        "title": "Videos: Retirement math explained",
+        "url": "https://www.youtube.com/results?search_query=Retirement+math+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain retirement math in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "YEAR"
+        ],
+        "text": [
+         "Retirement needs a large amount of money.",
+         "It depends on spending, inflation and returns."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "CAREFUL CASE",
+         "HOPEFUL CASE"
+        ],
+        "text": [
+         "Calculate a careful case and a hopeful case.",
+         "Plan for the careful one."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -870,11 +1458,44 @@
        "sinking fund"
       ],
       "build": "Free: goal table with monthly amounts needed.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Goal-based planning",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Goal-based+planning"
+       },
+       {
+        "title": "Videos: Goal-based planning explained",
+        "url": "https://www.youtube.com/results?search_query=Goal-based+planning+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain goal-based planning in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "INCOME",
+         "GOALS",
+         "GOAL"
+        ],
+        "text": [
+         "Give each goal an amount, a date and a priority."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SOON",
+         "LATER"
+        ],
+        "text": [
+         "Goals that come soon need safe places.",
+         "Goals far away can take more risk."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -901,11 +1522,44 @@
        "shared budget"
       ],
       "build": "Free: monthly money check-in with your partner using Coin Quest reports.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Couples finance",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Couples+finance"
+       },
+       {
+        "title": "Videos: Couples finance explained",
+        "url": "https://www.youtube.com/results?search_query=Couples+finance+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain couples finance in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "INCOME",
+         "BUDGET",
+         "SHARED"
+        ],
+        "text": [
+         "Agree what is shared and what is personal."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "TALK",
+         "PLAN",
+         "CHECK"
+        ],
+        "text": [
+         "Have a short money talk every month."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -936,12 +1590,45 @@
        {
         "title": "Inland Revenue Department Nepal (verify current slabs)",
         "url": "https://ird.gov.np"
+       },
+       {
+        "title": "Search Nepal official sites: Tax planning review",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Tax+planning+review"
+       },
+       {
+        "title": "Videos: Tax planning review explained",
+        "url": "https://www.youtube.com/results?search_query=Tax+planning+review+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain tax planning review in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "INCOME",
+         "DEDUCTIONS",
+         "TAX"
+        ],
+        "text": [
+         "Legal deductions lower your tax.",
+         "Use them fully."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "RECEIPTS",
+         "FILE",
+         "DONE"
+        ],
+        "text": [
+         "Keep receipts and file on time."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -968,11 +1655,34 @@
        "drift"
       ],
       "build": "Free: template for the review.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Annual money review",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Annual+money+review"
+       },
+       {
+        "title": "Videos: Annual money review explained",
+        "url": "https://www.youtube.com/results?search_query=Annual+money+review+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain annual money review in 60 seconds: point first, then why, then an example.",
       "kind": "review",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "NET WORTH",
+         "SAVINGS",
+         "GOALS"
+        ],
+        "text": [
+         "Once a year, check net worth, savings rate and goals.",
+         "Make one change for next year."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -998,11 +1708,33 @@
        "deliverable"
       ],
       "build": "Free: app checklist.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Search Nepal official sites: Final check: deliverables",
+        "url": "https://www.google.com/search?q=site%3Asebon.gov.np+OR+site%3Anrb.org.np+OR+site%3Aird.gov.np+Final+check%3A+deliverables"
+       },
+       {
+        "title": "Videos: Final check: deliverables explained",
+        "url": "https://www.youtube.com/results?search_query=Final+check%3A+deliverables+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain final check: deliverables in 60 seconds: point first, then why, then an example.",
       "kind": "exam",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "FUND PLAN",
+         "SAVINGS RATE",
+         "IPS"
+        ],
+        "text": [
+         "Check the three deliverables: emergency fund plan, savings rate tracking and your rule book."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

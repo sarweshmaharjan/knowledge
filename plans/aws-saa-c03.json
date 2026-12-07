@@ -57,6 +57,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: IAM policy evaluation logic",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+IAM+policy+evaluation+logic"
+       },
+       {
+        "title": "Videos: IAM policy evaluation logic explained",
+        "url": "https://www.youtube.com/results?search_query=IAM+policy+evaluation+logic+explained"
        }
       ],
       "questions": [],
@@ -125,6 +133,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: IAM roles, STS and cross-account access",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+IAM+roles%2C+STS+and+cross-account+access"
+       },
+       {
+        "title": "Videos: IAM roles, STS and cross-account access explained",
+        "url": "https://www.youtube.com/results?search_query=IAM+roles%2C+STS+and+cross-account+access+explained"
        }
       ],
       "questions": [],
@@ -200,6 +216,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: AWS Organizations and SCPs",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+AWS+Organizations+and+SCPs"
+       },
+       {
+        "title": "Videos: AWS Organizations and SCPs explained",
+        "url": "https://www.youtube.com/results?search_query=AWS+Organizations+and+SCPs+explained"
        }
       ],
       "questions": [],
@@ -257,6 +281,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: VPC fundamentals",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+VPC+fundamentals"
+       },
+       {
+        "title": "Videos: VPC fundamentals explained",
+        "url": "https://www.youtube.com/results?search_query=VPC+fundamentals+explained"
        }
       ],
       "questions": [],
@@ -333,6 +365,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Security groups vs network ACLs",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Security+groups+vs+network+ACLs"
+       },
+       {
+        "title": "Videos: Security groups vs network ACLs explained",
+        "url": "https://www.youtube.com/results?search_query=Security+groups+vs+network+ACLs+explained"
        }
       ],
       "questions": [],
@@ -400,6 +440,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Encryption with KMS",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Encryption+with+KMS"
+       },
+       {
+        "title": "Videos: Encryption with KMS explained",
+        "url": "https://www.youtube.com/results?search_query=Encryption+with+KMS+explained"
        }
       ],
       "questions": [],
@@ -474,6 +522,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: S3 security",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+S3+security"
+       },
+       {
+        "title": "Videos: S3 security explained",
+        "url": "https://www.youtube.com/results?search_query=S3+security+explained"
        }
       ],
       "questions": [],
@@ -530,6 +586,14 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Secrets Manager vs Parameter Store",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Secrets+Manager+vs+Parameter+Store"
+       },
+       {
+        "title": "Videos: Secrets Manager vs Parameter Store explained",
+        "url": "https://www.youtube.com/results?search_query=Secrets+Manager+vs+Parameter+Store+explained"
        }
       ],
       "questions": [],
@@ -592,12 +656,56 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: VPC endpoints and PrivateLink",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+VPC+endpoints+and+PrivateLink"
+       },
+       {
+        "title": "Videos: VPC endpoints and PrivateLink explained",
+        "url": "https://www.youtube.com/results?search_query=VPC+endpoints+and+PrivateLink+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain vpc endpoints and privatelink as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "PRIVATE APP",
+         "S3",
+         "INTERNET"
+        ],
+        "text": [
+         "Without an endpoint, traffic to S3 goes out through the internet."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "PRIVATE APP",
+         "S3",
+         "ENDPOINT"
+        ],
+        "text": [
+         "A VPC endpoint is a private door to the service.",
+         "The traffic stays inside AWS."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "GATEWAY",
+         "INTERFACE"
+        ],
+        "text": [
+         "Gateway endpoints are free and work for S3 and DynamoDB.",
+         "Interface endpoints work for most services but cost money each hour."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -624,12 +732,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Edge protection: WAF, Shield, GuardDuty, Macie",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Edge+protection%3A+WAF%2C+Shield%2C+GuardDuty%2C+Macie"
+       },
+       {
+        "title": "Videos: Edge protection: WAF, Shield, GuardDuty, Macie explained",
+        "url": "https://www.youtube.com/results?search_query=Edge+protection%3A+WAF%2C+Shield%2C+GuardDuty%2C+Macie+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain edge protection: waf, shield, guardduty, macie as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "ATTACKER",
+         "WEBSITE"
+        ],
+        "text": [
+         "WAF checks web requests and blocks bad ones.",
+         "Shield protects against floods of traffic."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "AWS ACCOUNT",
+         "GUARDS",
+         "ALERT"
+        ],
+        "text": [
+         "GuardDuty looks for strange activity.",
+         "Macie finds private data in S3.",
+         "Inspector finds weak software."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -662,12 +804,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Cognito and app authentication",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Cognito+and+app+authentication"
+       },
+       {
+        "title": "Videos: Cognito and app authentication explained",
+        "url": "https://www.youtube.com/results?search_query=Cognito+and+app+authentication+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain cognito and app authentication as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "USER",
+         "APP"
+        ],
+        "text": [
+         "A Cognito user pool signs users in.",
+         "It gives the app a token."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "APP",
+         "AWS",
+         "TOKEN"
+        ],
+        "text": [
+         "An identity pool changes that token into short-time AWS keys.",
+         "Then the app can use AWS directly."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -694,12 +869,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Auditing: CloudTrail and Config",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Auditing%3A+CloudTrail+and+Config"
+       },
+       {
+        "title": "Videos: Auditing: CloudTrail and Config explained",
+        "url": "https://www.youtube.com/results?search_query=Auditing%3A+CloudTrail+and+Config+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain auditing: cloudtrail and config as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "CALL",
+         "LOG",
+         "BUCKET"
+        ],
+        "text": [
+         "CloudTrail writes down every API call.",
+         "It records who did what and when."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RULES",
+         "RESOURCES"
+        ],
+        "text": [
+         "Config records how each resource is set up.",
+         "Config rules tell you if a setup breaks your rules."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -732,12 +940,57 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Data protection and backups",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Data+protection+and+backups"
+       },
+       {
+        "title": "Videos: Data protection and backups explained",
+        "url": "https://www.youtube.com/results?search_query=Data+protection+and+backups+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain data protection and backups as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "VERSIONS",
+         "OBJECT LOCK",
+         "BACKUP"
+        ],
+        "text": [
+         "S3 versioning keeps old copies of files.",
+         "Object Lock stops anyone from deleting them."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "REGION A",
+         "REGION B",
+         "SNAPSHOT"
+        ],
+        "text": [
+         "Copy snapshots to another region.",
+         "Then a disaster in one region does not lose your data."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "AWS BACKUP",
+         "RULES",
+         "SERVICES"
+        ],
+        "text": [
+         "AWS Backup sets one backup plan for many services."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -763,12 +1016,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Secure application tiers",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Secure+application+tiers"
+       },
+       {
+        "title": "Videos: Secure application tiers explained",
+        "url": "https://www.youtube.com/results?search_query=Secure+application+tiers+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain secure application tiers as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "LOAD BALANCER",
+         "APP",
+         "DATABASE"
+        ],
+        "text": [
+         "Only the load balancer is public.",
+         "The app and the database stay private."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "APP",
+         "DATABASE"
+        ],
+        "text": [
+         "Each layer allows traffic only from the layer above it.",
+         "Use roles, not stored keys."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -799,12 +1085,34 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Domain 1 practice set",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Domain+1+practice+set"
+       },
+       {
+        "title": "Videos: Domain 1 practice set explained",
+        "url": "https://www.youtube.com/results?search_query=Domain+1+practice+set+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain domain 1 practice set as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer 20 security questions with a timer.",
+         "For each wrong answer, write the rule you missed."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -828,12 +1136,34 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Security week review",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Security+week+review"
+       },
+       {
+        "title": "Videos: Security week review explained",
+        "url": "https://www.youtube.com/results?search_query=Security+week+review+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain security week review as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "REDO",
+         "EXPLAIN",
+         "CHECK"
+        ],
+        "text": [
+         "Study your three weakest security topics again.",
+         "Explain each one out loud in 60 seconds."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -866,12 +1196,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: High availability: Multi-AZ vs multi-region",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+High+availability%3A+Multi-AZ+vs+multi-region"
+       },
+       {
+        "title": "Videos: High availability: Multi-AZ vs multi-region explained",
+        "url": "https://www.youtube.com/results?search_query=High+availability%3A+Multi-AZ+vs+multi-region+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain high availability: multi-az vs multi-region as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "USERS",
+         "REGION",
+         "ZONE"
+        ],
+        "text": [
+         "A region has many Availability Zones.",
+         "Each zone is a separate data center."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "MULTI-AZ",
+         "MULTI-REGION"
+        ],
+        "text": [
+         "Multi-AZ survives the loss of one data center.",
+         "Multi-region survives the loss of a whole region, but costs more."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -898,12 +1261,57 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Elastic Load Balancing and Auto Scaling",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Elastic+Load+Balancing+and+Auto+Scaling"
+       },
+       {
+        "title": "Videos: Elastic Load Balancing and Auto Scaling explained",
+        "url": "https://www.youtube.com/results?search_query=Elastic+Load+Balancing+and+Auto+Scaling+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain elastic load balancing and auto scaling as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "USERS",
+         "LOAD BALANCER",
+         "SERVER"
+        ],
+        "text": [
+         "A load balancer shares traffic across servers.",
+         "It sends traffic only to healthy servers."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "LOW",
+         "BUSY",
+         "MORE SERVERS"
+        ],
+        "text": [
+         "Auto Scaling adds servers when traffic goes up.",
+         "It removes servers when traffic goes down."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ALB",
+         "NLB"
+        ],
+        "text": [
+         "Use ALB for web traffic and path rules.",
+         "Use NLB for very fast TCP traffic and fixed IP addresses."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -928,12 +1336,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: alb + auto scaling on paper, ec2 in free tier as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -962,12 +1403,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 9 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+9+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 9 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+9+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 9 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1000,12 +1475,60 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: SQS: queues, DLQs and visibility timeout",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+SQS%3A+queues%2C+DLQs+and+visibility+timeout"
+       },
+       {
+        "title": "Videos: SQS: queues, DLQs and visibility timeout explained",
+        "url": "https://www.youtube.com/results?search_query=SQS%3A+queues%2C+DLQs+and+visibility+timeout+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain sqs: queues, dlqs and visibility timeout as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "queue",
+        "labels": [
+         "APP",
+         "QUEUE",
+         "WORKER",
+         "DLQ"
+        ],
+        "text": [
+         "A queue holds messages until a worker takes them.",
+         "The worker and the app do not wait for each other."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "TAKEN",
+         "HIDDEN",
+         "VISIBLE"
+        ],
+        "text": [
+         "When a worker takes a message, the queue hides it for a time.",
+         "If the worker fails, the message comes back."
+        ]
+       },
+       {
+        "scene": "queue",
+        "labels": [
+         "APP",
+         "QUEUE",
+         "WORKER",
+         "DLQ"
+        ],
+        "text": [
+         "After too many failures, the message goes to the dead-letter queue.",
+         "You fix it and send it back."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1032,12 +1555,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: SNS fan-out and EventBridge",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+SNS+fan-out+and+EventBridge"
+       },
+       {
+        "title": "Videos: SNS fan-out and EventBridge explained",
+        "url": "https://www.youtube.com/results?search_query=SNS+fan-out+and+EventBridge+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain sns fan-out and eventbridge as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "EVENT",
+         "SNS TOPIC",
+         "QUEUE"
+        ],
+        "text": [
+         "SNS sends one message to many subscribers at the same time.",
+         "This is fan-out."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "EVENT",
+         "EVENTBRIDGE",
+         "RULE"
+        ],
+        "text": [
+         "EventBridge sends each event to targets by rules.",
+         "A rule matches the content of the event."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1062,12 +1619,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: queue + dlq redrive as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1096,12 +1686,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 10 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+10+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 10 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+10+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 10 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1134,12 +1758,56 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Step Functions orchestration",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Step+Functions+orchestration"
+       },
+       {
+        "title": "Videos: Step Functions orchestration explained",
+        "url": "https://www.youtube.com/results?search_query=Step+Functions+orchestration+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain step functions orchestration as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "START",
+         "STEP",
+         "DONE"
+        ],
+        "text": [
+         "Step Functions runs your steps in order.",
+         "It handles retries and errors for you."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "WAIT STATE",
+         "TASK TOKEN"
+        ],
+        "text": [
+         "A Wait state pauses for a set time.",
+         "A task token pauses until an outside system replies."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "STANDARD",
+         "EXPRESS"
+        ],
+        "text": [
+         "Standard runs long and keeps a full history.",
+         "Express runs short, fast and in high volume."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1166,12 +1834,57 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lambda resilience and limits",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lambda+resilience+and+limits"
+       },
+       {
+        "title": "Videos: Lambda resilience and limits explained",
+        "url": "https://www.youtube.com/results?search_query=Lambda+resilience+and+limits+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lambda resilience and limits as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "CALL",
+         "FAIL",
+         "RETRY"
+        ],
+        "text": [
+         "Lambda retries some failed calls.",
+         "Send the final failures to a destination or a dead-letter queue."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "TRAFFIC",
+         "FUNCTION"
+        ],
+        "text": [
+         "Reserved concurrency sets a limit for one function.",
+         "Provisioned concurrency keeps functions warm and ready."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "START",
+         "15 MIN",
+         "STOP"
+        ],
+        "text": [
+         "A Lambda function runs for 15 minutes or less.",
+         "Use Step Functions or containers for longer work."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1196,12 +1909,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: step functions callback pattern as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1230,12 +1976,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 11 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+11+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 11 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+11+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 11 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1268,12 +2048,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: RDS Multi-AZ and read replicas",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+RDS+Multi-AZ+and+read+replicas"
+       },
+       {
+        "title": "Videos: RDS Multi-AZ and read replicas explained",
+        "url": "https://www.youtube.com/results?search_query=RDS+Multi-AZ+and+read+replicas+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain rds multi-az and read replicas as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "MAIN DB",
+         "STANDBY",
+         "COPY"
+        ],
+        "text": [
+         "Multi-AZ keeps a standby copy in another zone.",
+         "If the main database fails, the standby takes over."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "APP",
+         "MAIN DB",
+         "READ REPLICA"
+        ],
+        "text": [
+         "Read replicas take read traffic.",
+         "They copy data a short time after the main database."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1300,12 +2114,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Aurora",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Aurora"
+       },
+       {
+        "title": "Videos: Aurora explained",
+        "url": "https://www.youtube.com/results?search_query=Aurora+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain aurora as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "WRITER",
+         "STORAGE",
+         "COPY"
+        ],
+        "text": [
+         "Aurora keeps six copies of your data in three zones."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "APP",
+         "AURORA",
+         "READER"
+        ],
+        "text": [
+         "You can add up to 15 readers.",
+         "Global Database copies data to other regions fast."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1330,12 +2177,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: rds failover thought experiment as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1364,12 +2244,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 12 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+12+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 12 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+12+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 12 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1402,12 +2316,58 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: DynamoDB design",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+DynamoDB+design"
+       },
+       {
+        "title": "Videos: DynamoDB design explained",
+        "url": "https://www.youtube.com/results?search_query=DynamoDB+design+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain dynamodb design as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "ITEM",
+         "TABLE",
+         "PARTITION"
+        ],
+        "text": [
+         "The partition key decides where DynamoDB stores each item.",
+         "Good keys spread items evenly."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "TABLE",
+         "INDEX",
+         "QUERY"
+        ],
+        "text": [
+         "Design the table for your questions first.",
+         "An index lets you ask a second kind of question."
+        ]
+       },
+       {
+        "scene": "cache",
+        "labels": [
+         "APP",
+         "DAX",
+         "DYNAMODB"
+        ],
+        "text": [
+         "DAX is a cache in front of DynamoDB.",
+         "It gives very fast reads."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1434,12 +2394,57 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Disaster recovery strategies",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Disaster+recovery+strategies"
+       },
+       {
+        "title": "Videos: Disaster recovery strategies explained",
+        "url": "https://www.youtube.com/results?search_query=Disaster+recovery+strategies+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain disaster recovery strategies as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "CHEAP",
+         "FAST"
+        ],
+        "text": [
+         "A faster recovery costs more money."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BACKUP",
+         "PILOT LIGHT",
+         "WARM",
+         "ACTIVE"
+        ],
+        "text": [
+         "Backup and restore is cheap but slow.",
+         "Pilot light and warm standby are faster.",
+         "Active-active is fastest and most expensive."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "OUTAGE",
+         "DATA"
+        ],
+        "text": [
+         "RTO is how long you can be down.",
+         "RPO is how much data you can lose."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1464,12 +2469,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: dynamodb single-table model as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1498,12 +2536,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 13 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+13+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 13 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+13+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 13 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1536,12 +2608,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Route 53 routing policies",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Route+53+routing+policies"
+       },
+       {
+        "title": "Videos: Route 53 routing policies explained",
+        "url": "https://www.youtube.com/results?search_query=Route+53+routing+policies+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain route 53 routing policies as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "USER",
+         "ROUTE 53",
+         "REGION"
+        ],
+        "text": [
+         "Route 53 answers \"where is this website?\"",
+         "It can send users to different places."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "LATENCY",
+         "FAILOVER"
+        ],
+        "text": [
+         "Latency routing sends users to the fastest region.",
+         "Failover routing sends users away from an unhealthy region."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1568,12 +2673,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: CloudFront and Global Accelerator",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+CloudFront+and+Global+Accelerator"
+       },
+       {
+        "title": "Videos: CloudFront and Global Accelerator explained",
+        "url": "https://www.youtube.com/results?search_query=CloudFront+and+Global+Accelerator+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain cloudfront and global accelerator as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "cache",
+        "labels": [
+         "USER",
+         "EDGE",
+         "ORIGIN"
+        ],
+        "text": [
+         "CloudFront keeps copies of your content near users.",
+         "Users get content fast."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "USER",
+         "AWS NETWORK",
+         "FIXED IP"
+        ],
+        "text": [
+         "Global Accelerator gives fixed IP addresses.",
+         "It sends traffic over the fast AWS network."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1598,12 +2737,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: route 53 + cloudfront design as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1632,12 +2804,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 14 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+14+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 14 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+14+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 14 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1670,12 +2876,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: EC2 instance types and placement groups",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+EC2+instance+types+and+placement+groups"
+       },
+       {
+        "title": "Videos: EC2 instance types and placement groups explained",
+        "url": "https://www.youtube.com/results?search_query=EC2+instance+types+and+placement+groups+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain ec2 instance types and placement groups as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "WORKLOAD",
+         "CHOOSER",
+         "INSTANCE"
+        ],
+        "text": [
+         "Each instance family fits a type of work.",
+         "Some are for compute, some for memory, some for storage."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "CLUSTER",
+         "SPREAD"
+        ],
+        "text": [
+         "A cluster group puts servers close together for speed.",
+         "A spread group puts servers apart for safety."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1702,12 +2941,44 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: EBS, EFS, FSx and instance store",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+EBS%2C+EFS%2C+FSx+and+instance+store"
+       },
+       {
+        "title": "Videos: EBS, EFS, FSx and instance store explained",
+        "url": "https://www.youtube.com/results?search_query=EBS%2C+EFS%2C+FSx+and+instance+store+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain ebs, efs, fsx and instance store as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "EBS",
+         "EFS"
+        ],
+        "text": [
+         "EBS is a disk for one server in one zone.",
+         "EFS is a shared folder for many servers."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "STOP",
+         "INSTANCE STORE"
+        ],
+        "text": [
+         "An instance store is very fast.",
+         "But you lose its data when the server stops."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1732,12 +3003,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: storage chooser as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1766,12 +3070,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 15 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+15+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 15 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+15+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 15 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1804,12 +3142,47 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: S3 storage classes and lifecycle",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+S3+storage+classes+and+lifecycle"
+       },
+       {
+        "title": "Videos: S3 storage classes and lifecycle explained",
+        "url": "https://www.youtube.com/results?search_query=S3+storage+classes+and+lifecycle+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain s3 storage classes and lifecycle as if answering a design-review question.",
       "kind": "learn",
       "domain": "Cost-optimized",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "HOT",
+         "COOL",
+         "COLD",
+         "FROZEN"
+        ],
+        "text": [
+         "S3 has storage classes for each type of access.",
+         "Cold classes cost less but are slower to get."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "30 DAYS",
+         "90 DAYS",
+         "DELETE"
+        ],
+        "text": [
+         "A lifecycle rule moves files to colder classes over time.",
+         "It can also delete old files."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1836,12 +3209,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: S3 performance and data transfer",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+S3+performance+and+data+transfer"
+       },
+       {
+        "title": "Videos: S3 performance and data transfer explained",
+        "url": "https://www.youtube.com/results?search_query=S3+performance+and+data+transfer+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain s3 performance and data transfer as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "BIG FILE",
+         "MULTIPART",
+         "PART"
+        ],
+        "text": [
+         "Multipart upload sends a big file in parts at the same time.",
+         "This is faster and safer."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "FAR USER",
+         "EDGE",
+         "S3"
+        ],
+        "text": [
+         "Transfer Acceleration sends uploads through a near AWS location first."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1866,12 +3272,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: s3 lifecycle as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1900,12 +3339,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 16 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+16+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 16 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+16+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 16 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -1938,12 +3411,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Caching with ElastiCache",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Caching+with+ElastiCache"
+       },
+       {
+        "title": "Videos: Caching with ElastiCache explained",
+        "url": "https://www.youtube.com/results?search_query=Caching+with+ElastiCache+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain caching with elasticache as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "cache",
+        "labels": [
+         "APP",
+         "ELASTICACHE",
+         "DATABASE"
+        ],
+        "text": [
+         "ElastiCache keeps frequent data in memory.",
+         "The database gets fewer requests."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "LAZY LOAD",
+         "WRITE-THROUGH"
+        ],
+        "text": [
+         "Lazy loading fills the cache on a miss.",
+         "Write-through updates the cache on every write."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -1970,12 +3476,44 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: API Gateway",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+API+Gateway"
+       },
+       {
+        "title": "Videos: API Gateway explained",
+        "url": "https://www.youtube.com/results?search_query=API+Gateway+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain api gateway as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "REQUESTS",
+         "BACKEND"
+        ],
+        "text": [
+         "API Gateway is the front door to your API.",
+         "It limits traffic so your backend stays safe."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "HTTP API",
+         "REST API"
+        ],
+        "text": [
+         "HTTP APIs are cheaper and simpler.",
+         "REST APIs have more features, like caching and usage plans."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2000,12 +3538,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: cache strategy as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2034,12 +3605,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 17 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+17+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 17 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+17+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 17 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2072,12 +3677,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Containers: ECS, Fargate and EKS",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Containers%3A+ECS%2C+Fargate+and+EKS"
+       },
+       {
+        "title": "Videos: Containers: ECS, Fargate and EKS explained",
+        "url": "https://www.youtube.com/results?search_query=Containers%3A+ECS%2C+Fargate+and+EKS+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain containers: ecs, fargate and eks as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "APP",
+         "CONTAINER",
+         "SERVER"
+        ],
+        "text": [
+         "A container packs an app with everything it needs."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ECS",
+         "EKS"
+        ],
+        "text": [
+         "ECS is the AWS way to run containers.",
+         "EKS runs Kubernetes.",
+         "Fargate runs both with no servers to manage."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2104,12 +3742,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Streaming: Kinesis, Firehose and MSK",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Streaming%3A+Kinesis%2C+Firehose+and+MSK"
+       },
+       {
+        "title": "Videos: Streaming: Kinesis, Firehose and MSK explained",
+        "url": "https://www.youtube.com/results?search_query=Streaming%3A+Kinesis%2C+Firehose+and+MSK+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain streaming: kinesis, firehose and msk as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "queue",
+        "labels": [
+         "EVENTS",
+         "STREAM",
+         "READER",
+         "STORE"
+        ],
+        "text": [
+         "A stream holds events in order.",
+         "Many readers can read the same events."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "DATA STREAMS",
+         "FIREHOSE"
+        ],
+        "text": [
+         "Kinesis Data Streams gives you full control.",
+         "Firehose delivers data to storage with no code."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2134,12 +3806,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: container platform choice as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2168,12 +3873,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 18 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+18+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 18 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+18+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 18 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2206,12 +3945,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Analytics: Athena, Glue, Redshift, Lake Formation",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Analytics%3A+Athena%2C+Glue%2C+Redshift%2C+Lake+Formation"
+       },
+       {
+        "title": "Videos: Analytics: Athena, Glue, Redshift, Lake Formation explained",
+        "url": "https://www.youtube.com/results?search_query=Analytics%3A+Athena%2C+Glue%2C+Redshift%2C+Lake+Formation+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain analytics: athena, glue, redshift, lake formation as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "S3 LAKE",
+         "CATALOG",
+         "ATHENA"
+        ],
+        "text": [
+         "A data lake keeps raw files in S3.",
+         "Glue describes the files.",
+         "Athena asks questions with SQL."
+        ]
+       },
+       {
+        "scene": "coins",
+        "labels": [
+         "QUERY"
+        ],
+        "text": [
+         "Athena charges for the data it reads.",
+         "Parquet files and partitions make it read less."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2237,12 +4009,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Databases: picking the right engine",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Databases%3A+picking+the+right+engine"
+       },
+       {
+        "title": "Videos: Databases: picking the right engine explained",
+        "url": "https://www.youtube.com/results?search_query=Databases%3A+picking+the+right+engine+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain databases: picking the right engine as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "DATA",
+         "CHOOSER",
+         "DATABASE"
+        ],
+        "text": [
+         "Each database fits one kind of data.",
+         "Pick the database by the questions you ask."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "RELATIONAL",
+         "KEY-VALUE"
+        ],
+        "text": [
+         "Relational databases join tables.",
+         "Key-value databases give fast answers at very large scale."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2267,12 +4072,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: athena on sample data as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2301,12 +4139,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 19 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+19+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 19 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+19+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 19 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2339,12 +4211,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Hybrid networking: VPN, Direct Connect, Transit Gateway",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Hybrid+networking%3A+VPN%2C+Direct+Connect%2C+Transit+Gateway"
+       },
+       {
+        "title": "Videos: Hybrid networking: VPN, Direct Connect, Transit Gateway explained",
+        "url": "https://www.youtube.com/results?search_query=Hybrid+networking%3A+VPN%2C+Direct+Connect%2C+Transit+Gateway+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain hybrid networking: vpn, direct connect, transit gateway as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "VPN",
+         "DIRECT CONNECT"
+        ],
+        "text": [
+         "A VPN connects your office over the internet.",
+         "Direct Connect is a private cable to AWS."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "OFFICE",
+         "TRANSIT GW",
+         "VPC"
+        ],
+        "text": [
+         "Transit Gateway is a hub.",
+         "It connects many VPCs and offices in one place."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2371,12 +4276,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Migration: DataSync, Snow, DMS, MGN",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Migration%3A+DataSync%2C+Snow%2C+DMS%2C+MGN"
+       },
+       {
+        "title": "Videos: Migration: DataSync, Snow, DMS, MGN explained",
+        "url": "https://www.youtube.com/results?search_query=Migration%3A+DataSync%2C+Snow%2C+DMS%2C+MGN+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain migration: datasync, snow, dms, mgn as if answering a design-review question.",
       "kind": "learn",
       "domain": "High-performing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "OFFICE",
+         "AWS",
+         "DATASYNC"
+        ],
+        "text": [
+         "DataSync copies files over the network.",
+         "Snowball moves very large data in a box."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "OLD DB",
+         "NEW DB",
+         "DMS"
+        ],
+        "text": [
+         "DMS copies a database while it keeps running.",
+         "MGN moves whole servers."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2401,12 +4340,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: hybrid network diagram as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2435,12 +4407,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 20 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+20+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 20 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+20+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 20 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2473,12 +4479,44 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: EC2 purchasing options",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+EC2+purchasing+options"
+       },
+       {
+        "title": "Videos: EC2 purchasing options explained",
+        "url": "https://www.youtube.com/results?search_query=EC2+purchasing+options+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain ec2 purchasing options as if answering a design-review question.",
       "kind": "learn",
       "domain": "Cost-optimized",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "ON-DEMAND",
+         "SAVINGS PLAN"
+        ],
+        "text": [
+         "On-Demand has no promise and costs most.",
+         "A Savings Plan is a 1 or 3 year promise for a lower price."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "SPOT",
+         "INTERRUPT"
+        ],
+        "text": [
+         "Spot instances are very cheap.",
+         "But AWS can take them back with a short warning."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2505,12 +4543,43 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Cost visibility tools",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Cost+visibility+tools"
+       },
+       {
+        "title": "Videos: Cost visibility tools explained",
+        "url": "https://www.youtube.com/results?search_query=Cost+visibility+tools+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain cost visibility tools as if answering a design-review question.",
       "kind": "learn",
       "domain": "Cost-optimized",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "Cost Explorer shows how your costs change.",
+         "Budgets send an alert when costs pass a limit."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "BILL",
+         "TAGS",
+         "TEAM"
+        ],
+        "text": [
+         "Tags show which team or app spends the money."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2535,12 +4604,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: cost review of your own account as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2569,12 +4671,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 21 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+21+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 21 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+21+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 21 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2606,12 +4742,43 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Network and data transfer cost",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Network+and+data+transfer+cost"
+       },
+       {
+        "title": "Videos: Network and data transfer cost explained",
+        "url": "https://www.youtube.com/results?search_query=Network+and+data+transfer+cost+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain network and data transfer cost as if answering a design-review question.",
       "kind": "learn",
       "domain": "Cost-optimized",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "GB"
+        ],
+        "text": [
+         "Data that leaves AWS costs money.",
+         "Data that enters AWS is usually free."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "NAT GATEWAY",
+         "ENDPOINT"
+        ],
+        "text": [
+         "A NAT gateway charges for each gigabyte.",
+         "A gateway endpoint to S3 is free."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2637,12 +4804,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Serverless and storage cost trade-offs",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Serverless+and+storage+cost+trade-offs"
+       },
+       {
+        "title": "Videos: Serverless and storage cost trade-offs explained",
+        "url": "https://www.youtube.com/results?search_query=Serverless+and+storage+cost+trade-offs+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain serverless and storage cost trade-offs as if answering a design-review question.",
       "kind": "learn",
       "domain": "Cost-optimized",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "LAMBDA",
+         "CONTAINER"
+        ],
+        "text": [
+         "Lambda is cheap for low or uneven traffic.",
+         "Steady, high traffic is often cheaper on containers."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "NEW",
+         "OLD",
+         "DELETE"
+        ],
+        "text": [
+         "Old snapshots and unused disks still cost money.",
+         "Delete them."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2667,12 +4867,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: cost-cut a bad architecture as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2701,12 +4934,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 22 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+22+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 22 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+22+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 22 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2738,12 +5005,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Well-Architected Framework",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Well-Architected+Framework"
+       },
+       {
+        "title": "Videos: Well-Architected Framework explained",
+        "url": "https://www.youtube.com/results?search_query=Well-Architected+Framework+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain well-architected framework as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "SECURITY",
+         "RELIABILITY",
+         "PERFORMANCE",
+         "COST"
+        ],
+        "text": [
+         "The Well-Architected Framework has six pillars.",
+         "Each pillar is a set of good habits."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ONE PILLAR",
+         "OTHER PILLAR"
+        ],
+        "text": [
+         "Pillars can pull against each other.",
+         "Choose the balance on purpose."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2770,12 +5071,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Observability: CloudWatch and X-Ray",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Observability%3A+CloudWatch+and+X-Ray"
+       },
+       {
+        "title": "Videos: Observability: CloudWatch and X-Ray explained",
+        "url": "https://www.youtube.com/results?search_query=Observability%3A+CloudWatch+and+X-Ray+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain observability: cloudwatch and x-ray as if answering a design-review question.",
       "kind": "learn",
       "domain": "Resilient",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "APP",
+         "CLOUDWATCH",
+         "METRIC"
+        ],
+        "text": [
+         "CloudWatch collects metrics and logs.",
+         "Alarms tell you when something is wrong."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "API",
+         "LAMBDA",
+         "DATABASE"
+        ],
+        "text": [
+         "X-Ray follows one request across services.",
+         "It shows where time is lost."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2800,12 +5135,45 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Lab",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Lab"
+       },
+       {
+        "title": "Videos: Lab explained",
+        "url": "https://www.youtube.com/results?search_query=Lab+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain lab: well-architected self-review as if answering a design-review question.",
       "kind": "lab",
       "domain": "Hands-on",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "YOU",
+         "AWS BILL"
+        ],
+        "text": [
+         "Set a $1 budget alarm first.",
+         "Then AWS sends an email before costs grow."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "BUILD",
+         "TEST",
+         "DELETE"
+        ],
+        "text": [
+         "Build the lab step by step.",
+         "Delete everything when you finish."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2834,12 +5202,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Practice set: week 23 topics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Practice+set%3A+week+23+topics"
+       },
+       {
+        "title": "Videos: Practice set: week 23 topics explained",
+        "url": "https://www.youtube.com/results?search_query=Practice+set%3A+week+23+topics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain practice set: week 23 topics as if answering a design-review question.",
       "kind": "review",
       "domain": "Practice",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -2873,12 +5275,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Weak domain deep-dive 1",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Weak+domain+deep-dive+1"
+       },
+       {
+        "title": "Videos: Weak domain deep-dive 1 explained",
+        "url": "https://www.youtube.com/results?search_query=Weak+domain+deep-dive+1+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain weak domain deep-dive 1 as if answering a design-review question.",
       "kind": "review",
       "domain": "Weak areas",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2906,12 +5342,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Weak domain deep-dive 2",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Weak+domain+deep-dive+2"
+       },
+       {
+        "title": "Videos: Weak domain deep-dive 2 explained",
+        "url": "https://www.youtube.com/results?search_query=Weak+domain+deep-dive+2+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain weak domain deep-dive 2 as if answering a design-review question.",
       "kind": "review",
       "domain": "Weak areas",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2939,12 +5409,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Full practice exam 1",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Full+practice+exam+1"
+       },
+       {
+        "title": "Videos: Full practice exam 1 explained",
+        "url": "https://www.youtube.com/results?search_query=Full+practice+exam+1+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain full practice exam 1 as if answering a design-review question.",
       "kind": "exam",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "MARK"
+        ],
+        "text": [
+         "Read each question two times.",
+         "Mark hard questions and come back to them."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ANSWER",
+         "CHECK",
+         "NEXT"
+        ],
+        "text": [
+         "Use about 90 seconds for each question.",
+         "Never leave a question empty."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -2972,12 +5476,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Review practice exam 1",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Review+practice+exam+1"
+       },
+       {
+        "title": "Videos: Review practice exam 1 explained",
+        "url": "https://www.youtube.com/results?search_query=Review+practice+exam+1+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain review practice exam 1 as if answering a design-review question.",
       "kind": "exam",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "MARK"
+        ],
+        "text": [
+         "Read each question two times.",
+         "Mark hard questions and come back to them."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ANSWER",
+         "CHECK",
+         "NEXT"
+        ],
+        "text": [
+         "Use about 90 seconds for each question.",
+         "Never leave a question empty."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -3011,12 +5549,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Security + resilience rapid review",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Security+%2B+resilience+rapid+review"
+       },
+       {
+        "title": "Videos: Security + resilience rapid review explained",
+        "url": "https://www.youtube.com/results?search_query=Security+%2B+resilience+rapid+review+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain security + resilience rapid review as if answering a design-review question.",
       "kind": "review",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -3044,12 +5616,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Performance + cost rapid review",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Performance+%2B+cost+rapid+review"
+       },
+       {
+        "title": "Videos: Performance + cost rapid review explained",
+        "url": "https://www.youtube.com/results?search_query=Performance+%2B+cost+rapid+review+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain performance + cost rapid review as if answering a design-review question.",
       "kind": "review",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -3077,12 +5683,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Full practice exam 2",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Full+practice+exam+2"
+       },
+       {
+        "title": "Videos: Full practice exam 2 explained",
+        "url": "https://www.youtube.com/results?search_query=Full+practice+exam+2+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain full practice exam 2 as if answering a design-review question.",
       "kind": "exam",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "MARK"
+        ],
+        "text": [
+         "Read each question two times.",
+         "Mark hard questions and come back to them."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ANSWER",
+         "CHECK",
+         "NEXT"
+        ],
+        "text": [
+         "Use about 90 seconds for each question.",
+         "Never leave a question empty."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -3110,12 +5750,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Review practice exam 2 and book the exam",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Review+practice+exam+2+and+book+the+exam"
+       },
+       {
+        "title": "Videos: Review practice exam 2 and book the exam explained",
+        "url": "https://www.youtube.com/results?search_query=Review+practice+exam+2+and+book+the+exam+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain review practice exam 2 and book the exam as if answering a design-review question.",
       "kind": "exam",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "MARK"
+        ],
+        "text": [
+         "Read each question two times.",
+         "Mark hard questions and come back to them."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ANSWER",
+         "CHECK",
+         "NEXT"
+        ],
+        "text": [
+         "Use about 90 seconds for each question.",
+         "Never leave a question empty."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -3149,12 +5823,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Final light review",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Final+light+review"
+       },
+       {
+        "title": "Videos: Final light review explained",
+        "url": "https://www.youtube.com/results?search_query=Final+light+review+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain final light review as if answering a design-review question.",
       "kind": "review",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "RULE"
+        ],
+        "text": [
+         "Answer the questions with a timer.",
+         "Use about 90 seconds for each question."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "MISS",
+         "RULE",
+         "GLOSSARY"
+        ],
+        "text": [
+         "For each wrong answer, write the rule you missed.",
+         "Add new terms to the glossary."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -3182,12 +5890,34 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Exam logistics",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Exam+logistics"
+       },
+       {
+        "title": "Videos: Exam logistics explained",
+        "url": "https://www.youtube.com/results?search_query=Exam+logistics+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain exam logistics as if answering a design-review question.",
       "kind": "review",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "ID",
+         "ROOM",
+         "SYSTEM TEST"
+        ],
+        "text": [
+         "Check your ID and your room.",
+         "Run the exam software test before the exam day."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -3215,12 +5945,34 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: Rest day",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+Rest+day"
+       },
+       {
+        "title": "Videos: Rest day explained",
+        "url": "https://www.youtube.com/results?search_query=Rest+day+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain rest day as if answering a design-review question.",
       "kind": "review",
       "domain": "Exam prep",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "REST",
+         "SLEEP",
+         "READY"
+        ],
+        "text": [
+         "Do not study new things today.",
+         "Rest makes your memory stronger."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -3248,12 +6000,46 @@
        {
         "title": "Official SAA-C03 exam guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/solutions-architect-associate-03.html"
+       },
+       {
+        "title": "Search AWS docs: EXAM: SAA-C03",
+        "url": "https://www.google.com/search?q=site%3Adocs.aws.amazon.com+EXAM%3A+SAA-C03"
+       },
+       {
+        "title": "Videos: EXAM: SAA-C03 explained",
+        "url": "https://www.youtube.com/results?search_query=EXAM%3A+SAA-C03+explained"
        }
       ],
       "questions": [],
       "explainPrompt": "Explain exam: saa-c03 as if answering a design-review question.",
       "kind": "exam",
       "domain": "Exam",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "READ",
+         "ANSWER",
+         "MARK"
+        ],
+        "text": [
+         "Read each question two times.",
+         "Mark hard questions and come back to them."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ANSWER",
+         "CHECK",
+         "NEXT"
+        ],
+        "text": [
+         "Use about 90 seconds for each question.",
+         "Never leave a question empty."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

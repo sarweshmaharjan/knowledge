@@ -43,12 +43,41 @@
        "scope"
       ],
       "build": "Free: write your own one-paragraph 'what I own' statement for your pod.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: What a Lead Engineer owns explained",
+        "url": "https://www.youtube.com/results?search_query=What+a+Lead+Engineer+owns+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain what a lead engineer owns as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "MY OUTPUT",
+         "TEAM OUTCOME"
+        ],
+        "text": [
+         "A senior engineer delivers work.",
+         "A lead makes the whole team deliver."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "LEAD",
+         "TEAM",
+         "ENGINEER"
+        ],
+        "text": [
+         "Your power comes from decisions, direction and helping others grow."
+        ]
+       }
+      ]
      }
     },
     {
@@ -69,12 +98,41 @@
        "non-goal"
       ],
       "build": "Free: one-page vision for a generic platform team.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Setting technical direction explained",
+        "url": "https://www.youtube.com/results?search_query=Setting+technical+direction+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain setting technical direction as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "TODAY",
+         "BETS",
+         "NEXT YEAR"
+        ],
+        "text": [
+         "A vision says where the team goes and why."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "STRATEGY",
+         "NOT DOING"
+        ],
+        "text": [
+         "A strategy picks a few bets.",
+         "It also says what you will not do."
+        ]
+       }
+      ]
      }
     },
     {
@@ -95,12 +153,42 @@
        "DACI"
       ],
       "build": "Free: write a decision template for your team.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Making decisions as a team explained",
+        "url": "https://www.youtube.com/results?search_query=Making+decisions+as+a+team+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain making decisions as a team as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "DECISION",
+         "ROLES",
+         "PERSON"
+        ],
+        "text": [
+         "Say who decides, who gives input and who gets told."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "PROPOSE",
+         "DECIDE",
+         "COMMIT"
+        ],
+        "text": [
+         "Write big decisions down.",
+         "After the decision, everyone commits."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -127,12 +215,42 @@
        "growth edge"
       ],
       "build": "Free: delegate one task this week using a written brief.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Delegating with context explained",
+        "url": "https://www.youtube.com/results?search_query=Delegating+with+context+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain delegating with context as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "ENGINEER",
+         "BRIEF"
+        ],
+        "text": [
+         "Give the why, the limits and what done looks like."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "START",
+         "CHECK",
+         "DONE"
+        ],
+        "text": [
+         "Agree check points.",
+         "Do not watch every step."
+        ]
+       }
+      ]
      }
     },
     {
@@ -153,12 +271,43 @@
        "career goal"
       ],
       "build": "Free: prepare 5 coaching questions.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: 1:1s and coaching explained",
+        "url": "https://www.youtube.com/results?search_query=1%3A1s+and+coaching+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain 1:1s and coaching as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "THEM",
+         "YOU",
+         "THEIR AGENDA"
+        ],
+        "text": [
+         "A 1:1 is for the other person.",
+         "Listen more than you talk."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "ASK",
+         "LISTEN",
+         "COMMIT"
+        ],
+        "text": [
+         "Ask questions before you give answers.",
+         "Write down what each person will do."
+        ]
+       }
+      ]
      }
     },
     {
@@ -179,12 +328,41 @@
        "feedback loop"
       ],
       "build": "Free: write one SBI note for a recent situation (keep names out).",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Giving feedback explained",
+        "url": "https://www.youtube.com/results?search_query=Giving+feedback+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain giving feedback as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "SITUATION",
+         "BEHAVIOUR",
+         "IMPACT"
+        ],
+        "text": [
+         "Good feedback says the situation, the behaviour and the impact."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "PRAISE PUBLIC",
+         "FIX PRIVATE"
+        ],
+        "text": [
+         "Give praise in public.",
+         "Give corrections in private, and soon."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -211,12 +389,41 @@
        "dependency"
       ],
       "build": "Free: break a past project into 4 milestones.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Planning and breaking down work explained",
+        "url": "https://www.youtube.com/results?search_query=Planning+and+breaking+down+work+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain planning and breaking down work as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "RISK FIRST",
+         "MILESTONE",
+         "SHIP"
+        ],
+        "text": [
+         "Do the riskiest unknown first."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "PROJECT",
+         "MILESTONES",
+         "MILESTONE"
+        ],
+        "text": [
+         "Each milestone ships something you can check."
+        ]
+       }
+      ]
      }
     },
     {
@@ -237,12 +444,41 @@
        "trade-off"
       ],
       "build": "Free: write a scope-cut proposal with 2 options.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Estimation and scope explained",
+        "url": "https://www.youtube.com/results?search_query=Estimation+and+scope+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain estimation and scope as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "SCOPE",
+         "DATE"
+        ],
+        "text": [
+         "Protect the date by cutting scope, not by working longer."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "STAKEHOLDER",
+         "OPTIONS"
+        ],
+        "text": [
+         "Tell people early when plans change.",
+         "Give them options."
+        ]
+       }
+      ]
      }
     },
     {
@@ -263,12 +499,43 @@
        "status cadence"
       ],
       "build": "Free: run a 20-minute tabletop drill with your team.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Leading an incident explained",
+        "url": "https://www.youtube.com/results?search_query=Leading+an+incident+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain leading an incident as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "COMMANDER",
+         "ROLES",
+         "ROLE"
+        ],
+        "text": [
+         "The incident commander coordinates.",
+         "Other people fix."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "STOP HARM",
+         "UPDATE",
+         "ROOT CAUSE"
+        ],
+        "text": [
+         "Stop the harm first.",
+         "Find the root cause later."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -295,12 +562,42 @@
        "expectation setting"
       ],
       "build": "Free: write a weekly update template.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Stakeholder communication explained",
+        "url": "https://www.youtube.com/results?search_query=Stakeholder+communication+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain stakeholder communication as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "TEAM",
+         "BUSINESS",
+         "UPDATE"
+        ],
+        "text": [
+         "Start with the impact on them."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "UPDATE",
+         "WEEK",
+         "UPDATE"
+        ],
+        "text": [
+         "Regular updates build trust.",
+         "Bring problems with options."
+        ]
+       }
+      ]
      }
     },
     {
@@ -321,12 +618,42 @@
        "the ask"
       ],
       "build": "Free: one-pager on a generic tech-debt investment.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Writing for leadership explained",
+        "url": "https://www.youtube.com/results?search_query=Writing+for+leadership+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain writing for leadership as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "ANSWER",
+         "CONTEXT",
+         "OPTIONS",
+         "ASK"
+        ],
+        "text": [
+         "Put the answer and the ask first."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ADJECTIVES",
+         "NUMBERS"
+        ],
+        "text": [
+         "Keep it to one page.",
+         "Use numbers, not adjectives."
+        ]
+       }
+      ]
      }
     },
     {
@@ -347,12 +674,39 @@
        "backlog"
       ],
       "build": "Free: rank your current backlog by cost of delay.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Prioritization and saying no explained",
+        "url": "https://www.youtube.com/results?search_query=Prioritization+and+saying+no+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain prioritization and saying no as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "VALUE",
+         "DELAY COST"
+        ],
+        "text": [
+         "Rank work by value and by the cost of waiting."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "REQUEST",
+         "NOT NOW"
+        ],
+        "text": [
+         "Say \"not now, because\" and give the trade-off."
+        ]
+       }
+      ]
      }
     }
    ]
@@ -379,12 +733,42 @@
        "review culture"
       ],
       "build": "Free: write 5 review guidelines for your team.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Raising the engineering bar explained",
+        "url": "https://www.youtube.com/results?search_query=Raising+the+engineering+bar+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain raising the engineering bar as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "STANDARDS",
+         "CHECKS",
+         "REVIEWS"
+        ],
+        "text": [
+         "Write standards down.",
+         "Let tools check what they can."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "REVIEW",
+         "TEACH",
+         "REPEAT"
+        ],
+        "text": [
+         "Explain why, so others can review well too."
+        ]
+       }
+      ]
      }
     },
     {
@@ -405,12 +789,39 @@
        "debt budget"
       ],
       "build": "Free: business case for one debt item.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Tech debt with the business explained",
+        "url": "https://www.youtube.com/results?search_query=Tech+debt+with+the+business+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain tech debt with the business as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "Technical debt slows every change.",
+         "It costs real money."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SMALL BUDGET",
+         "BIG REWRITE"
+        ],
+        "text": [
+         "A small, steady budget for debt beats a big rewrite."
+        ]
+       }
+      ]
      }
     },
     {
@@ -431,12 +842,42 @@
        "career ladder"
       ],
       "build": "Free: write a growth plan template.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Growing other seniors explained",
+        "url": "https://www.youtube.com/results?search_query=Growing+other+seniors+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain growing other seniors as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "SENIOR",
+         "STRETCH WORK"
+        ],
+        "text": [
+         "Give stretch work with support."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "GOAL",
+         "PRACTICE",
+         "NEXT LEVEL"
+        ],
+        "text": [
+         "Put their name forward.",
+         "Make growth goals clear."
+        ]
+       }
+      ]
      }
     },
     {
@@ -457,12 +898,42 @@
        "scope"
       ],
       "build": "Free: 3 STAR stories, reviewed by a peer.",
-      "learn": [],
+      "learn": [
+       {
+        "title": "Videos: Capstone: your promotion story explained",
+        "url": "https://www.youtube.com/results?search_query=Capstone%3A+your+promotion+story+explained"
+       }
+      ],
       "questions": [],
       "explainPrompt": "Explain capstone: your promotion story as you would in a design review: point first, then trade-offs.",
       "kind": "learn",
       "domain": "Lead Engineer",
-      "minutes": 90
+      "minutes": 90,
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "SITUATION",
+         "ACTION",
+         "RESULT"
+        ],
+        "text": [
+         "Write three stories of your impact.",
+         "Each has a measurable result."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "YOU",
+         "TEAM",
+         "BUSINESS"
+        ],
+        "text": [
+         "Show impact beyond yourself: team, other teams and the business."
+        ]
+       }
+      ]
      }
     }
    ]

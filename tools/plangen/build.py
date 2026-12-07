@@ -1,6 +1,7 @@
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
-import content_claude, content_aws, content_other, content_bonus, content_explain
+import re, urllib.parse
+import content_claude, content_aws, content_other, content_bonus, content_explain, content_explain2
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -56,6 +57,56 @@ GOALS = [
 ]
 
 SCENES = {"flow", "queue", "cache", "split", "layers", "lock", "coins", "states", "loop", "scale"}
+
+def parse_step(raw):
+    # "scene[LABEL, LABEL]: Sentence. Sentence."  ->  {scene, labels, text}
+    m = re.match(r"^\s*(\w+)(?:\[(.*?)\])?:\s*(.+)$", raw, re.S)
+    assert m, f"bad step: {raw}"
+    scene, labels, body = m.group(1), m.group(2), m.group(3)
+    sentences = [x.strip() for x in re.split(r'(?<=[.!?"])\s+(?=[A-Z"0-9])', body.strip()) if x.strip()]
+    return dict(scene=scene, labels=[l.strip() for l in labels.split(",")] if labels else None, text=sentences)
+
+for tid, raws in content_explain2.R.items():
+    assert tid not in content_explain.E, f"duplicate explanation {tid}"
+    content_explain.E[tid] = [parse_step(r) for r in raws]
+
+def template_explain(t):
+    """Short standard explanations for labs, practice sets and exam-day quests."""
+    title = t["title"].lower()
+    if "rest day" in title:
+        raws = ["loop[REST, SLEEP, READY]: Do not study new things today. Rest makes your memory stronger."]
+    elif "logistics" in title:
+        raws = ["states[ID, ROOM, SYSTEM TEST]: Check your ID and your room. Run the exam software test before the exam day."]
+    elif t.get("kind") == "lab":
+        raws = ["lock[YOU, AWS BILL]: Set a $1 budget alarm first. Then AWS sends an email before costs grow.",
+                "states[BUILD, TEST, DELETE]: Build the lab step by step. Delete everything when you finish."]
+    elif t.get("kind") == "exam":
+        raws = ["states[READ, ANSWER, MARK]: Read each question two times. Mark hard questions and come back to them.",
+                "loop[ANSWER, CHECK, NEXT]: Use about 90 seconds for each question. Never leave a question empty."]
+    else:
+        raws = ["states[READ, ANSWER, RULE]: Answer the questions with a timer. Use about 90 seconds for each question.",
+                "loop[MISS, RULE, GLOSSARY]: For each wrong answer, write the rule you missed. Add new terms to the glossary."]
+    return [parse_step(r) for r in raws]
+
+# Pre-built resources: search links that never break, added at build time (nothing is generated on the phone).
+DOC_SITES = {
+    "claude-ccar-f": ("docs.claude.com", "Claude docs"),
+    "aws-saa-c03": ("docs.aws.amazon.com", "AWS docs"),
+    "system-design": ("hellointerview.com", "Hello Interview"),
+    "system-architecture": ("martinfowler.com", "Martin Fowler"),
+    "financial-literacy": ("sebon.gov.np OR site:nrb.org.np OR site:ird.gov.np", "Nepal official sites"),
+}
+
+def resources(goal_id, t):
+    q = t["title"].split(":")[0] if t.get("kind") in ("lab",) else t["title"]
+    out = []
+    site = DOC_SITES.get(goal_id)
+    if site:
+        out.append(dict(title=f"Search {site[1]}: {q}",
+                        url="https://www.google.com/search?q=" + urllib.parse.quote_plus(f"site:{site[0]} {q}")))
+    out.append(dict(title=f"Videos: {q} explained",
+                    url="https://www.youtube.com/results?search_query=" + urllib.parse.quote_plus(f"{q} explained")))
+    return out
 all_ids = {t["id"] for g in GOALS for (_, _, t) in g["items"]}
 for tid, steps in content_explain.E.items():
     assert tid in all_ids, f"explanation for unknown topic {tid}"
@@ -66,8 +117,14 @@ for tid, steps in content_explain.E.items():
             assert n <= 20, f"{tid}: STE sentence too long ({n} words): {sentence}"
 for g in GOALS:
     for (_, _, t) in g["items"]:
-        if t["id"] in content_explain.E:
-            t["explain"] = content_explain.E[t["id"]]
+        t["explain"] = content_explain.E.get(t["id"]) or template_explain(t)
+        for st in t["explain"]:
+            assert st["scene"] in SCENES, f"{t['id']}: bad scene {st['scene']}"
+            for sentence in st["text"]:
+                n = len(sentence.split())
+                assert n <= 20, f"{t['id']}: STE sentence too long ({n} words): {sentence}"
+        have = {l.get("url") for l in t.get("learn") or []}
+        t["learn"] = (t.get("learn") or []) + [r for r in resources(g["id"], t) if r["url"] not in have]
 
 index = dict(schemaVersion=1, updated=datetime.date.today().isoformat(), startDate=START, hoursPerWeek=7, goals=[])
 total = 0
