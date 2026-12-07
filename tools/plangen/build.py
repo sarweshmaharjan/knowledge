@@ -47,6 +47,12 @@ GOALS = [
       done=["16 quests cleared", "Target architecture capstone published"],
       notes=["Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party."],
       sources=[], items=content_bonus.SYSTEM_ARCH),
+ dict(id="lead-engineer", hero="captain", bonus=True, title="Lead Engineer Path", short="LEAD", color="neonYellow", icon="person.3.sequence.fill",
+      deadline=dict(week=5, label="Bonus line: 16 quests, ties into your LE promotion"),
+      done=["16 quests cleared", "3 impact stories written for the promotion packet"],
+      notes=["Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party.",
+             "Keep names and client details out of every exercise."],
+      sources=[], items=content_bonus.LEAD),
 ]
 
 index = dict(schemaVersion=1, updated=datetime.date.today().isoformat(), startDate=START, hoursPerWeek=7, goals=[])

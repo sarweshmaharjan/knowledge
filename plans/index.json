@@ -80,6 +80,17 @@
    "icon": "building.columns.fill",
    "file": "system-architecture.json",
    "topics": 16
+  },
+  {
+   "id": "lead-engineer",
+   "hero": "captain",
+   "bonus": true,
+   "title": "Lead Engineer Path",
+   "short": "LEAD",
+   "color": "neonYellow",
+   "icon": "person.3.sequence.fill",
+   "file": "lead-engineer.json",
+   "topics": 16
   }
  ]
 }
