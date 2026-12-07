@@ -63,6 +63,42 @@
       "explainPrompt": "Explain iam policy evaluation logic as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "USER",
+         "S3 BUCKET"
+        ],
+        "text": [
+         "AWS checks every request against rules called policies.",
+         "A request needs an \"allow\" to pass."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ALLOW",
+         "DENY"
+        ],
+        "text": [
+         "Sometimes one rule allows and another rule denies.",
+         "A deny always wins."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "SCP",
+         "BOUNDARY",
+         "POLICY"
+        ],
+        "text": [
+         "Some rules set limits from above.",
+         "The request passes only if all layers allow it."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -95,6 +131,43 @@
       "explainPrompt": "Explain iam roles, sts and cross-account access as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "APP",
+         "ROLE"
+        ],
+        "text": [
+         "A role is like a visitor badge.",
+         "An app puts on the role and gets short-time keys."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "ACCOUNT A",
+         "ACCOUNT B",
+         "ASSUME ROLE"
+        ],
+        "text": [
+         "Account A can use a role in account B.",
+         "The trust policy says who can use the badge."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "GET KEYS",
+         "USE",
+         "EXPIRE"
+        ],
+        "text": [
+         "The keys stop working after a short time.",
+         "No long-time keys stay in your code."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -133,6 +206,31 @@
       "explainPrompt": "Explain aws organizations and scps as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "ORGANIZATION",
+         "TEAM GROUP",
+         "ACCOUNT"
+        ],
+        "text": [
+         "An organization holds many AWS accounts.",
+         "You put accounts into groups."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "ACCOUNT",
+         "OTHER REGION"
+        ],
+        "text": [
+         "An SCP sets the most an account can do.",
+         "An SCP never gives permission. It only takes it away."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -165,6 +263,44 @@
       "explainPrompt": "Explain vpc fundamentals as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "VPC",
+         "SUBNET",
+         "SERVER"
+        ],
+        "text": [
+         "A VPC is your private network in AWS.",
+         "Subnets are rooms inside it. Each room is in one data center."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "PUBLIC SUBNET",
+         "INTERNET",
+         "ROUTE"
+        ],
+        "text": [
+         "A public subnet has a road to the internet.",
+         "A route table is the map of roads."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "PRIVATE SUBNET",
+         "NAT",
+         "OUT ONLY"
+        ],
+        "text": [
+         "A private subnet has no road in.",
+         "A NAT gateway lets it go out, but nobody comes in."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -203,6 +339,41 @@
       "explainPrompt": "Explain security groups vs network acls as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "TRAFFIC",
+         "SERVER"
+        ],
+        "text": [
+         "A security group is a guard at each server.",
+         "It remembers who went out. It lets the answer come back."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "TRAFFIC",
+         "SUBNET"
+        ],
+        "text": [
+         "A network ACL is a guard at the room door.",
+         "It does not remember. You must allow both directions."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SECURITY GROUP",
+         "NETWORK ACL"
+        ],
+        "text": [
+         "Use security groups for most rules.",
+         "Use network ACLs to block a bad address for the whole room."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -235,6 +406,42 @@
       "explainPrompt": "Explain encryption with kms as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "DATA KEY",
+         "DATA"
+        ],
+        "text": [
+         "A data key locks your data.",
+         "KMS keeps the master key that locks the data key."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "MASTER KEY",
+         "DATA KEY",
+         "DATA"
+        ],
+        "text": [
+         "This is envelope encryption.",
+         "The master key never leaves KMS."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "AWS KEY",
+         "YOUR KEY"
+        ],
+        "text": [
+         "AWS can manage the key for you.",
+         "Your own key gives you more control and its own rules."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -273,6 +480,31 @@
       "explainPrompt": "Explain s3 security as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "INTERNET",
+         "BUCKET"
+        ],
+        "text": [
+         "Block Public Access keeps buckets private.",
+         "Turn it on for the whole account."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "YOU",
+         "FRIEND",
+         "SHORT LINK"
+        ],
+        "text": [
+         "A presigned URL shares one file for a short time.",
+         "After that time, the link stops working."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -304,6 +536,30 @@
       "explainPrompt": "Explain secrets manager vs parameter store as if answering a design-review question.",
       "kind": "learn",
       "domain": "Secure",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "APP",
+         "SECRET"
+        ],
+        "text": [
+         "Never put passwords in your code.",
+         "Keep them in a secret store."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SECRETS MANAGER",
+         "PARAMETER STORE"
+        ],
+        "text": [
+         "Secrets Manager changes passwords for you on a schedule.",
+         "Parameter Store is cheaper but does not change them."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

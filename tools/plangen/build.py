@@ -1,6 +1,6 @@
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
-import content_claude, content_aws, content_other, content_bonus
+import content_claude, content_aws, content_other, content_bonus, content_explain
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -54,6 +54,20 @@ GOALS = [
              "Keep names and client details out of every exercise."],
       sources=[], items=content_bonus.LEAD),
 ]
+
+SCENES = {"flow", "queue", "cache", "split", "layers", "lock", "coins", "states", "loop", "scale"}
+all_ids = {t["id"] for g in GOALS for (_, _, t) in g["items"]}
+for tid, steps in content_explain.E.items():
+    assert tid in all_ids, f"explanation for unknown topic {tid}"
+    for st in steps:
+        assert st["scene"] in SCENES, f"{tid}: bad scene {st['scene']}"
+        for sentence in st["text"]:
+            n = len(sentence.split())
+            assert n <= 20, f"{tid}: STE sentence too long ({n} words): {sentence}"
+for g in GOALS:
+    for (_, _, t) in g["items"]:
+        if t["id"] in content_explain.E:
+            t["explain"] = content_explain.E[t["id"]]
 
 index = dict(schemaVersion=1, updated=datetime.date.today().isoformat(), startDate=START, hoursPerWeek=7, goals=[])
 total = 0

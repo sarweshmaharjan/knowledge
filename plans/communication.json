@@ -46,6 +46,31 @@
       "explainPrompt": "Explain point first (bluf) in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "ANSWER",
+         "REASON",
+         "DETAIL"
+        ],
+        "text": [
+         "Say the answer first.",
+         "Then say why. Then give the details."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ANSWER LAST",
+         "ANSWER FIRST"
+        ],
+        "text": [
+         "Busy people read the first line only.",
+         "Put the most important thing there."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -79,6 +104,33 @@
       "explainPrompt": "Explain reliability vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "WORD",
+         "MEANING",
+         "TERM"
+        ],
+        "text": [
+         "Each reliability word has one meaning.",
+         "Use the correct word every time."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "AVAILABLE",
+         "DURABLE",
+         "RESILIENT"
+        ],
+        "text": [
+         "Available: the system answers now.",
+         "Durable: the data is not lost.",
+         "Resilient: the system recovers after a failure."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -112,6 +164,32 @@
       "explainPrompt": "Explain distributed-systems vocabulary in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "SEND",
+         "SEND AGAIN",
+         "SAME RESULT"
+        ],
+        "text": [
+         "Idempotent means: do it two times, get the same result.",
+         "This makes retries safe."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "WRITE",
+         "REPLICA",
+         "COPY"
+        ],
+        "text": [
+         "Eventual consistency means copies agree after a short time.",
+         "For a short time, a copy can be old."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -144,6 +222,22 @@
       "explainPrompt": "Explain explain a design in 90 seconds in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Communication",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "CONTEXT",
+         "PROBLEM",
+         "OPTIONS",
+         "ASK"
+        ],
+        "text": [
+         "Give one sentence of context.",
+         "Give one sentence for the problem.",
+         "Give two options. Then ask for a decision."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

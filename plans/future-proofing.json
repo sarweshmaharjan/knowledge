@@ -48,6 +48,43 @@
       "explainPrompt": "Explain how llms work in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "TEXT",
+         "TOKENS",
+         "SPLIT"
+        ],
+        "text": [
+         "A model cuts text into small pieces called tokens.",
+         "It reads tokens, not letters."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "READ",
+         "GUESS NEXT",
+         "ADD"
+        ],
+        "text": [
+         "The model guesses the next token.",
+         "It adds that token and guesses again."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "CONTEXT WINDOW",
+         "TEXT"
+        ],
+        "text": [
+         "The context window is all the text the model can see at one time.",
+         "Text outside the window is lost."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -80,6 +117,33 @@
       "explainPrompt": "Explain agentic coding workflow in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "PLAN",
+         "BUILD",
+         "CHECK"
+        ],
+        "text": [
+         "First, make a plan with the agent.",
+         "Then build in small steps.",
+         "Then check with tests."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "AGENT WRITES",
+         "YOU REVIEW",
+         "TESTS RUN"
+        ],
+        "text": [
+         "The agent writes code fast.",
+         "You check that the code is correct. Tests help you check."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -113,6 +177,31 @@
       "explainPrompt": "Explain evals for llm features in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "CHANGE",
+         "RUN EVALS",
+         "SCORE"
+        ],
+        "text": [
+         "An eval is a test for an AI feature.",
+         "It uses real examples and a pass rule."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "BEFORE",
+         "AFTER"
+        ],
+        "text": [
+         "Run the evals before and after each change.",
+         "Keep the change only if the score stays good."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -146,6 +235,43 @@
       "explainPrompt": "Explain rag fundamentals in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Future-proofing",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "QUESTION",
+         "NOTES",
+         "SEARCH"
+        ],
+        "text": [
+         "RAG finds the correct notes first.",
+         "Then the model reads the notes and answers."
+        ]
+       },
+       {
+        "scene": "split",
+        "labels": [
+         "DOCUMENT",
+         "CHUNKER",
+         "CHUNK"
+        ],
+        "text": [
+         "Long documents are cut into chunks.",
+         "The search finds the best chunks."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "FIND",
+         "ANSWER"
+        ],
+        "text": [
+         "Most bad answers come from a bad search.",
+         "Test the search on its own."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

@@ -63,6 +63,31 @@
       "explainPrompt": "Explain net worth and cash flow in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "scale",
+        "labels": [
+         "ASSETS",
+         "DEBTS"
+        ],
+        "text": [
+         "Net worth is what you own minus what you owe.",
+         "Watch how it changes each month."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "INCOME",
+         "SPENDING",
+         "MONTH"
+        ],
+        "text": [
+         "Cash flow is money in minus money out.",
+         "Positive cash flow means you save."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -94,6 +119,29 @@
       "explainPrompt": "Explain savings rate in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "MONTH"
+        ],
+        "text": [
+         "Savings rate is the part of your pay that you keep.",
+         "Divide what you save by what you earn."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SAVE MORE",
+         "EARN MORE"
+        ],
+        "text": [
+         "Early on, the savings rate matters more than returns.",
+         "Your expense tracker gives you the numbers."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -126,6 +174,30 @@
       "explainPrompt": "Explain emergency fund in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "lock",
+        "labels": [
+         "SURPRISE BILL",
+         "SAVINGS"
+        ],
+        "text": [
+         "An emergency fund protects you from surprise bills.",
+         "Keep three to six months of basic costs."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "SAFE",
+         "RISKY"
+        ],
+        "text": [
+         "Keep this money safe and easy to get.",
+         "It is protection, not an investment."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -158,6 +230,30 @@
       "explainPrompt": "Explain compounding and the rule of 72 in 60 seconds: point first, then why, then an example.",
       "kind": "learn",
       "domain": "Financial literacy",
+      "explain": [
+       {
+        "scene": "coins",
+        "labels": [
+         "YEAR"
+        ],
+        "text": [
+         "Compound growth means your money earns money.",
+         "Then that money also earns money."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "START",
+         "DOUBLE",
+         "DOUBLE AGAIN"
+        ],
+        "text": [
+         "Divide 72 by the yearly rate.",
+         "The answer is about the years to double your money."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }

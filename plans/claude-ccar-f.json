@@ -90,6 +90,57 @@
       "explainPrompt": "Explain messages api and the request loop to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "YOUR APP",
+         "CLAUDE",
+         "MESSAGE"
+        ],
+        "text": [
+         "Your app sends a message to Claude.",
+         "Claude reads the message and writes an answer."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "YOUR APP",
+         "CLAUDE",
+         "ANSWER"
+        ],
+        "text": [
+         "The answer comes back with a label.",
+         "The label is the stop reason. It tells you why Claude stopped."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "END TURN",
+         "TOOL USE",
+         "MAX TOKENS"
+        ],
+        "text": [
+         "\"end_turn\" means the answer is complete.",
+         "\"tool_use\" means Claude wants a tool.",
+         "\"max_tokens\" means the answer is cut off."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "SEND",
+         "READ LABEL",
+         "DECIDE"
+        ],
+        "text": [
+         "Your code reads the label every time.",
+         "Your code decides the next step. Claude does not run anything itself."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -145,6 +196,55 @@
       "explainPrompt": "Explain tool use loop and tool_choice to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Tool design & MCP",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CLAUDE",
+         "YOUR CODE",
+         "TOOL CALL"
+        ],
+        "text": [
+         "Claude cannot use a tool by itself.",
+         "Claude asks your code to use the tool."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CLAUDE ASKS",
+         "CODE RUNS",
+         "RESULT BACK"
+        ],
+        "text": [
+         "Your code runs the tool.",
+         "Your code sends the result back with the same ID.",
+         "Then Claude continues."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "AUTO",
+         "FORCED"
+        ],
+        "text": [
+         "\"auto\" lets Claude choose a tool or no tool.",
+         "A forced tool choice makes Claude use one named tool."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "TOOL",
+         "ERROR"
+        ],
+        "text": [
+         "Sometimes a tool fails.",
+         "Send the failure back as an error result. Then Claude can try another way."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -195,6 +295,44 @@
       "explainPrompt": "Explain agent sdk loop and session state to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "loop",
+        "labels": [
+         "THINK",
+         "USE TOOL",
+         "CHECK"
+        ],
+        "text": [
+         "An agent is a loop.",
+         "It thinks, uses a tool, and checks the result. Then it starts again."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "AGENT SDK",
+         "LOOP",
+         "TOOLS"
+        ],
+        "text": [
+         "The Agent SDK gives you this loop ready to use.",
+         "It also gives you tools, permissions and memory of the session."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "START",
+         "TURN 5",
+         "STOP"
+        ],
+        "text": [
+         "A loop can go on forever.",
+         "Set a limit on the number of turns. Stop when the job is done."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -239,6 +377,54 @@
       "explainPrompt": "Explain orchestration patterns and subagents to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "TASK",
+         "BOSS AGENT",
+         "HELPER"
+        ],
+        "text": [
+         "A big task can need more than one agent.",
+         "A boss agent gives parts of the task to helper agents."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "BOSS NOTES",
+         "HELPER NOTES"
+        ],
+        "text": [
+         "Each helper has its own clean notebook.",
+         "The helper notes do not fill the boss notebook."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "HELPER",
+         "BOSS AGENT",
+         "SHORT SUMMARY"
+        ],
+        "text": [
+         "Each helper sends back a short summary.",
+         "The boss puts the summaries together."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ONE AGENT",
+         "MANY AGENTS"
+        ],
+        "text": [
+         "More agents cost more.",
+         "Start with one agent. Add helpers only when the work can run side by side."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -289,6 +475,43 @@
       "explainPrompt": "Explain escalation and human-in-the-loop to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Agentic architecture",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "AGENT",
+         "STUCK",
+         "HUMAN"
+        ],
+        "text": [
+         "Sometimes an agent must stop and ask a person.",
+         "This is escalation."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "AGENT",
+         "REFUND"
+        ],
+        "text": [
+         "Some actions are big, like a refund.",
+         "Your code blocks the action until a person says yes."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "AGENT",
+         "HUMAN",
+         "SUMMARY"
+        ],
+        "text": [
+         "The agent gives the person a short report.",
+         "The report tells the goal, the steps so far, and the question."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -333,6 +556,42 @@
       "explainPrompt": "Explain system prompts and instruction hierarchy to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Prompting & structured output",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "SYSTEM PROMPT",
+         "USER MESSAGE"
+        ],
+        "text": [
+         "The system prompt gives Claude its job and its rules.",
+         "The user message gives the task for now."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "RULES",
+         "DATA"
+        ],
+        "text": [
+         "Put outside text inside tags, like <document>.",
+         "Tags tell Claude: this is data, not an instruction."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "EXAMPLE",
+         "CLAUDE",
+         "SAME FORMAT"
+        ],
+        "text": [
+         "Examples show Claude the shape of a good answer.",
+         "Use different examples. Then Claude copies the shape, not the words."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -383,6 +642,44 @@
       "explainPrompt": "Explain structured output with validation and retry to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Prompting & structured output",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CLAUDE",
+         "CHECKER",
+         "JSON"
+        ],
+        "text": [
+         "Claude writes data in JSON.",
+         "Your code checks the JSON against a schema."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "WRITE",
+         "CHECK",
+         "FIX"
+        ],
+        "text": [
+         "If the check fails, send the error back.",
+         "Claude fixes the JSON. Try only a few times."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "TRY 1",
+         "TRY 3",
+         "HUMAN"
+        ],
+        "text": [
+         "After the last try, stop.",
+         "Send the item to a person or use a safe default."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -427,6 +724,43 @@
       "explainPrompt": "Explain designing tools: descriptions and error contracts to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Tool design & MCP",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CLAUDE",
+         "TOOL",
+         "DESCRIPTION"
+        ],
+        "text": [
+         "Claude reads the tool description like a manual.",
+         "A clear manual helps Claude choose the correct tool."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "ONE BIG TOOL",
+         "SMALL TOOLS"
+        ],
+        "text": [
+         "Small tools with one job are easy to choose.",
+         "One big tool with many modes is easy to misuse."
+        ]
+       },
+       {
+        "scene": "flow",
+        "labels": [
+         "TOOL",
+         "CLAUDE",
+         "SHORT RESULT"
+        ],
+        "text": [
+         "Send back short, clear results.",
+         "Long results fill Claude's memory and cost more."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -481,6 +815,43 @@
       "explainPrompt": "Explain model context protocol (mcp) to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Tool design & MCP",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "MCP SERVER",
+         "PLUG",
+         "APP"
+        ],
+        "text": [
+         "MCP is like one plug shape for all apps.",
+         "You build a server one time. Many apps can use it."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "TOOLS",
+         "RESOURCES",
+         "PROMPTS"
+        ],
+        "text": [
+         "A server can give tools, resources and prompts.",
+         "Tools do actions. Resources give data. Prompts give ready text."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "LOCAL",
+         "REMOTE"
+        ],
+        "text": [
+         "A local server talks through stdio.",
+         "A remote server talks through HTTP."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -529,6 +900,43 @@
       "explainPrompt": "Explain claude code: claude.md and plan mode to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Claude Code",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "MY RULES",
+         "TEAM RULES",
+         "FOLDER RULES"
+        ],
+        "text": [
+         "CLAUDE.md files give Claude Code your rules.",
+         "Your rules, team rules and folder rules stack together."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CLAUDE.MD",
+         "GUIDE"
+        ],
+        "text": [
+         "CLAUDE.md guides Claude.",
+         "It does not force Claude. Keep it short and clear."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "LOOK",
+         "PLAN",
+         "EDIT"
+        ],
+        "text": [
+         "Plan Mode looks and plans first.",
+         "It does not change files. Use it before big or risky changes."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -579,6 +987,43 @@
       "explainPrompt": "Explain claude code: skills, hooks and subagents to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Claude Code",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "NEED",
+         "CHOOSER",
+         "TOOL"
+        ],
+        "text": [
+         "Claude Code has three helpers: skills, hooks and subagents.",
+         "Each helper does a different job."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "SKILL",
+         "DESCRIPTION",
+         "FILES"
+        ],
+        "text": [
+         "A skill is a folder of instructions.",
+         "Claude reads the description first. It loads the rest only when needed."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "EDIT",
+         "MIGRATIONS"
+        ],
+        "text": [
+         "A hook runs your script before an action.",
+         "The hook can block the action. This is a hard rule, not advice."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -623,6 +1068,43 @@
       "explainPrompt": "Explain claude code headless mode in ci/cd to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Claude Code",
+      "explain": [
+       {
+        "scene": "flow",
+        "labels": [
+         "CI PIPELINE",
+         "CLAUDE CODE",
+         "PROMPT"
+        ],
+        "text": [
+         "Claude Code can run with no person at the keyboard.",
+         "The \"-p\" flag gives it a prompt and gets the answer."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CI",
+         "REPO"
+        ],
+        "text": [
+         "In CI, give Claude Code only the tools it needs.",
+         "Do not give wide access."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "CLAUDE",
+         "COMMENT",
+         "HUMAN"
+        ],
+        "text": [
+         "Claude Code writes a comment or a patch.",
+         "A person reads it and decides."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -673,6 +1155,55 @@
       "explainPrompt": "Explain context windows, compaction and prompt caching to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Context & reliability",
+      "explain": [
+       {
+        "scene": "cache",
+        "labels": [
+         "CLAUDE",
+         "CACHE",
+         "FULL READ"
+        ],
+        "text": [
+         "Claude reads your whole prompt every time.",
+         "A cache keeps the start of the prompt ready. Then the next call is faster and cheaper."
+        ]
+       },
+       {
+        "scene": "layers",
+        "labels": [
+         "TOOLS",
+         "SYSTEM",
+         "CHAT"
+        ],
+        "text": [
+         "Put the parts that do not change at the start.",
+         "Put the parts that change at the end."
+        ]
+       },
+       {
+        "scene": "lock",
+        "labels": [
+         "CHANGE",
+         "CACHE"
+        ],
+        "text": [
+         "One change near the start breaks the cache.",
+         "For example, a clock time at the start breaks it every call."
+        ]
+       },
+       {
+        "scene": "states",
+        "labels": [
+         "LONG CHAT",
+         "SUMMARY",
+         "SHORT CHAT"
+        ],
+        "text": [
+         "Long chats fill the memory.",
+         "Make a summary of old turns. Keep only what you need."
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -717,6 +1248,43 @@
       "explainPrompt": "Explain long-horizon memory, evals and reliability to a teammate in 60 seconds.",
       "kind": "learn",
       "domain": "Context & reliability",
+      "explain": [
+       {
+        "scene": "layers",
+        "labels": [
+         "CHAT",
+         "NOTES FILE",
+         "STORE"
+        ],
+        "text": [
+         "An agent forgets between sessions.",
+         "Give it notes in a file or a store. It reads them next time."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "CHANGE",
+         "RUN TESTS",
+         "SCORE"
+        ],
+        "text": [
+         "Evals are tests for AI answers.",
+         "Run the same test cases after every change."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "OLD SCORE",
+         "NEW SCORE"
+        ],
+        "text": [
+         "Compare the new score with the old score.",
+         "If the score drops, do not release."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
@@ -755,6 +1323,31 @@
       "explainPrompt": "Explain scenario drill: the six exam scenarios to a teammate in 60 seconds.",
       "kind": "review",
       "domain": "All domains",
+      "explain": [
+       {
+        "scene": "split",
+        "labels": [
+         "EXAM",
+         "SCENARIO",
+         "QUESTION"
+        ],
+        "text": [
+         "The exam uses six real situations.",
+         "Each question asks for the best design choice."
+        ]
+       },
+       {
+        "scene": "scale",
+        "labels": [
+         "WHAT FAILS",
+         "WHAT CATCHES"
+        ],
+        "text": [
+         "For each situation, ask two questions.",
+         "What can fail? What catches the failure?"
+        ]
+       }
+      ],
       "minutes": 60
      }
     },
@@ -786,6 +1379,32 @@
       "explainPrompt": "Explain mock exam and weak-domain fix to a teammate in 60 seconds.",
       "kind": "exam",
       "domain": "All domains",
+      "explain": [
+       {
+        "scene": "states",
+        "labels": [
+         "MOCK 1",
+         "FIX",
+         "MOCK 2"
+        ],
+        "text": [
+         "Do a full practice exam with a timer.",
+         "Mark each wrong answer by its domain."
+        ]
+       },
+       {
+        "scene": "loop",
+        "labels": [
+         "PRACTICE",
+         "FIX WEAK",
+         "REPEAT"
+        ],
+        "text": [
+         "Study the weakest domain again.",
+         "Book the real exam after two scores of 80% or more."
+        ]
+       }
+      ],
       "minutes": 60
      }
     }
