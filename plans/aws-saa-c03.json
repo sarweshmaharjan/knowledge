@@ -164,7 +164,7 @@
         "scene": "lock",
         "labels": [
          "TRUST POLICY",
-         "PERMISSION POLICY"
+         "PERMISSIONS"
         ],
         "text": [
          "The trust policy controls who can assume the role.",
@@ -707,8 +707,8 @@
        {
         "scene": "scale",
         "labels": [
-         "GATEWAY ENDPOINT",
-         "INTERFACE ENDPOINT"
+         "GATEWAY EP",
+         "INTERFACE EP"
         ],
         "text": [
          "Gateway endpoints serve S3 and DynamoDB through route tables at no charge.",
@@ -1181,7 +1181,7 @@
         ],
         "text": [
          "Answer 20 domain-1 questions at 90 seconds each.",
-         "Write the rule behind every miss in one line."
+         "Find the key word in each question stem, and eliminate the distractor options first."
         ]
        }
       ],
@@ -1231,7 +1231,7 @@
          "RETEST"
         ],
         "text": [
-         "Re-study the three weakest security topics.",
+         "Review the three weakest security topics.",
          "Explain each out loud with the exact terms, then retest."
         ]
        }
@@ -1366,7 +1366,7 @@
         ],
         "text": [
          "ALB routes HTTP by host and path.",
-         "NLB handles TCP and UDP at very high throughput with static IPs."
+         "NLB handles TCP and UDP at high throughput with static IPs."
         ]
        },
        {
@@ -2242,7 +2242,7 @@
         ],
         "text": [
          "Aurora separates compute from a shared storage volume with six copies across three AZs.",
-         "Failover is fast because storage is shared."
+         "Failover is fast because all instances share one storage volume."
         ]
        },
        {
@@ -2558,7 +2558,7 @@
          "FIX"
         ],
         "text": [
-         "A DR plan without regular failover tests is untested.",
+         "Teams that skip regular failover tests do not know their real RTO.",
          "Run game days and measure the real RTO."
         ]
        }
@@ -2845,7 +2845,7 @@
         "scene": "scale",
         "labels": [
          "CLOUDFRONT",
-         "GLOBAL ACCELERATOR"
+         "GLOBAL ACCEL."
         ],
         "text": [
          "Choose CloudFront for cacheable HTTP content.",
@@ -3431,7 +3431,7 @@
         ],
         "text": [
          "S3 scales request rates per prefix.",
-         "Spread very high request rates across prefixes."
+         "Spread high request rates across many prefixes."
         ]
        }
       ],
@@ -4260,7 +4260,7 @@
          "ENGINE"
         ],
         "text": [
-         "Choose the engine by access pattern and consistency need, not by habit."
+         "Choose a purpose-built database by access pattern and consistency need, not by habit."
         ]
        },
        {
@@ -4270,7 +4270,7 @@
          "PURPOSE-BUILT"
         ],
         "text": [
-         "Relational engines fit joins and transactions.",
+         "Relational engines fit OLTP joins and transactions; Redshift fits OLAP.",
          "DynamoDB, Neptune, OpenSearch and Timestream fit key-value, graph, search and time series."
         ]
        }
@@ -4537,7 +4537,7 @@
         ],
         "text": [
          "DataSync moves files online with scheduling and verification.",
-         "Snow devices move very large data sets offline."
+         "Snow devices move multi-terabyte data sets offline."
         ]
        },
        {
@@ -5112,7 +5112,8 @@
         ],
         "text": [
          "Lambda is cheapest for low or spiky load.",
-         "At steady high load, containers or EC2 often win."
+         "At steady state, containers or EC2 often win.",
+         "Find the break-even point with real traffic."
         ]
        },
        {
@@ -5133,7 +5134,7 @@
          "DELETE"
         ],
         "text": [
-         "Unattached volumes, old snapshots and idle load balancers cost money every month.",
+         "Orphaned resources, like unattached volumes and old snapshots, cost money every month.",
          "Hunt them on a schedule."
         ]
        }
@@ -6286,8 +6287,8 @@
          "READY"
         ],
         "text": [
-         "Do not study new things today.",
-         "Rest makes your memory stronger."
+         "Do not study new topics today.",
+         "Rest consolidates memory before the exam."
         ]
        }
       ],

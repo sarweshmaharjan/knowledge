@@ -1,0 +1,24 @@
+name: plans
+on:
+  push:
+    paths: ["plans/**", "tools/plangen/**", ".github/workflows/plans.yml"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild plans (fails on eval errors)
+        run: python3 tools/plangen/build.py /tmp/plans
+      - name: Committed plans match the content source
+        run: |
+          for f in /tmp/plans/*.json; do
+            n=$(basename "$f"); [ "$n" = index.json ] && continue
+            cmp -s "$f" "plans/$n" || { echo "plans/$n is stale: run python3 tools/plangen/build.py plans"; exit 1; }
+          done
+      - name: Evals + link check
+        run: python3 tools/plangen/evals.py plans --online

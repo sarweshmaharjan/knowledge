@@ -120,7 +120,7 @@
         "scene": "split",
         "labels": [
          "SYSTEM",
-         "QUALITY ATTRIBUTES",
+         "QUALITIES",
          "ATTRIBUTE"
         ],
         "text": [
@@ -315,7 +315,7 @@
         "scene": "scale",
         "labels": [
          "AUTONOMY",
-         "DISTRIBUTION COST"
+         "OPS COST"
         ],
         "text": [
          "The cost is network failure, distributed data and operational overhead.",

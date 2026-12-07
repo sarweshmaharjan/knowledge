@@ -73,7 +73,7 @@ def template_explain(t):
     """Short standard explanations for labs, practice sets and exam-day quests."""
     title = t["title"].lower()
     if "rest day" in title:
-        raws = ["loop[REST, SLEEP, READY]: Do not study new things today. Rest makes your memory stronger."]
+        raws = ["loop[REST, SLEEP, READY]: Do not study new topics today. Rest consolidates memory before the exam."]
     elif "logistics" in title:
         raws = ["states[ID, ROOM, SYSTEM TEST]: Check your ID and your room. Run the exam software test before the exam day."]
     elif t.get("kind") == "lab":
@@ -162,3 +162,9 @@ for g in GOALS:
         grid[key] = t["id"]
 missing = [(w, d) for w in range(1, 27) for d in range(1, 8) if (w, d) not in grid]
 print("topics:", total, "missing slots:", missing)
+
+# Content evals: fail the build on errors (see evals.py for the rules).
+import subprocess
+rc = subprocess.call([sys.executable, os.path.join(os.path.dirname(__file__), "evals.py"), OUT])
+if rc != 0:
+    sys.exit(rc)

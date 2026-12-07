@@ -119,7 +119,7 @@
          "12 MONTHS"
         ],
         "text": [
-         "A technical vision states where the team will be in a year and why."
+         "A technical vision states where the team aims to be in a year, and why."
         ]
        },
        {
@@ -129,7 +129,7 @@
          "NON-GOALS"
         ],
         "text": [
-         "Strategy picks a few bets and names what you will not do.",
+         "Strategy picks a few bets and names the work you reject.",
          "Tie each big decision back to it."
         ]
        }
@@ -174,7 +174,7 @@
          "ROLE"
         ],
         "text": [
-         "Define who decides, who is consulted and who is informed.",
+         "Define who decides, who gives input and who receives the result.",
          "DACI and RAPID formalize this."
         ]
        },
@@ -350,14 +350,15 @@
          "IMPACT"
         ],
         "text": [
-         "SBI feedback names the situation, the behaviour and its impact."
+         "The SBI model names the situation, the behaviour and its impact.",
+         "It makes feedback actionable."
         ]
        },
        {
         "scene": "scale",
         "labels": [
-         "PUBLIC PRAISE",
-         "PRIVATE CORRECTION"
+         "PRAISE: PUBLIC",
+         "FIX: PRIVATE"
         ],
         "text": [
          "Praise in public, correct in private, and do both soon.",
@@ -516,7 +517,7 @@
        {
         "scene": "split",
         "labels": [
-         "INCIDENT COMMANDER",
+         "COMMANDER",
          "ROLES",
          "RESPONDER"
         ],
@@ -865,7 +866,7 @@
          "STRETCH WORK"
         ],
         "text": [
-         "Grow seniors with stretch work and support."
+         "Grow seniors with a stretch assignment and active support."
         ]
        },
        {
@@ -876,8 +877,8 @@
          "PROMOTION"
         ],
         "text": [
-         "Sponsor them by putting their names on visible work.",
-         "Make growth goals explicit and review them."
+         "Sponsorship means you put their names on visible work.",
+         "Map growth goals to the career ladder and review them."
         ]
        }
       ]

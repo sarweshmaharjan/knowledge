@@ -502,7 +502,7 @@
        {
         "scene": "lock",
         "labels": [
-         "UNTRUSTED CONTENT",
+         "UNTRUSTED TEXT",
          "AGENT"
         ],
         "text": [
@@ -972,7 +972,7 @@
         "labels": [
          "SERVICE",
          "CLIENT",
-         "429 + RETRY-AFTER"
+         "HTTP 429"
         ],
         "text": [
          "Return 429 with Retry-After.",

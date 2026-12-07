@@ -135,7 +135,7 @@
         ],
         "text": [
          "Resilience is recovery after failure.",
-         "Fault tolerance is continued operation during failure."
+         "Fault tolerance keeps the system operating during a failure."
         ]
        },
        {
@@ -697,7 +697,7 @@
          "KEY UNKNOWN"
         ],
         "text": [
-         "Name the biggest unknown and when you will resolve it.",
+         "Name the biggest unknown and the date you expect to resolve it.",
          "Re-estimate as you learn."
         ]
        }
@@ -1192,7 +1192,7 @@
         "scene": "loop",
         "labels": [
          "INCIDENT",
-         "CONTRIBUTING FACTORS",
+         "FACTORS",
          "ACTIONS"
         ],
         "text": [
@@ -1379,7 +1379,7 @@
          "FOLLOW-UP"
         ],
         "text": [
-         "Commit to what you will check and when you will reply.",
+         "Commit to what you check next and when you reply.",
          "Then reply on time."
         ]
        }

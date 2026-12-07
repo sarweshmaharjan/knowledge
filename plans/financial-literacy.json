@@ -1158,7 +1158,7 @@
          "YEAR"
         ],
         "text": [
-         "A 1% annual fee compounds into a large gap over 20 years."
+         "Fee drag compounds: a 1% annual fee creates a large gap over 20 years."
         ]
        },
        {
@@ -1168,7 +1168,8 @@
          "HIGH COST"
         ],
         "text": [
-         "A higher fee must earn its cost with evidence, not promises."
+         "Compare total cost, including brokerage and taxes.",
+         "A higher fee must earn its cost with evidence."
         ]
        }
       ],
@@ -1221,14 +1222,14 @@
          "RULES"
         ],
         "text": [
-         "An Investment Policy Statement records goals, horizon, allocation and what you will and will not do."
+         "An Investment Policy Statement records goals, horizon, allocation and the actions you allow and forbid."
         ]
        },
        {
         "scene": "lock",
         "labels": [
          "MARKET CRASH",
-         "PREDEFINED ACTION"
+         "YOUR RULE"
         ],
         "text": [
          "Write your crash behaviour before the crash.",
@@ -1285,7 +1286,7 @@
          "FUNDS"
         ],
         "text": [
-         "Land and property are illiquid, concentrated and expensive to trade."
+         "Land and property have low liquidity, high transaction cost and concentration risk."
         ]
        },
        {
@@ -1545,7 +1546,8 @@
          "SHARED"
         ],
         "text": [
-         "Agree what is shared, what is personal and what the joint goals are."
+         "Agree a shared budget, personal spending limits and joint goals.",
+         "A joint account for shared costs keeps it simple."
         ]
        },
        {

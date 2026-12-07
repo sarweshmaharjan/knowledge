@@ -948,7 +948,7 @@
         ],
         "text": [
          "CLAUDE.md files load hierarchically: user, project and subdirectory.",
-         "Project memory is committed and shared with the team."
+         "The team commits project memory to the repository."
         ]
        },
        {

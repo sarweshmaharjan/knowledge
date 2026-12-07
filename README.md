@@ -2,7 +2,7 @@
 
 Sarwesh's public knowledge base and the study plans for the **study-quest** iPhone app.
 
-> Public repo. No client names, systems or data (Phil, CAPI, patients). Client notes live in a private, encrypted vault, never here.
+> Public repo. No client or employer names, internal systems or patient data. Client notes live in a private, encrypted vault, never here.
 
 ## What's here
 

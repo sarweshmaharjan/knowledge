@@ -47,7 +47,7 @@ X("cc-09",
   "scale[STDIO, STREAMABLE HTTP]: Use stdio for local servers. Use streamable HTTP for remote, shared servers with authentication.",
   "scale[MCP SERVER, DIRECT TOOL]: Build an MCP server when many clients reuse the capability. Keep app-specific logic as a direct tool.")
 X("cc-10",
-  "layers[USER, PROJECT, FOLDER]: CLAUDE.md files load hierarchically: user, project and subdirectory. Project memory is committed and shared with the team.",
+  "layers[USER, PROJECT, FOLDER]: CLAUDE.md files load hierarchically: user, project and subdirectory. The team commits project memory to the repository.",
   "lock[CLAUDE.MD, ENFORCEMENT]: CLAUDE.md guides behaviour but does not enforce it. Keep it short: commands, conventions and known traps.",
   "states[EXPLORE, PLAN, EDIT]: Plan Mode is read-only exploration followed by a proposed plan. Use it for broad or risky changes before any edit.")
 X("cc-11",
@@ -80,7 +80,7 @@ X("aws-012",
   "lock[PRINCIPAL, CONDITIONS]: Tighten access with condition keys like aws:PrincipalOrgID and aws:SourceVpce. Least privilege is a design default, not a cleanup task.")
 X("aws-016",
   "flow[PRINCIPAL, STS, ASSUMEROLE]: A role gives temporary credentials through STS AssumeRole. No long-lived access keys exist.",
-  "lock[TRUST POLICY, PERMISSION POLICY]: The trust policy controls who can assume the role. The permission policy controls what the role can do.",
+  "lock[TRUST POLICY, PERMISSIONS]: The trust policy controls who can assume the role. The permission policy controls what the role can do.",
   "flow[ACCOUNT A, ACCOUNT B, CROSS-ACCOUNT]: For third parties, require an external ID to prevent the confused deputy problem. For EC2, use instance profiles.")
 X("aws-022",
   "layers[ORGANIZATION, OU, ACCOUNT]: Organizations groups accounts into OUs. SCPs attach to OUs and set the maximum available permissions.",
@@ -107,7 +107,7 @@ X("aws-046",
   "lock[CODE, SECRET]: Never store secrets in code, AMIs or images. Fetch them at runtime with a scoped role, and cache them briefly.")
 X("aws-052",
   "flow[PRIVATE SUBNET, S3, ENDPOINT]: VPC endpoints keep service traffic on the AWS network. Traffic does not need a NAT gateway or internet gateway.",
-  "scale[GATEWAY ENDPOINT, INTERFACE ENDPOINT]: Gateway endpoints serve S3 and DynamoDB through route tables at no charge. Interface endpoints are ENIs with hourly and per-GB costs.",
+  "scale[GATEWAY EP, INTERFACE EP]: Gateway endpoints serve S3 and DynamoDB through route tables at no charge. Interface endpoints are ENIs with hourly and per-GB costs.",
   "split[CONSUMER VPC, PRIVATELINK, SERVICE]: PrivateLink exposes your own service privately to other VPCs. It avoids peering and overlapping-CIDR problems.")
 X("aws-056",
   "lock[REQUESTS, WAF]: WAF filters layer-7 requests on CloudFront, ALB and API Gateway. Shield Standard is automatic; Advanced adds DDoS response and cost protection.",
@@ -130,15 +130,15 @@ X("aws-076",
   "lock[APP TIER, DATA TIER]: Allow each tier only from the tier above with SG references. Use roles, encryption and logging at every layer.",
   "split[BREACH, TIERS, BLAST RADIUS]: Defense in depth limits blast radius. One compromised tier must not give direct access to data.")
 X("aws-082",
-  "states[TIMED SET, MISSES, RULES]: Answer 20 domain-1 questions at 90 seconds each. Write the rule behind every miss in one line.")
+  "states[TIMED SET, MISSES, RULES]: Answer 20 domain-1 questions at 90 seconds each. Find the key word in each question stem, and eliminate the distractor options first.")
 X("aws-086",
-  "loop[WEAK TOPIC, EXPLAIN, RETEST]: Re-study the three weakest security topics. Explain each out loud with the exact terms, then retest.")
+  "loop[WEAK TOPIC, EXPLAIN, RETEST]: Review the three weakest security topics. Explain each out loud with the exact terms, then retest.")
 X("aws-091",
   "split[REGION, AZS, AZ]: An AZ is one or more isolated data centers. Multi-AZ survives a facility failure inside one region.",
   "scale[MULTI-AZ, MULTI-REGION]: Multi-region survives a regional outage but adds data replication, routing and cost complexity.",
   "scale[TARGET, COST]: Derive the topology from the availability target and RTO/RPO. Stateless tiers make every option cheaper.")
 X("aws-092",
-  "scale[ALB, NLB]: ALB routes HTTP by host and path. NLB handles TCP and UDP at very high throughput with static IPs.",
+  "scale[ALB, NLB]: ALB routes HTTP by host and path. NLB handles TCP and UDP at high throughput with static IPs.",
   "states[METRIC, TARGET TRACKING, CAPACITY]: Target tracking keeps a metric, like CPU or requests per target, at a set value. It is the default scaling policy.",
   "loop[HEALTH CHECK, REPLACE, SERVE]: Health checks plus multiple AZs give self-healing. Tune deregistration delay and warm-up to avoid flapping.")
 X("aws-101",
@@ -162,7 +162,7 @@ X("aws-121",
   "split[APP, PRIMARY, READ REPLICA]: Read replicas use asynchronous replication for read scaling and cross-region DR. Reads can be stale by the replication lag.",
   "flow[LAMBDA, RDS PROXY, DATABASE]: RDS Proxy pools connections. It protects the database from Lambda connection storms and shortens failover impact.")
 X("aws-122",
-  "split[WRITER, CLUSTER VOLUME, COPIES]: Aurora separates compute from a shared storage volume with six copies across three AZs. Failover is fast because storage is shared.",
+  "split[WRITER, CLUSTER VOLUME, COPIES]: Aurora separates compute from a shared storage volume with six copies across three AZs. Failover is fast because all instances share one storage volume.",
   "flow[PRIMARY REGION, SECONDARY, GLOBAL DATABASE]: Global Database replicates to other regions in about a second. It supports low-latency global reads and fast regional recovery.",
   "scale[PROVISIONED, SERVERLESS V2]: Serverless v2 scales capacity in fine steps. It suits variable load; steady load is often cheaper provisioned.")
 X("aws-131",
@@ -172,7 +172,7 @@ X("aws-131",
 X("aws-132",
   "scale[RTO/RPO, COST]: RTO is acceptable downtime. RPO is acceptable data loss. Both drive the DR strategy and its cost.",
   "states[BACKUP, PILOT LIGHT, WARM, ACTIVE]: Backup and restore is cheapest with hours of RTO. Pilot light, warm standby and active-active trade cost for faster recovery.",
-  "loop[PLAN, GAME DAY, FIX]: A DR plan without regular failover tests is untested. Run game days and measure the real RTO.")
+  "loop[PLAN, GAME DAY, FIX]: Teams that skip regular failover tests do not know their real RTO. Run game days and measure the real RTO.")
 X("aws-141",
   "split[DNS QUERY, ROUTE 53, ENDPOINT]: Route 53 policies include simple, weighted, latency, failover, geolocation, geoproximity and multivalue.",
   "states[HEALTHY, CHECK FAILS, FAILOVER]: Health checks drive failover routing. DNS TTL limits how fast clients follow a change.",
@@ -180,7 +180,7 @@ X("aws-141",
 X("aws-142",
   "cache[USER, EDGE, ORIGIN]: CloudFront caches at edge locations. Origin access control keeps the S3 origin private.",
   "flow[CLIENT, ANYCAST IP, AWS BACKBONE]: Global Accelerator gives static anycast IPs and routes over the AWS backbone. It fits non-HTTP traffic and fast regional failover.",
-  "scale[CLOUDFRONT, GLOBAL ACCELERATOR]: Choose CloudFront for cacheable HTTP content. Choose Global Accelerator for TCP/UDP, static IPs or instant failover.")
+  "scale[CLOUDFRONT, GLOBAL ACCEL.]: Choose CloudFront for cacheable HTTP content. Choose Global Accelerator for TCP/UDP, static IPs or instant failover.")
 X("aws-151",
   "split[WORKLOAD, FAMILY, INSTANCE]: Instance families target compute, memory, storage or accelerated workloads. Graviton often gives better price-performance.",
   "scale[CLUSTER, SPREAD]: Cluster placement gives low latency inside one AZ. Spread placement isolates instances on separate hardware.",
@@ -196,7 +196,7 @@ X("aws-161",
 X("aws-162",
   "split[LARGE OBJECT, MULTIPART, PARTS]: Multipart upload parallelizes large uploads and retries only failed parts. Byte-range fetches parallelize downloads.",
   "flow[DISTANT CLIENT, EDGE, BUCKET]: Transfer Acceleration routes uploads through edge locations. It helps long-distance uploads, not nearby ones.",
-  "split[REQUESTS, PREFIXES, PREFIX]: S3 scales request rates per prefix. Spread very high request rates across prefixes.")
+  "split[REQUESTS, PREFIXES, PREFIX]: S3 scales request rates per prefix. Spread high request rates across many prefixes.")
 X("aws-171",
   "scale[REDIS/VALKEY, MEMCACHED]: Redis-compatible engines give replication, persistence and data structures. Memcached is simple, multithreaded and has no persistence.",
   "scale[LAZY LOADING, WRITE-THROUGH]: Lazy loading caches on a miss and can serve stale data. Write-through keeps data fresh but caches unread data.",
@@ -217,14 +217,14 @@ X("aws-191",
   "coins[QUERY]: Athena bills per byte scanned. Columnar Parquet and partitioning reduce cost and latency.",
   "lock[ANALYST, TABLE]: Lake Formation gives column- and row-level permissions. Redshift fits heavy, repeated warehouse workloads.")
 X("aws-192",
-  "split[ACCESS PATTERN, CHOOSER, ENGINE]: Choose the engine by access pattern and consistency need, not by habit.",
-  "scale[RELATIONAL, PURPOSE-BUILT]: Relational engines fit joins and transactions. DynamoDB, Neptune, OpenSearch and Timestream fit key-value, graph, search and time series.")
+  "split[ACCESS PATTERN, CHOOSER, ENGINE]: Choose a purpose-built database by access pattern and consistency need, not by habit.",
+  "scale[RELATIONAL, PURPOSE-BUILT]: Relational engines fit OLTP joins and transactions; Redshift fits OLAP. DynamoDB, Neptune, OpenSearch and Timestream fit key-value, graph, search and time series.")
 X("aws-201",
   "scale[SITE-TO-SITE VPN, DIRECT CONNECT]: VPN is fast to set up over the internet. Direct Connect gives private, consistent bandwidth but takes weeks to provision.",
   "split[OFFICE, TRANSIT GATEWAY, VPCS]: Transit Gateway is a regional hub for VPCs and on-premises networks. It replaces a mesh of peering connections.",
   "lock[VPC A, VPC C]: VPC peering is non-transitive. Traffic cannot pass through a middle VPC.")
 X("aws-202",
-  "scale[DATASYNC, SNOWBALL]: DataSync moves files online with scheduling and verification. Snow devices move very large data sets offline.",
+  "scale[DATASYNC, SNOWBALL]: DataSync moves files online with scheduling and verification. Snow devices move multi-terabyte data sets offline.",
   "flow[SOURCE DB, DMS, TARGET DB]: DMS migrates databases with change data capture for minimal downtime. SCT converts schemas between engines.",
   "flow[SERVERS, MGN, AWS]: Application Migration Service rehosts servers with continuous replication and a short cutover.")
 X("aws-211",
@@ -240,9 +240,9 @@ X("aws-221",
   "scale[NAT GATEWAY, GATEWAY ENDPOINT]: NAT gateway processing charges per GB. Route S3 and DynamoDB traffic through free gateway endpoints.",
   "flow[ORIGIN, CLOUDFRONT, USERS]: CloudFront egress is often cheaper than direct S3 egress for web content.")
 X("aws-222",
-  "scale[LAMBDA, CONTAINERS]: Lambda is cheapest for low or spiky load. At steady high load, containers or EC2 often win.",
+  "scale[LAMBDA, CONTAINERS]: Lambda is cheapest for low or spiky load. At steady state, containers or EC2 often win. Find the break-even point with real traffic.",
   "coins[MONTH]: DynamoDB on-demand fits unpredictable traffic. Provisioned capacity with auto scaling is cheaper for predictable traffic.",
-  "states[UNUSED, ORPHANED, DELETE]: Unattached volumes, old snapshots and idle load balancers cost money every month. Hunt them on a schedule.")
+  "states[UNUSED, ORPHANED, DELETE]: Orphaned resources, like unattached volumes and old snapshots, cost money every month. Hunt them on a schedule.")
 X("aws-231",
   "layers[OPS, SECURITY, RELIABILITY, PERFORMANCE]: The Well-Architected Framework has six pillars, including cost and sustainability. Each pillar has design principles and review questions.",
   "scale[ONE PILLAR, ANOTHER PILLAR]: Pillars conflict. Make the trade-off explicit and record it.",
@@ -278,7 +278,7 @@ X("fut-06",
   "states[REQUEST, SPANS, DASHBOARD]: OpenTelemetry GenAI conventions are emerging as the standard span format.",
   "lock[LOGS, SENSITIVE DATA]: Redact sensitive data before logging. In regulated domains, logs are part of your compliance scope.")
 X("fut-07",
-  "lock[UNTRUSTED CONTENT, AGENT]: Prompt injection hides instructions in content the model reads. Treat all retrieved and user content as data.",
+  "lock[UNTRUSTED TEXT, AGENT]: Prompt injection hides instructions in content the model reads. Treat all retrieved and user content as data.",
   "lock[AGENT, HIGH-IMPACT TOOL]: Excessive agency is the real risk. Limit tool permissions and gate high-impact actions behind approval.",
   "split[THREATS, OWASP LLM TOP 10, CONTROL]: Use the OWASP Top 10 for LLM applications as the review checklist.")
 X("fut-08",
@@ -304,7 +304,7 @@ X("fut-12",
 X("fut-13",
   "lock[CLIENT, RATE LIMITER]: Token bucket allows bursts up to a limit. Sliding window gives smoother, fairer limits.",
   "queue[PRODUCER, BOUNDED BUFFER, CONSUMER, SHED]: Backpressure slows producers when consumers fall behind. Bounded queues prevent memory blowups.",
-  "flow[SERVICE, CLIENT, 429 + RETRY-AFTER]: Return 429 with Retry-After. Shed low-priority load first to protect critical paths.")
+  "flow[SERVICE, CLIENT, HTTP 429]: Return 429 with Retry-After. Shed low-priority load first to protect critical paths.")
 X("fut-14",
   "scale[CACHE-ASIDE, WRITE-THROUGH]: Cache-aside is simple and tolerant of cache failure. Write-through keeps cache fresh at write cost.",
   "states[TTL, EVENT, VERSIONED KEY]: Invalidate by TTL, by events or with versioned keys. Each trades freshness for complexity.",
@@ -358,7 +358,7 @@ X("com-01",
   "scale[NARRATIVE, BLUF]: Engineers often narrate chronologically. Leaders read for the decision, so lead with it.")
 X("com-02",
   "layers[AVAILABILITY, DURABILITY, RESILIENCE]: Availability is the share of time a system serves requests. Durability is the probability data survives.",
-  "scale[RESILIENCE, FAULT TOLERANCE]: Resilience is recovery after failure. Fault tolerance is continued operation during failure.",
+  "scale[RESILIENCE, FAULT TOLERANCE]: Resilience is recovery after failure. Fault tolerance keeps the system operating during a failure.",
   "lock[CLAIM, METRIC]: Never say a system is reliable without the metric and the window.")
 X("com-03",
   "loop[OPERATION, REPEAT, SAME STATE]: Idempotent means repeated execution leaves the same state. Eventual consistency means replicas converge after writes stop.",
@@ -386,7 +386,7 @@ X("com-10",
   "flow[DECISION, STAKEHOLDERS, TRADE-OFF]: Naming the cost up front prevents surprise and shows judgment.")
 X("com-11",
   "scale[LOW, HIGH]: Give estimates as ranges with a confidence level. Single numbers hide uncertainty.",
-  "lock[ESTIMATE, KEY UNKNOWN]: Name the biggest unknown and when you will resolve it. Re-estimate as you learn.")
+  "lock[ESTIMATE, KEY UNKNOWN]: Name the biggest unknown and the date you expect to resolve it. Re-estimate as you learn.")
 X("com-12",
   "states[P50, P95, P99]: Report latency as percentiles. Averages hide the tail that users feel.",
   "flow[REQUESTS, SERVICE, THROUGHPUT]: Throughput is work per second. Saturation is how full a resource is, and it predicts latency spikes.")
@@ -410,7 +410,7 @@ X("com-18",
   "lock[CONSEQUENCES, HONESTY]: List negative consequences too. Hidden costs make the ADR useless later.")
 X("com-19",
   "scale[PERSON, SYSTEM]: Blameless language describes systems and decisions, not people.",
-  "loop[INCIDENT, CONTRIBUTING FACTORS, ACTIONS]: Identify contributing factors, not one root cause. Actions change the system, not the people.")
+  "loop[INCIDENT, FACTORS, ACTIONS]: Identify contributing factors, not one root cause. Actions change the system, not the people.")
 X("com-20",
   "states[REQUIREMENTS, ENTITIES, API, DESIGN]: Drive the interview: functional and non-functional requirements, entities, API, high-level design, deep dives.",
   "loop[ASSUME, STATE, CHECK IN]: State assumptions and numbers out loud. Check in at each transition.")
@@ -419,7 +419,7 @@ X("com-21",
   "scale[HISTORY, DECISION]: Drop history that does not change the decision.")
 X("com-22",
   "lock[QUESTION, GUESS]: Say \"I don't know yet\" instead of guessing. Separate facts from assumptions.",
-  "states[UNKNOWN, CHECK, FOLLOW-UP]: Commit to what you will check and when you will reply. Then reply on time.")
+  "states[UNKNOWN, CHECK, FOLLOW-UP]: Commit to what you check next and when you reply. Then reply on time.")
 X("com-23", "loop[RECORD, SCORE, FIX]: Record a three-minute design explanation. Score clarity, precision and focus, then fix one thing.")
 X("com-24", "scale[PREVIOUS, CURRENT]: Record a new topic and compare scores. Track the trend, not one result.")
 X("com-25", "states[REQUIREMENTS, DESIGN, DEEP DIVE]: Run a full 45-minute mock with the same talk-track. Score yourself on the rubric afterwards.")
@@ -475,13 +475,13 @@ X("fin-16",
   "lock[EMOTION, DECISION]: Loss aversion, herding, overconfidence and recency bias drive bad decisions.",
   "states[RULE, AUTOMATE, REVIEW]: Rules beat willpower. Automate saving and write decisions down before acting.")
 X("fin-17",
-  "coins[YEAR]: A 1% annual fee compounds into a large gap over 20 years.",
-  "scale[LOW COST, HIGH COST]: A higher fee must earn its cost with evidence, not promises.")
+  "coins[YEAR]: Fee drag compounds: a 1% annual fee creates a large gap over 20 years.",
+  "scale[LOW COST, HIGH COST]: Compare total cost, including brokerage and taxes. A higher fee must earn its cost with evidence.")
 X("fin-18",
-  "layers[GOALS, ALLOCATION, RULES]: An Investment Policy Statement records goals, horizon, allocation and what you will and will not do.",
-  "lock[MARKET CRASH, PREDEFINED ACTION]: Write your crash behaviour before the crash. It replaces emotion with a policy.")
+  "layers[GOALS, ALLOCATION, RULES]: An Investment Policy Statement records goals, horizon, allocation and the actions you allow and forbid.",
+  "lock[MARKET CRASH, YOUR RULE]: Write your crash behaviour before the crash. It replaces emotion with a policy.")
 X("fin-19",
-  "scale[REAL ESTATE, FUNDS]: Land and property are illiquid, concentrated and expensive to trade.",
+  "scale[REAL ESTATE, FUNDS]: Land and property have low liquidity, high transaction cost and concentration risk.",
   "coins[YEAR]: Gold can hedge inflation in some periods but pays no income. Count every cost before comparing returns.")
 X("fin-20",
   "flow[FOREIGN CLIENT, BANK, NPR ACCOUNT]: Nepal Rastra Bank sets foreign-currency rules for individuals, and they change.",
@@ -493,7 +493,7 @@ X("fin-22",
   "split[INCOME, GOALS, GOAL]: Give each goal an amount, a date and a priority.",
   "scale[NEAR GOAL, FAR GOAL]: Near goals need safe assets. Far goals can take equity risk.")
 X("fin-23",
-  "split[HOUSEHOLD INCOME, BUDGET, SHARED]: Agree what is shared, what is personal and what the joint goals are.",
+  "split[HOUSEHOLD INCOME, BUDGET, SHARED]: Agree a shared budget, personal spending limits and joint goals. A joint account for shared costs keeps it simple.",
   "loop[MONTHLY TALK, REVIEW, ADJUST]: A short monthly money review prevents most conflict.")
 X("fin-24",
   "layers[GROSS INCOME, DEDUCTIONS, TAXABLE]: Use every legal deduction within its cap.",
@@ -506,10 +506,10 @@ X("le-01",
   "scale[OUTPUT, OUTCOME]: A senior engineer owns output. A lead owns the team's outcomes.",
   "split[LEAD, LEVERAGE, TEAM]: Leverage comes from decisions, direction and growing others. Your own code becomes a smaller share of your impact.")
 X("le-02",
-  "states[TODAY, BETS, 12 MONTHS]: A technical vision states where the team will be in a year and why.",
-  "lock[STRATEGY, NON-GOALS]: Strategy picks a few bets and names what you will not do. Tie each big decision back to it.")
+  "states[TODAY, BETS, 12 MONTHS]: A technical vision states where the team aims to be in a year, and why.",
+  "lock[STRATEGY, NON-GOALS]: Strategy picks a few bets and names the work you reject. Tie each big decision back to it.")
 X("le-03",
-  "split[DECISION, ROLES, ROLE]: Define who decides, who is consulted and who is informed. DACI and RAPID formalize this.",
+  "split[DECISION, ROLES, ROLE]: Define who decides, who gives input and who receives the result. DACI and RAPID formalize this.",
   "states[RFC, DECIDE, COMMIT]: Use RFCs for expensive, hard-to-reverse decisions. Make small decisions fast.")
 X("le-04",
   "flow[LEAD, ENGINEER, BRIEF]: Delegate with the why, the constraints and the definition of done.",
@@ -518,8 +518,8 @@ X("le-05",
   "flow[REPORT, LEAD, THEIR AGENDA]: A 1:1 belongs to the other person. Listen more than you talk.",
   "loop[ASK, REFLECT, COMMIT]: Ask coaching questions before giving answers. Track commitments on both sides.")
 X("le-06",
-  "states[SITUATION, BEHAVIOUR, IMPACT]: SBI feedback names the situation, the behaviour and its impact.",
-  "scale[PUBLIC PRAISE, PRIVATE CORRECTION]: Praise in public, correct in private, and do both soon. Ask for feedback on your own leadership.")
+  "states[SITUATION, BEHAVIOUR, IMPACT]: The SBI model names the situation, the behaviour and its impact. It makes feedback actionable.",
+  "scale[PRAISE: PUBLIC, FIX: PRIVATE]: Praise in public, correct in private, and do both soon. Ask for feedback on your own leadership.")
 X("le-07",
   "states[RISKIEST FIRST, MILESTONE, SHIP]: Sequence work so the riskiest unknown resolves first.",
   "split[PROJECT, MILESTONES, MILESTONE]: Each milestone ships something verifiable. Make dependencies and owners visible.")
@@ -527,7 +527,7 @@ X("le-08",
   "scale[SCOPE, DATE]: Protect dates by cutting scope, not by adding hours.",
   "flow[LEAD, STAKEHOLDER, OPTIONS]: Communicate changes early with options and their trade-offs.")
 X("le-09",
-  "split[INCIDENT COMMANDER, ROLES, RESPONDER]: The incident commander coordinates and does not debug. Assign comms, operations and scribe roles.",
+  "split[COMMANDER, ROLES, RESPONDER]: The incident commander coordinates and does not debug. Assign comms, operations and scribe roles.",
   "states[MITIGATE, UPDATE, ROOT CAUSE]: Mitigate first, investigate later. Keep a fixed update cadence.")
 X("le-10",
   "flow[TEAM, STAKEHOLDER, IMPACT]: Lead with business impact, not technical detail.",
@@ -545,8 +545,8 @@ X("le-14",
   "coins[MONTH]: Frame technical debt as cost: incidents, lead time or cloud spend.",
   "scale[STEADY BUDGET, BIG REWRITE]: A steady debt budget beats a big rewrite. Report results after each payment.")
 X("le-15",
-  "flow[LEAD, SENIOR, STRETCH WORK]: Grow seniors with stretch work and support.",
-  "states[GOALS, SPONSOR, PROMOTION]: Sponsor them by putting their names on visible work. Make growth goals explicit and review them.")
+  "flow[LEAD, SENIOR, STRETCH WORK]: Grow seniors with a stretch assignment and active support.",
+  "states[GOALS, SPONSOR, PROMOTION]: Sponsorship means you put their names on visible work. Map growth goals to the career ladder and review them.")
 X("le-16",
   "states[SITUATION, ACTION, RESULT]: Write three STAR impact stories with measurable results.",
   "split[YOU, TEAM, BUSINESS]: Show scope beyond yourself: team, cross-team and business impact. Keep client details generic.")
@@ -556,7 +556,7 @@ X("sa-01",
   "lock[DECISION, COST OF CHANGE]: Architecture is the set of decisions that are expensive to change.",
   "scale[OPTION A, OPTION B]: Every decision is a trade-off. Document the reasoning, not only the result.")
 X("sa-02",
-  "split[SYSTEM, QUALITY ATTRIBUTES, ATTRIBUTE]: Quality attributes define how well a system works: availability, performance, security, modifiability and cost.",
+  "split[SYSTEM, QUALITIES, ATTRIBUTE]: Quality attributes define how well a system works: availability, performance, security, modifiability and cost.",
   "states[STIMULUS, RESPONSE, MEASURE]: Write each as a scenario with a measurable response. Prioritize, because you cannot maximize all.")
 X("sa-03",
   "loop[COMMIT, FITNESS FUNCTION, PASS]: A fitness function is an automated check of an architectural characteristic.",
@@ -566,7 +566,7 @@ X("sa-04",
   "scale[MODULAR MONOLITH, MICROSERVICES]: Most systems should start here. Clean boundaries make later extraction cheap.")
 X("sa-05",
   "split[SYSTEM, SERVICES, SERVICE]: Microservices give independent deployment and scaling, and team autonomy.",
-  "scale[AUTONOMY, DISTRIBUTION COST]: The cost is network failure, distributed data and operational overhead. Conway's law ties boundaries to team structure.")
+  "scale[AUTONOMY, OPS COST]: The cost is network failure, distributed data and operational overhead. Conway's law ties boundaries to team structure.")
 X("sa-06",
   "flow[PRODUCER, BROKER, CONSUMERS]: Event-driven systems decouple producers from consumers in time and knowledge.",
   "scale[DECOUPLING, VISIBILITY]: Events hide the end-to-end flow. Serverless removes servers but adds limits and cold starts.")
@@ -621,11 +621,11 @@ X("sd-06",
   "flow[LEADER, FOLLOWERS, REPLICATION]: Leader-follower is simple and scales reads but needs failover. Replication lag causes stale reads.",
   "split[WRITE, QUORUM, REPLICA]: With R plus W greater than N, reads see the latest write. Leader election uses Raft or a coordination service.")
 X("sd-07",
-  "layers[CLIENT, CDN, APP CACHE, DB CACHE]: Caches exist at every layer, and each adds invalidation cost.",
-  "lock[STAMPEDE, DATABASE]: Choose cache-aside or write-through by read/write ratio. Protect against stampedes with coalescing and jittered TTLs.")
+  "layers[CLIENT, CDN, APP CACHE, DB CACHE]: Caches exist at every layer. Track the cache hit ratio and the eviction policy at each one.",
+  "lock[STAMPEDE, DATABASE]: Choose cache-aside or write-through by read/write ratio. Request coalescing and jittered TTLs prevent stampedes.")
 X("sd-08",
   "queue[API, QUEUE, WORKERS, DLQ]: Accept fast, process asynchronously, notify on completion. Queues absorb spikes and workers scale independently.",
-  "lock[DUPLICATE MESSAGE, IDEMPOTENT CONSUMER]: Design for at-least-once delivery: retries, DLQs and idempotent consumers.")
+  "lock[DUPLICATE MSG, CONSUMER]: Design for at-least-once delivery: retries, DLQs and idempotent consumers.")
 X("sd-09",
   "scale[POLLING, WEBSOCKETS]: Polling is simple but wasteful. WebSockets are bidirectional but stateful.",
   "split[CONNECTIONS, PUB/SUB, GATEWAYS]: Server-Sent Events fit one-way streams. Stateful connections need sticky routing or a pub/sub layer.")
@@ -642,10 +642,10 @@ X("sd-13",
   "scale[FAN-OUT ON WRITE, FAN-OUT ON READ]: Fan-out on write gives fast reads but is expensive for celebrity accounts.",
   "split[POST, HYBRID, TIMELINES]: Use a hybrid: push for most accounts, pull for high-follower accounts. Ranking can be a separate service.")
 X("sd-14",
-  "flow[SENDER, CONNECTION GATEWAY, RECIPIENT]: Persistent connections terminate at gateways that route by user.",
+  "flow[SENDER, GATEWAY, RECIPIENT]: Persistent connections terminate at gateways that route by user.",
   "states[SENT, DELIVERED, READ]: Per-conversation sequence numbers keep order. Store messages for offline delivery and emit receipts as events.")
 X("sd-15",
-  "lock[CONCURRENT BUYERS, SEAT]: Prevent double booking with locks or conditional writes.",
+  "lock[BUYERS, SEAT]: Prevent double booking with locks or conditional writes.",
   "states[HOLD, PAY, CONFIRM]: Use a time-limited hold, then confirm on payment. A virtual waiting room absorbs on-sale spikes.")
 X("sd-16",
   "split[MAP, GEOHASH CELLS, CELL]: Index driver locations with geohash, quadtrees or S2 cells. Location data is high-write and short-lived.",
