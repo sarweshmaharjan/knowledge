@@ -1,7 +1,7 @@
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import re, urllib.parse
-import content_claude, content_aws, content_other, content_bonus, content_explain_le, content_exam
+import content_claude, content_aws, content_other, content_bonus, content_explain_le, content_exam, content_scenes
 import copy, hashlib, random
 
 OUT = sys.argv[1]
@@ -57,7 +57,9 @@ GOALS = [
       sources=[], items=content_bonus.LEAD),
 ]
 
-SCENES = {"flow", "queue", "cache", "split", "layers", "lock", "coins", "states", "loop", "scale"}
+SCENES = {"flow", "sequence", "branch", "gate", "versus", "fanout", "surge", "dedupe", "loop", "layers",
+          "cache", "queue", "split", "growth", "scale"}
+RENAME = {"states": "sequence", "lock": "gate", "coins": "growth"}   # scene vocabulary v2
 
 def parse_step(raw):
     # "scene[LABEL, LABEL]: Sentence. Sentence."  ->  {scene, labels, text}
@@ -78,7 +80,7 @@ def template_explain(t):
     elif "logistics" in title:
         raws = ["states[ID, ROOM, SYSTEM TEST]: Check your ID and your room. Run the exam software test before the exam day."]
     elif t.get("kind") == "lab":
-        raws = ["lock[YOU, AWS BILL]: Set a $1 budget alarm first. Then AWS sends an email before costs grow.",
+        raws = ["flow[AWS BILL, YOU, ALERT EMAIL]: Set a $1 budget alarm first. Then AWS sends an email before costs grow.",
                 "states[BUILD, TEST, DELETE]: Build the lab step by step. Delete everything when you finish."]
     elif t.get("kind") == "exam":
         raws = ["states[READ, ANSWER, MARK]: Read each question two times. Mark hard questions and come back to them.",
@@ -164,9 +166,26 @@ for g in GOALS:
     for (_, _, t) in g["items"]:
         t["questions"] = shuffled(t.get("questions") or [])
 
+APPLIED = set()
 for g in GOALS:
     for (_, _, t) in g["items"]:
         t["explain"] = EXPLAIN.get(t["id"]) or template_explain(t)
+        # Scene vocabulary v2: rename old scenes, then apply the per-step review (content_scenes.py).
+        for i, st in enumerate(t["explain"]):
+            st["scene"] = RENAME.get(st["scene"], st["scene"])
+            key = f"{t['id']}:{i}"
+            APPLIED.add(key)
+            if key in content_scenes.SCENE_FIX:
+                fixed = parse_step(content_scenes.SCENE_FIX[key] + ": x")
+                st["scene"], st["labels"] = fixed["scene"], fixed["labels"]
+            if key in content_scenes.TEXT_FIX:
+                st["text"] = parse_step("flow: " + content_scenes.TEXT_FIX[key])["text"]
+for key in list(content_scenes.SCENE_FIX) + list(content_scenes.TEXT_FIX):
+    tid, idx = key.split(":")
+    assert key in APPLIED, f"content_scenes: no step {key}"
+
+for g in GOALS:
+    for (_, _, t) in g["items"]:
         for st in t["explain"]:
             assert st["scene"] in SCENES, f"{t['id']}: bad scene {st['scene']}"
             for sentence in st["text"]:

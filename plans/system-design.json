@@ -69,7 +69,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "REQUIREMENTS",
          "ENTITIES",
@@ -131,7 +131,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "DAY"
         ],
@@ -202,10 +202,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "surge",
         "labels": [
-         "BOTTLENECK",
-         "BLOCK"
+         "LOAD",
+         "BOTTLENECK"
         ],
         "text": [
          "Add a block only to fix a named bottleneck: latency, throughput, durability or coupling."
@@ -458,7 +458,7 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "surge",
         "labels": [
          "STAMPEDE",
          "DATABASE"
@@ -520,7 +520,7 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "dedupe",
         "labels": [
          "DUPLICATE MSG",
          "CONSUMER"
@@ -699,10 +699,11 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "CLIENT",
-         "LIMITER"
+         "LIMITER",
+         "API"
         ],
         "text": [
          "Use a token bucket or sliding window in a shared fast store."
@@ -841,11 +842,11 @@
         ]
        },
        {
-        "scene": "split",
+        "scene": "fanout",
         "labels": [
          "POST",
-         "HYBRID",
-         "TIMELINES"
+         "FAN-OUT",
+         "TIMELINE"
         ],
         "text": [
          "Use a hybrid: push for most accounts, pull for high-follower accounts.",
@@ -905,7 +906,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "SENT",
          "DELIVERED",
@@ -959,9 +960,10 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "BUYERS",
+         "SEAT LOCK",
          "SEAT"
         ],
         "text": [
@@ -969,7 +971,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "HOLD",
          "PAY",
@@ -1040,10 +1042,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "MATCH",
-         "DRIVER LOCK"
+         "RIDERS",
+         "DRIVER LOCK",
+         "DRIVER"
         ],
         "text": [
          "Lock the driver during matching to prevent double assignment."
@@ -1087,7 +1090,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "lock",
+        "scene": "dedupe",
         "labels": [
          "RETRY",
          "IDEMPOTENCY KEY"
@@ -1147,7 +1150,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "PLACED",
          "VERIFIED",

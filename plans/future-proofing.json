@@ -128,7 +128,7 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "PLAN",
          "IMPLEMENT",
@@ -151,9 +151,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "AGENT OUTPUT",
+         "REVIEW",
          "MERGE"
         ],
         "text": [
@@ -372,10 +373,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "CODES AND IDS",
-         "VECTOR SEARCH"
+         "KEYWORD: EXACT",
+         "VECTOR: FUZZY"
         ],
         "text": [
          "Exact identifiers, like drug codes, need keyword matching.",
@@ -434,7 +435,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "REQUEST",
          "SPANS",
@@ -445,10 +446,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "LOGS",
-         "SENSITIVE DATA"
+         "LOG LINE",
+         "REDACTION",
+         "LOG STORE"
         ],
         "text": [
          "Redact sensitive data before logging.",
@@ -500,9 +502,10 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "UNTRUSTED TEXT",
+         "DATA BOUNDARY",
          "AGENT"
         ],
         "text": [
@@ -511,9 +514,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "AGENT",
+         "APPROVAL",
          "HIGH-IMPACT TOOL"
         ],
         "text": [
@@ -646,10 +650,10 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "split",
+        "scene": "fanout",
         "labels": [
          "WRITE",
-         "REPLICAS",
+         "PRIMARY",
          "REPLICA"
         ],
         "text": [
@@ -732,7 +736,7 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "dedupe",
         "labels": [
          "DUPLICATE",
          "IDEMPOTENCY KEY"
@@ -743,7 +747,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "growth",
         "labels": [
          "1S",
          "2S",
@@ -818,7 +822,7 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "dedupe",
         "labels": [
          "DUPLICATE EVENT",
          "CONSUMER"
@@ -869,7 +873,7 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "ORDER",
          "PAYMENT",
@@ -944,10 +948,11 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "CLIENT",
-         "RATE LIMITER"
+         "RATE LIMITER",
+         "API"
         ],
         "text": [
          "Token bucket allows bursts up to a limit.",
@@ -1031,8 +1036,9 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "branch",
         "labels": [
+         "STALE CACHE",
          "TTL",
          "EVENT",
          "VERSIONED KEY"
@@ -1043,7 +1049,7 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "surge",
         "labels": [
          "HOT KEY EXPIRY",
          "DATABASE"
@@ -1104,10 +1110,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "scale",
         "labels": [
-         "TRANSACTION A",
-         "TRANSACTION B"
+         "ISOLATION",
+         "THROUGHPUT"
         ],
         "text": [
          "Isolation levels trade anomalies for throughput: dirty reads, non-repeatable reads, phantoms and write skew."
@@ -1179,7 +1185,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "BURN RATE",
          "ALERT",
@@ -1254,10 +1260,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "TERRAFORM PLAN",
-         "POLICY"
+         "POLICY CHECK",
+         "APPLY"
         ],
         "text": [
          "Reusable IaC modules encode standards.",
@@ -1265,11 +1272,10 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "versus",
         "labels": [
          "DECLARED",
-         "ACTUAL",
-         "DRIFT"
+         "ACTUAL"
         ],
         "text": [
          "Detect drift between code and the real environment.",
@@ -1328,19 +1334,21 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "ARTIFACT",
-         "SIGNATURE"
+         "SIGNATURE CHECK",
+         "DEPLOY"
         ],
         "text": [
          "Pin versions, generate SBOMs, sign artifacts and verify signatures at deploy time."
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "CI TOKEN",
+         "LEAST PRIVILEGE",
          "REPOSITORY"
         ],
         "text": [
@@ -1401,10 +1409,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "PUBLIC CLIENT",
-         "PKCE"
+         "STOLEN CODE",
+         "PKCE CHECK",
+         "TOKEN"
         ],
         "text": [
          "PKCE protects public clients like mobile apps from code interception."
@@ -1528,7 +1537,7 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "CONTEXT",
          "DECISION",
@@ -1539,10 +1548,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "sequence",
         "labels": [
-         "ACCEPTED ADR",
-         "EDIT"
+         "ADR 1",
+         "SUPERSEDED",
+         "ADR 2"
         ],
         "text": [
          "ADRs are immutable.",
@@ -1601,10 +1611,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "SCOPE",
-         "NON-GOALS"
+         "NEW REQUEST",
+         "NON-GOALS",
+         "SCOPE"
         ],
         "text": [
          "Non-goals prevent scope creep.",
@@ -1724,9 +1735,10 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "USER",
+         "ACCESS CONTROL",
          "SENSITIVE DATA"
         ],
         "text": [
@@ -1734,7 +1746,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "ACCESS",
          "AUDIT LOG",
@@ -1856,7 +1868,7 @@
       "domain": "Future-proofing",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "PROBLEM",
          "ARCHITECTURE",

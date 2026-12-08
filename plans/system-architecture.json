@@ -59,9 +59,8 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "lock",
+        "scene": "growth",
         "labels": [
-         "DECISION",
          "COST OF CHANGE"
         ],
         "text": [
@@ -128,7 +127,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "STIMULUS",
          "RESPONSE",
@@ -188,10 +187,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "DEPENDENCY RULE",
-         "VIOLATION"
+         "COMMIT",
+         "FITNESS CHECK",
+         "MAIN"
         ],
         "text": [
          "Examples are dependency rules, latency budgets and bundle-size limits.",
@@ -361,11 +361,11 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "flow",
+        "scene": "fanout",
         "labels": [
          "PRODUCER",
          "BROKER",
-         "CONSUMERS"
+         "CONSUMER"
         ],
         "text": [
          "Event-driven systems decouple producers from consumers in time and knowledge."
@@ -487,9 +487,10 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "OTHER SERVICE",
+         "API",
          "OWNED DATA"
         ],
         "text": [
@@ -558,7 +559,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "OLD",
          "PARALLEL RUN",
@@ -625,10 +626,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "CONSUMER",
-         "BREAKING CHANGE"
+         "BREAKING CHANGE",
+         "CONTRACT TEST",
+         "CONSUMER"
         ],
         "text": [
          "Prefer backward-compatible changes and version only on breaking changes.",
@@ -734,9 +736,10 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "lock",
+        "scene": "branch",
         "labels": [
          "REMOTE CALL",
+         "RESPONSE",
          "TIMEOUT"
         ],
         "text": [
@@ -745,7 +748,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "loop",
         "labels": [
          "CLOSED",
          "OPEN",
@@ -863,7 +866,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "SCENARIOS",
          "TRADE-OFFS",
@@ -932,7 +935,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "INCREMENT",
          "INCREMENT",
@@ -981,7 +984,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "CURRENT",
          "GAPS",
@@ -992,7 +995,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "PHASE 1",
          "PHASE 2",

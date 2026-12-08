@@ -53,7 +53,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "CONCLUSION",
          "REASON",
@@ -139,10 +139,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "CLAIM",
-         "METRIC"
+         "VAGUE CLAIM",
+         "METRIC + WINDOW"
         ],
         "text": [
          "Never say a system is reliable without the metric and the window."
@@ -189,10 +189,9 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "loop",
+        "scene": "dedupe",
         "labels": [
-         "OPERATION",
-         "REPEAT",
+         "REPEAT CALL",
          "SAME STATE"
         ],
         "text": [
@@ -252,7 +251,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "CONTEXT",
          "PROBLEM",
@@ -264,9 +263,9 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "EXPLANATION",
+         "NO ASK",
          "CLEAR ASK"
         ],
         "text": [
@@ -314,7 +313,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "QUESTION",
          "DISCUSS",
@@ -377,10 +376,11 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "sequence",
         "labels": [
-         "DESIGN",
-         "FAILURE QUESTION"
+         "WHAT FAILS",
+         "HOW DETECTED",
+         "HOW ROLLED BACK"
         ],
         "text": [
          "Strong review questions expose risk: what fails, how do we detect it, how do we roll back?"
@@ -437,7 +437,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "layers",
         "labels": [
          "DONE",
          "NEXT",
@@ -498,7 +498,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "IMPACT",
          "MITIGATION",
@@ -569,7 +569,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "DEBATE",
          "DECISION",
@@ -691,10 +691,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "loop",
         "labels": [
          "ESTIMATE",
-         "KEY UNKNOWN"
+         "LEARN",
+         "RE-ESTIMATE"
         ],
         "text": [
          "Name the biggest unknown and the date you expect to resolve it.",
@@ -742,7 +743,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "growth",
         "labels": [
          "P50",
          "P95",
@@ -806,10 +807,10 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "IDENTITY",
-         "PERMISSION"
+         "AUTHN: WHO",
+         "AUTHZ: WHAT"
         ],
         "text": [
          "Authentication proves identity.",
@@ -880,7 +881,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "SCHEMA CHANGE",
          "MIGRATE",
@@ -931,7 +932,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "AGENDA",
          "TIMEBOX",
@@ -1117,7 +1118,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "CONTEXT",
          "OPTIONS",
@@ -1129,10 +1130,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "scale",
         "labels": [
-         "CONSEQUENCES",
-         "HONESTY"
+         "UPSIDES",
+         "DOWNSIDES"
         ],
         "text": [
          "List negative consequences too.",
@@ -1240,7 +1241,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "REQUIREMENTS",
          "ENTITIES",
@@ -1361,10 +1362,10 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "QUESTION",
-         "GUESS"
+         "FACT",
+         "ASSUMPTION"
         ],
         "text": [
          "Say \"I don't know yet\" instead of guessing.",
@@ -1372,7 +1373,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "UNKNOWN",
          "CHECK",
@@ -1518,7 +1519,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "REQUIREMENTS",
          "DESIGN",
@@ -1567,7 +1568,7 @@
       "domain": "Communication",
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "WEEK"
         ],

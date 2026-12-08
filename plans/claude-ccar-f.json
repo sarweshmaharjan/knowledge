@@ -138,7 +138,8 @@
         "labels": [
          "YOUR APP",
          "MESSAGES API",
-         "REQUEST"
+         "FULL HISTORY",
+         "RESPONSE"
         ],
         "text": [
          "A request carries the model, max_tokens, a system prompt and alternating user and assistant turns.",
@@ -146,20 +147,24 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "branch",
         "labels": [
+         "RESPONSE",
          "END_TURN",
          "TOOL_USE",
          "MAX_TOKENS"
         ],
         "text": [
-         "stop_reason drives your control flow. end_turn means complete, tool_use means execute tools, max_tokens means truncated output."
+         "Each response carries one stop_reason, and your code branches on it.",
+         "The end_turn value means the answer is complete, and tool_use means run the requested tools.",
+         "The max_tokens value means the output hit your length limit."
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "TRUNCATED",
+         "CUT-OFF JSON",
+         "GUARD",
          "PARSER"
         ],
         "text": [
@@ -168,10 +173,12 @@
         ]
        },
        {
-        "scene": "queue",
+        "scene": "fanout",
         "labels": [
+         "YOUR APP",
          "BATCH API",
-         "CUSTOM_ID"
+         "CUSTOM_ID",
+         "RESULT"
         ],
         "text": [
          "The Message Batches API processes requests asynchronously at half the price.",
@@ -301,10 +308,12 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "flow",
         "labels": [
-         "TOOL FAILURE",
-         "IS_ERROR"
+         "TOOL",
+         "MODEL",
+         "IS_ERROR",
+         "NEW PLAN"
         ],
         "text": [
          "Return failures as tool_result with is_error true.",
@@ -430,7 +439,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "SESSION",
          "PERSIST",
@@ -442,11 +451,11 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "branch",
         "labels": [
+         "STORED SESSION",
          "RESUME",
-         "FORK",
-         "ALLOWED"
+         "FORK"
         ],
         "text": [
          "The resume option continues a stored session by ID.",
@@ -555,11 +564,12 @@
       "domain": "Agentic architecture",
       "explain": [
        {
-        "scene": "split",
+        "scene": "fanout",
         "labels": [
          "TASK",
          "ORCHESTRATOR",
-         "SUBAGENT"
+         "SUBAGENT",
+         "SUMMARY"
         ],
         "text": [
          "An orchestrator decomposes work and delegates to subagents.",
@@ -589,10 +599,11 @@
         ]
        },
        {
-        "scene": "split",
+        "scene": "flow",
         "labels": [
-         "AGENT TOOL",
-         "SUBAGENT"
+         "ORCHESTRATOR",
+         "SUBAGENT",
+         "FACTS IN PROMPT"
         ],
         "text": [
          "The orchestrator spawns subagents with the Agent tool, which the exam guide calls the Task tool.",
@@ -706,10 +717,10 @@
       "domain": "Agentic architecture",
       "explain": [
        {
-        "scene": "states",
+        "scene": "gate",
         "labels": [
          "AGENT",
-         "THRESHOLD",
+         "ESCALATION RULE",
          "HUMAN"
         ],
         "text": [
@@ -718,10 +729,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "REFUND TOOL",
-         "APPROVAL GATE"
+         "APPROVAL GATE",
+         "PAYMENT"
         ],
         "text": [
          "Enforce high-impact actions in code with an approval gate.",
@@ -741,10 +753,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "EMPTY RESULT",
-         "ERROR"
+         "EMPTY SUCCESS",
+         "ERROR + CONTEXT"
         ],
         "text": [
          "A subagent that reports a timeout as an empty success corrupts the final answer.",
@@ -852,10 +864,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
-         "INSTRUCTIONS",
-         "UNTRUSTED TEXT"
+         "UNTRUSTED TEXT",
+         "DATA TAGS",
+         "MODEL"
         ],
         "text": [
          "Wrap untrusted content in tags and state that it is data.",
@@ -875,10 +888,10 @@
         ]
        },
        {
-        "scene": "split",
+        "scene": "versus",
         "labels": [
          "WRITER",
-         "REVIEWER"
+         "FRESH REVIEWER"
         ],
         "text": [
          "A model that reviews its own work in the same context keeps its blind spots.",
@@ -1016,11 +1029,11 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "branch",
         "labels": [
-         "RETRY LIMIT",
+         "RETRIES OUT",
          "FALLBACK",
-         "REVIEW"
+         "HUMAN REVIEW"
         ],
         "text": [
          "When retries run out, route to a fallback or human review.",
@@ -1028,11 +1041,12 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "branch",
         "labels": [
-         "NULLABLE",
-         "OTHER",
-         "DETAIL"
+         "SOURCE FIELD",
+         "VALUE",
+         "NULL",
+         "OTHER"
         ],
         "text": [
          "Required fields push the model to invent missing values.",
@@ -1424,10 +1438,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
-         "CLAUDE.MD",
-         "ENFORCEMENT"
+         "CLAUDE.MD GUIDES",
+         "HOOK ENFORCES"
         ],
         "text": [
          "CLAUDE.md guides behaviour but does not enforce it.",
@@ -1435,7 +1449,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "EXPLORE",
          "PLAN",
@@ -1566,10 +1580,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
+         "EDIT",
          "PRETOOLUSE HOOK",
-         "BLOCKED EDIT"
+         "FILE"
         ],
         "text": [
          "Hooks run your scripts on lifecycle events and can block actions.",
@@ -1588,10 +1603,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "versus",
         "labels": [
          "ALLOWED-TOOLS",
-         "FORK"
+         "CONTEXT: FORK"
         ],
         "text": [
          "Skill frontmatter sets behavior.",
@@ -1710,9 +1725,10 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "CI RUNNER",
+         "MINIMUM TOOLS",
          "REPOSITORY"
         ],
         "text": [
@@ -1721,7 +1737,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "GENERATE",
          "REVIEW",
@@ -1852,10 +1868,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "branch",
         "labels": [
-         "PREFIX CHANGE",
-         "CACHE MISS"
+         "PROMPT PREFIX",
+         "SAME: HIT",
+         "CHANGED: MISS"
         ],
         "text": [
          "Any byte change before the breakpoint invalidates the cache.",
@@ -1876,10 +1893,11 @@
         ]
        },
        {
-        "scene": "cache",
+        "scene": "layers",
         "labels": [
          "CASE FACTS",
-         "SUMMARY"
+         "SUMMARY",
+         "RECENT TURNS"
         ],
         "text": [
          "The /compact command summarizes old turns, so keep exact facts in a separate case-facts block.",
@@ -2012,10 +2030,11 @@
         ]
        },
        {
-        "scene": "split",
+        "scene": "flow",
         "labels": [
          "CLAIM",
-         "SOURCE"
+         "SOURCE",
+         "CITATION"
         ],
         "text": [
          "Synthesis keeps a claim-to-source mapping and shows conflicting sources side by side.",
@@ -2842,7 +2861,7 @@
       "domain": "All domains",
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "MOCK",
          "TAG MISSES",

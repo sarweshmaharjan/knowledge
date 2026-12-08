@@ -139,7 +139,7 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "MONTH"
         ],
@@ -204,10 +204,11 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "INCOME SHOCK",
-         "EMERGENCY FUND"
+         "EMERGENCY FUND",
+         "INVESTMENTS"
         ],
         "text": [
          "An emergency fund covers three to six months of essential expenses.",
@@ -269,7 +270,7 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "YEAR"
         ],
@@ -279,11 +280,11 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "growth",
         "labels": [
          "START",
-         "DOUBLE",
-         "DOUBLE AGAIN"
+         "2X",
+         "4X"
         ],
         "text": [
          "The rule of 72 estimates doubling time: 72 divided by the annual rate.",
@@ -348,7 +349,7 @@
         ]
        },
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "YEAR"
         ],
@@ -548,10 +549,11 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "LARGE LOSS",
-         "INSURANCE"
+         "INSURANCE",
+         "YOUR PLAN"
         ],
         "text": [
          "Insurance transfers large, unlikely losses.",
@@ -614,7 +616,7 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "MONTH"
         ],
@@ -688,9 +690,9 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "scale",
         "labels": [
-         "RATE",
+         "HIGH RATE",
          "BANK HEALTH"
         ],
         "text": [
@@ -763,7 +765,7 @@
         ]
        },
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "TRADE"
         ],
@@ -830,7 +832,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "growth",
         "labels": [
          "YEAR 1",
          "YEAR 3",
@@ -902,7 +904,7 @@
         ]
        },
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "MONTH"
         ],
@@ -1033,7 +1035,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "PEAK",
          "DRAWDOWN",
@@ -1088,9 +1090,10 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "EMOTION",
+         "WRITTEN RULE",
          "DECISION"
         ],
         "text": [
@@ -1098,7 +1101,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "RULE",
          "AUTOMATE",
@@ -1153,7 +1156,7 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "YEAR"
         ],
@@ -1226,10 +1229,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "MARKET CRASH",
-         "YOUR RULE"
+         "YOUR RULE",
+         "PORTFOLIO"
         ],
         "text": [
          "Write your crash behaviour before the crash.",
@@ -1290,7 +1294,7 @@
         ]
        },
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "YEAR"
         ],
@@ -1358,10 +1362,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "flow",
         "labels": [
          "CONVERSION",
-         "RECORDS"
+         "RECORDS",
+         "RATE + FEES"
         ],
         "text": [
          "Track conversion costs and limits, and keep records for tax."
@@ -1411,7 +1416,7 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "YEAR"
         ],
@@ -1619,7 +1624,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "RECEIPTS",
          "CALCULATE",
@@ -1726,7 +1731,7 @@
       "domain": "Financial literacy",
       "explain": [
        {
-        "scene": "states",
+        "scene": "layers",
         "labels": [
          "FUND PLAN",
          "SAVINGS RATE",

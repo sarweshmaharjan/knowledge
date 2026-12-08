@@ -112,7 +112,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "TODAY",
          "BETS",
@@ -123,10 +123,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
+         "IDEA",
          "STRATEGY",
-         "NON-GOALS"
+         "ROADMAP"
         ],
         "text": [
          "Strategy picks a few bets and names the work you reject.",
@@ -179,7 +180,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "RFC",
          "DECIDE",
@@ -241,7 +242,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "KICKOFF",
          "CHECKPOINT",
@@ -343,7 +344,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "SITUATION",
          "BEHAVIOUR",
@@ -405,7 +406,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "RISKIEST FIRST",
          "MILESTONE",
@@ -527,7 +528,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "MITIGATE",
          "UPDATE",
@@ -700,10 +701,11 @@
         ]
        },
        {
-        "scene": "lock",
+        "scene": "gate",
         "labels": [
          "REQUEST",
-         "NOT NOW"
+         "BACKLOG",
+         "TEAM"
         ],
         "text": [
          "Say \"not now, because\" with the trade-off.",
@@ -806,7 +808,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "coins",
+        "scene": "growth",
         "labels": [
          "MONTH"
         ],
@@ -870,7 +872,7 @@
         ]
        },
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "GOALS",
          "SPONSOR",
@@ -915,7 +917,7 @@
       "minutes": 90,
       "explain": [
        {
-        "scene": "states",
+        "scene": "sequence",
         "labels": [
          "SITUATION",
          "ACTION",

@@ -13,7 +13,7 @@ Checks (ERROR blocks the build, WARN is reported):
   STE        sentences <= 25 words; flags passive voice, future tense, idioms, vague words
   level      explanation uses at least one of the topic's terms (Lead Engineer precision)
   coverage   explanation and key points overlap (the explanation teaches the topic, not something else)
-  scenes     valid scene names; 2-4 labels, each <= 16 characters
+  scenes     valid v2 scene names, label count per scene, alternatives never drawn as a sequence, labels <= 16 chars
   quiz       4 choices max/2 min, answer index valid, explanation present
   links      https only; hand-picked links on an allowlist of domains (no random blogs)
   safety     no names from your private blocklist (blocklist.local.txt), no patient-data words
@@ -23,7 +23,19 @@ Checks (ERROR blocks the build, WARN is reported):
 
 import glob, json, os, random, re, sys, urllib.request
 
-SCENES = {"flow", "queue", "cache", "split", "layers", "lock", "coins", "states", "loop", "scale"}
+SCENES = {"flow", "sequence", "branch", "gate", "versus", "fanout", "surge", "dedupe", "loop", "layers",
+          "cache", "queue", "split", "growth", "scale"}
+# Label count per scene (min, max). growth takes one axis label or 2-5 bar labels.
+LABELS = {"flow": (3, 4), "sequence": (2, 5), "branch": (3, 5), "gate": (2, 3), "versus": (2, 2), "fanout": (3, 4),
+          "surge": (2, 2), "dedupe": (2, 2), "loop": (2, 4), "layers": (2, 4), "cache": (2, 3), "queue": (2, 4),
+          "split": (3, 3), "growth": (1, 5), "scale": (2, 2)}
+# Outcomes that exclude each other. Drawing them in order teaches the wrong model.
+ALTERNATIVES = [{"END_TURN", "TOOL_USE", "MAX_TOKENS", "STOP_SEQUENCE", "PAUSE_TURN", "REFUSAL"},
+                {"STANDARD", "IA", "GLACIER IR", "DEEP ARCHIVE", "INTELLIGENT-TIERING"},
+                {"BACKUP", "PILOT LIGHT", "WARM", "WARM STANDBY", "ACTIVE"},
+                {"RESUME", "FORK"}, {"TTL", "EVENT", "VERSIONED KEY"}]
+# Words a scene must never invent: they belong in labels, not in Swift.
+CHECK_WORDS = re.compile(r"\b(\w+) means\b.*\b(\w+) means\b", re.I)
 MAX_WORDS = 25
 # Client/employer-internal names to block are NOT kept in this file (it is public in the knowledge repo).
 # Put one regex per line in tools/plangen/blocklist.local.txt (gitignored) or point STUDYQUEST_BLOCKLIST at a file.
@@ -92,8 +104,14 @@ def check_topic(r, goal, t):
         if st.get("scene") not in SCENES:
             r.err(tid, f"step {i}: unknown scene '{st.get('scene')}'")
         labels = st.get("labels") or []
-        if labels and st.get("scene") != "coins" and not 2 <= len(labels) <= 4:
-            r.warn(tid, f"step {i}: {len(labels)} labels (want 2-4)")
+        lo, hi = LABELS.get(st.get("scene"), (2, 4))
+        if labels and not lo <= len(labels) <= hi:
+            r.err(tid, f"step {i}: {st.get('scene')} takes {lo}-{hi} labels, got {len(labels)}")
+        up = {l.upper() for l in labels or []}
+        if st.get("scene") in ("sequence", "loop", "layers") and any(len(up & alt) >= 2 for alt in ALTERNATIVES):
+            r.err(tid, f"step {i}: labels are alternatives, but '{st.get('scene')}' draws them in order; use branch")
+        if st.get("scene") in ("sequence", "loop") and CHECK_WORDS.search(" ".join(st.get("text") or [])):
+            r.warn(tid, f"step {i}: text defines alternatives ('X means... Y means'); consider branch or versus")
         for l in labels:
             if len(l) > 16:
                 r.warn(tid, f"step {i}: label '{l}' longer than 16 chars (crowds the scene)")
