@@ -54,7 +54,7 @@ IDIOMS = ["piece of cake", "at the end of the day", "low-hanging fruit", "move t
 VAGUE = [r"\bvery\b", r"\breally\b", r"\bbasically\b", r"\bsimply\b", r"\bjust\b", r"\bthings\b", r"\bstuff\b", r"\betc\b"]
 PASSIVE = re.compile(r"\b(is|are|was|were|be|been|being)\s+(\w+ed|built|done|made|sent|kept|held|given|taken|shown|written|run)\b", re.I)
 FUTURE = re.compile(r"\bwill\b", re.I)
-LINK_DOMAINS = ["docs.claude.com", "anthropic.com", "anthropic.skilljar.com", "modelcontextprotocol.io",
+LINK_DOMAINS = ["docs.claude.com", "aws.amazon.com/blogs/", "platform.claude.com", "code.claude.com", "youtube.com/watch?v=", "anthropic.com", "anthropic.skilljar.com", "modelcontextprotocol.io",
                 "docs.aws.amazon.com", "skillbuilder.aws", "genai.owasp.org", "c4model.com", "arc42.org",
                 "hellointerview.com", "ird.gov.np", "ssf.gov.np", "nepalstock.com", "sebon.gov.np", "nrb.org.np",
                 "google.com/search", "youtube.com/results"]

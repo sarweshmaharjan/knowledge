@@ -56,6 +56,21 @@
       "build": "Free: write a 30-line script (any language) with a fake model response JSON and a switch on stop_reason. No API key needed.",
       "learn": [
        {
+        "title": "Stop reasons and fallback",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "kind": "doc"
+       },
+       {
+        "title": "API usage primer for Claude",
+        "url": "https://platform.claude.com/docs/en/claude_api_primer",
+        "kind": "doc"
+       },
+       {
+        "title": "Batch processing (Message Batches API)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "kind": "doc"
+       },
+       {
         "title": "Claude API docs: Messages",
         "url": "https://docs.claude.com/en/api/messages"
        },
@@ -211,6 +226,21 @@
       "build": "Free: extend Monday's script with two fake tools and a loop that stops on end_turn or after 5 iterations.",
       "learn": [
        {
+        "title": "How tool use works (the agentic loop)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "kind": "doc"
+       },
+       {
+        "title": "How to implement tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use",
+        "kind": "doc"
+       },
+       {
+        "title": "Parallel tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "kind": "doc"
+       },
+       {
         "title": "Tool use overview",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
        },
@@ -353,6 +383,31 @@
       "learn": [
        {
         "title": "Agent SDK overview",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+        "kind": "doc"
+       },
+       {
+        "title": "How the agent loop works",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "kind": "doc"
+       },
+       {
+        "title": "Work with sessions (resume, fork)",
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "kind": "doc"
+       },
+       {
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Anthropic: Tips for building AI agents",
+        "url": "https://www.youtube.com/watch?v=LP5OCa20Zpg",
+        "kind": "video"
+       },
+       {
+        "title": "Agent SDK overview",
         "url": "https://docs.claude.com/en/api/agent-sdk/overview"
        },
        {
@@ -489,6 +544,26 @@
       ],
       "build": "Free: sketch (paper or Excalidraw) a multi-agent research system: orchestrator, 3 subagents, what each receives and returns.",
       "learn": [
+       {
+        "title": "Subagents in the SDK",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "kind": "doc"
+       },
+       {
+        "title": "Create custom subagents (Claude Code)",
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "kind": "doc"
+       },
+       {
+        "title": "Run agents in parallel",
+        "url": "https://code.claude.com/docs/en/agents",
+        "kind": "doc"
+       },
+       {
+        "title": "Anthropic: Building more effective AI agents",
+        "url": "https://www.youtube.com/watch?v=uhJJgc-0iTQ",
+        "kind": "video"
+       },
        {
         "title": "Anthropic engineering blog: building effective agents",
         "url": "https://www.anthropic.com/engineering"
@@ -643,6 +718,16 @@
       "build": "Free: write the escalation policy (one page) for a pharmacy-support style agent using made-up, generic data only.",
       "learn": [
        {
+        "title": "Intercept and control agent behaviour with hooks",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "kind": "doc"
+       },
+       {
+        "title": "How we built Claude Code auto mode",
+        "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+        "kind": "blog"
+       },
+       {
         "title": "Claude docs: guardrails and reducing hallucinations",
         "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
        },
@@ -789,6 +874,16 @@
       "build": "Free: rewrite one vague prompt you use at work (no client data) into a tagged prompt with 2 examples.",
       "learn": [
        {
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "API usage primer for Claude",
+        "url": "https://platform.claude.com/docs/en/claude_api_primer",
+        "kind": "doc"
+       },
+       {
         "title": "Prompt engineering overview",
         "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
        },
@@ -930,6 +1025,16 @@
       ],
       "build": "Free: write a validator for a 'medication order' JSON (fake data) and a retry function that feeds errors back.",
       "learn": [
+       {
+        "title": "Define tools (strict schemas, tool_choice)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "kind": "doc"
+       },
+       {
+        "title": "How to implement tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use",
+        "kind": "doc"
+       },
        {
         "title": "Structured outputs / tool use for JSON",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
@@ -1081,6 +1186,21 @@
       "build": "Free: write 3 tool definitions (JSON) for a ticketing system and have a friend or Claude critique the descriptions.",
       "learn": [
        {
+        "title": "Writing effective tools for agents",
+        "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Introducing advanced tool use",
+        "url": "https://www.anthropic.com/research/advanced-tool-use",
+        "kind": "blog"
+       },
+       {
+        "title": "Define tools",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "kind": "doc"
+       },
+       {
         "title": "Tool use: define tools",
         "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
        },
@@ -1222,6 +1342,16 @@
       "build": "Free: run an open-source MCP server locally (stdio) and connect it to Claude Code or Claude Desktop.",
       "learn": [
        {
+        "title": "Connect Claude Code to tools via MCP",
+        "url": "https://code.claude.com/docs/en/mcp",
+        "kind": "doc"
+       },
+       {
+        "title": "Code execution with MCP",
+        "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+        "kind": "blog"
+       },
+       {
         "title": "modelcontextprotocol.io",
         "url": "https://modelcontextprotocol.io"
        },
@@ -1358,6 +1488,11 @@
       ],
       "build": "Free: write a CLAUDE.md for your study-quest repo (build commands, style rules) and test it with Plan Mode.",
       "learn": [
+       {
+        "title": "Manage Claude's memory (CLAUDE.md, rules)",
+        "url": "https://code.claude.com/docs/en/memory",
+        "kind": "doc"
+       },
        {
         "title": "Claude Code memory",
         "url": "https://docs.claude.com/en/docs/claude-code/memory"
@@ -1505,6 +1640,26 @@
       "build": "Free: add a PreToolUse hook that blocks edits to a 'migrations/' folder in a toy repo.",
       "learn": [
        {
+        "title": "Agent Skills in Claude Code",
+        "url": "https://code.claude.com/docs/en/skills",
+        "kind": "doc"
+       },
+       {
+        "title": "Automate actions with hooks",
+        "url": "https://code.claude.com/docs/en/hooks-guide",
+        "kind": "doc"
+       },
+       {
+        "title": "Hooks reference",
+        "url": "https://code.claude.com/docs/en/hooks",
+        "kind": "doc"
+       },
+       {
+        "title": "Equipping agents with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "kind": "blog"
+       },
+       {
         "title": "Claude Code hooks",
         "url": "https://docs.claude.com/en/docs/claude-code/hooks"
        },
@@ -1639,6 +1794,16 @@
       ],
       "build": "Free: write a GitHub Actions YAML (don't run it) that reviews a PR diff with claude -p and posts a comment.",
       "learn": [
+       {
+        "title": "Beyond permission prompts: Claude Code sandboxing",
+        "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+        "kind": "blog"
+       },
+       {
+        "title": "Hooks reference",
+        "url": "https://code.claude.com/docs/en/hooks",
+        "kind": "doc"
+       },
        {
         "title": "Claude Code overview",
         "url": "https://docs.claude.com/en/docs/claude-code/overview"
@@ -1794,6 +1959,21 @@
       "learn": [
        {
         "title": "Prompt caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "kind": "doc"
+       },
+       {
+        "title": "Compaction at a token threshold",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+        "kind": "doc"
+       },
+       {
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "kind": "blog"
+       },
+       {
+        "title": "Prompt caching",
         "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
        },
        {
@@ -1931,6 +2111,16 @@
       ],
       "build": "Free: write 10 eval cases for your study app's explanation scorer (input, expected key points, pass rule).",
       "learn": [
+       {
+        "title": "The components of agent memory",
+        "url": "https://www.anthropic.com/research/components-of-agent-memory",
+        "kind": "blog"
+       },
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
        {
         "title": "Define success criteria and build evaluations",
         "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"

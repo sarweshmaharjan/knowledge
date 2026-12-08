@@ -118,6 +118,16 @@
       "build": "Free: build one feature of study-quest with Claude Code; write what you reviewed and what you changed.",
       "learn": [
        {
+        "title": "Harness design for long-running app development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "kind": "blog"
+       },
+       {
+        "title": "Anthropic: Tips for building AI agents",
+        "url": "https://www.youtube.com/watch?v=LP5OCa20Zpg",
+        "kind": "video"
+       },
+       {
         "title": "Videos: Agentic coding workflow explained",
         "url": "https://www.youtube.com/results?search_query=Agentic+coding+workflow+explained"
        }
@@ -193,6 +203,11 @@
       "build": "Free: 20-case eval for the app's explanation scorer.",
       "learn": [
        {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
+       {
         "title": "Videos: Evals for LLM features explained",
         "url": "https://www.youtube.com/results?search_query=Evals+for+LLM+features+explained"
        }
@@ -266,6 +281,11 @@
       ],
       "build": "Free: build a tiny RAG over your notes repo with a local embedding model.",
       "learn": [
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
        {
         "title": "Videos: RAG fundamentals explained",
         "url": "https://www.youtube.com/results?search_query=RAG+fundamentals+explained"
@@ -488,6 +508,11 @@
       "build": "Free: try to inject your own toy agent and write the fix.",
       "learn": [
        {
+        "title": "How we contain Claude across products",
+        "url": "https://www.anthropic.com/research/how-we-contain-claude",
+        "kind": "blog"
+       },
+       {
         "title": "OWASP Top 10 for LLM Applications",
         "url": "https://genai.owasp.org"
        },
@@ -566,6 +591,11 @@
       ],
       "build": "Free: design a router: which requests go to a small vs large model.",
       "learn": [
+       {
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "kind": "blog"
+       },
        {
         "title": "Videos: Cost and latency engineering for LLM apps explained",
         "url": "https://www.youtube.com/results?search_query=Cost+and+latency+engineering+for+LLM+apps+explained"

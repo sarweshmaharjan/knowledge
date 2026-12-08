@@ -1,7 +1,7 @@
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import re, urllib.parse
-import content_claude, content_aws, content_other, content_bonus, content_explain_le, content_exam, content_scenes
+import content_claude, content_aws, content_other, content_bonus, content_explain_le, content_exam, content_scenes, content_sources
 import copy, hashlib, random
 
 OUT = sys.argv[1]
@@ -192,7 +192,9 @@ for g in GOALS:
                 n = len(sentence.split())
                 assert n <= MAX_WORDS, f"{t['id']}: STE sentence too long ({n} words): {sentence}"
         have = {l.get("url") for l in t.get("learn") or []}
-        t["learn"] = (t.get("learn") or []) + [r for r in resources(g["id"], t) if r["url"] not in have]
+        picked = [s for s in content_sources.sources_for(g["id"], t) if s["url"] not in have]
+        have |= {s["url"] for s in picked}
+        t["learn"] = picked + (t.get("learn") or []) + [r for r in resources(g["id"], t) if r["url"] not in have]
 
 index = dict(schemaVersion=1, updated=datetime.date.today().isoformat(), startDate=START, hoursPerWeek=7, goals=[])
 total = 0
