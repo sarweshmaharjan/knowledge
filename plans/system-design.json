@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "system-design",
+ "castle": "harbor",
  "hero": "queen",
  "bonus": true,
  "title": "System Design",

@@ -6,6 +6,7 @@
  "goals": [
   {
    "id": "claude-ccar-f",
+   "castle": "crystal",
    "hero": "bishop",
    "bonus": false,
    "title": "Claude Certified Architect",
@@ -17,6 +18,7 @@
   },
   {
    "id": "aws-saa-c03",
+   "castle": "fortress",
    "hero": "knight",
    "bonus": false,
    "title": "AWS Solutions Architect Associate",
@@ -28,6 +30,7 @@
   },
   {
    "id": "future-proofing",
+   "castle": "observatory",
    "hero": "pawn",
    "bonus": false,
    "title": "Future-Proof Engineer",
@@ -39,6 +42,7 @@
   },
   {
    "id": "communication",
+   "castle": "palace",
    "hero": "bard",
    "bonus": false,
    "title": "Technical Communication",
@@ -50,6 +54,7 @@
   },
   {
    "id": "financial-literacy",
+   "castle": "treasury",
    "hero": "king",
    "bonus": false,
    "title": "Financial Literacy",
@@ -61,6 +66,7 @@
   },
   {
    "id": "system-design",
+   "castle": "harbor",
    "hero": "queen",
    "bonus": true,
    "title": "System Design",
@@ -72,6 +78,7 @@
   },
   {
    "id": "system-architecture",
+   "castle": "citadel",
    "hero": "rook",
    "bonus": true,
    "title": "System Architecture",
@@ -83,6 +90,7 @@
   },
   {
    "id": "lead-engineer",
+   "castle": "royal",
    "hero": "captain",
    "bonus": true,
    "title": "Lead Engineer Path",

@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "system-architecture",
+ "castle": "citadel",
  "hero": "rook",
  "bonus": true,
  "title": "System Architecture",

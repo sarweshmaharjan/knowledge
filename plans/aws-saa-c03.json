@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "aws-saa-c03",
+ "castle": "fortress",
  "hero": "knight",
  "bonus": false,
  "title": "AWS Solutions Architect Associate",

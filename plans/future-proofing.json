@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "future-proofing",
+ "castle": "observatory",
  "hero": "pawn",
  "bonus": false,
  "title": "Future-Proof Engineer",

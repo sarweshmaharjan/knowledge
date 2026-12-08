@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "financial-literacy",
+ "castle": "treasury",
  "hero": "king",
  "bonus": false,
  "title": "Financial Literacy",

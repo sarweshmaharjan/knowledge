@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "claude-ccar-f",
+ "castle": "crystal",
  "hero": "bishop",
  "bonus": false,
  "title": "Claude Certified Architect",

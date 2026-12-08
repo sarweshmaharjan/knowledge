@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "lead-engineer",
+ "castle": "royal",
  "hero": "captain",
  "bonus": true,
  "title": "Lead Engineer Path",

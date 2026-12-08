@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "communication",
+ "castle": "palace",
  "hero": "bard",
  "bonus": false,
  "title": "Technical Communication",
