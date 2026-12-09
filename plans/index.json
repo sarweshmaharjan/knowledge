@@ -111,6 +111,18 @@
    "icon": "cpu.fill",
    "file": "ai-native.json",
    "topics": 16
+  },
+  {
+   "id": "wealth-builder",
+   "castle": "mint",
+   "hero": "captain",
+   "bonus": true,
+   "title": "Wealth Builder",
+   "short": "WEALTH",
+   "color": "neonLime",
+   "icon": "chart.line.uptrend.xyaxis",
+   "file": "wealth-builder.json",
+   "topics": 16
   }
  ]
 }

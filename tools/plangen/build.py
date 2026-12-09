@@ -2,7 +2,7 @@ import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import re, urllib.parse
 import content_claude, content_aws, content_other, content_bonus, content_explain_le, content_exam, content_scenes, content_sources
-import content_ai_native
+import content_ai_native, content_wealth
 import copy, hashlib, random
 
 OUT = sys.argv[1]
@@ -63,6 +63,14 @@ GOALS = [
              "Researched December 2026. Numbers come from named studies; check each source for updates.",
              "Keep names and client details out of every exercise."],
       sources=[], items=content_ai_native.AI_NATIVE),
+ dict(id="wealth-builder", castle="mint", hero="captain", bonus=True, title="Wealth Builder", short="WEALTH", color="neonLime", icon="chart.line.uptrend.xyaxis",
+      deadline=dict(week=4, label="Bonus line: 16 quests on growing income and wealth in Nepal"),
+      done=["16 quests cleared", "5-year wealth plan written (numbers kept private)"],
+      notes=["Bonus quests are not on the calendar. Play them in order on long days. Missing them never hurts your party.",
+             "Pairs with the Financial Literacy line: that line teaches the basics, this one grows income and wealth.",
+             "Educational, not financial advice. Rates and rules change every fiscal year: confirm on IRD, NRB and SEBON.",
+             "Researched December 2026 (Budget 2083/84). Keep your real numbers in your own notes, not in this app."],
+      sources=[content_other.IRD, content_other.SEBON], items=content_wealth.WEALTH),
 ]
 
 SCENES = {"flow", "sequence", "branch", "gate", "versus", "fanout", "surge", "dedupe", "loop", "layers",
@@ -78,6 +86,7 @@ def parse_step(raw):
     return dict(scene=scene, labels=[l.strip() for l in labels.split(",")] if labels else None, text=sentences)
 
 content_explain_le.R.update(content_ai_native.EXPLAIN)
+content_explain_le.R.update(content_wealth.EXPLAIN)
 EXPLAIN = {tid: [parse_step(r) for r in raws] for tid, raws in content_explain_le.R.items()}
 MAX_WORDS = 25  # ASD-STE100 limit for descriptive sentences
 

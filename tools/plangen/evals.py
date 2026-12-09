@@ -62,7 +62,11 @@ LINK_DOMAINS = ["docs.claude.com", "aws.amazon.com/blogs/", "platform.claude.com
                 "metr.org", "dora.dev", "stackoverflow.blog", "arxiv.org", "claude.com/", "github.blog", "addyosmani.com",
                 "oreilly.com/radar", "martinfowler.com", "docs.temporal.io", "workos.com/blog", "aaif.io", "vercel.com/i/",
                 "infoworld.com", "sitepoint.com", "dzone.com", "venturebeat.com", "digital-strategy.ec.europa.eu",
-                "softwareimprovementgroup.com", "cov.com", "thenewstack.io", "leaddev.com", "pragmaticengineer.com", "cio.com"]
+                "softwareimprovementgroup.com", "cov.com", "thenewstack.io", "leaddev.com", "pragmaticengineer.com", "cio.com",
+                # Wealth Builder line (Dec 2026): Nepal regulators, budget briefs, financial press, negotiation research
+                "nrb.org.np", "myrepublica.nagariknetwork.com", "thehimalayantimes.com", "sharesansar.com", "nepalsaas.com",
+                "kharchapatra.com", "nbsm.com.np", "ekantipur.com", "pioneerlaw.com", "kathmandupost.com", "b360nepal.com",
+                "mondaq.com", "anderson-review.ucla.edu", "pon.harvard.edu", "builtin.com"]
 TEMPLATE_KINDS = {"lab", "review", "exam"}
 
 
