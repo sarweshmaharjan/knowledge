@@ -57,7 +57,12 @@ FUTURE = re.compile(r"\bwill\b", re.I)
 LINK_DOMAINS = ["docs.claude.com", "aws.amazon.com/blogs/", "platform.claude.com", "code.claude.com", "youtube.com/watch?v=", "anthropic.com", "anthropic.skilljar.com", "modelcontextprotocol.io",
                 "docs.aws.amazon.com", "skillbuilder.aws", "genai.owasp.org", "c4model.com", "arc42.org",
                 "hellointerview.com", "ird.gov.np", "ssf.gov.np", "nepalstock.com", "sebon.gov.np", "nrb.org.np",
-                "google.com/search", "youtube.com/results"]
+                "google.com/search", "youtube.com/results",
+                # AI-native line (Dec 2026): research, standards bodies and engineering publications
+                "metr.org", "dora.dev", "stackoverflow.blog", "arxiv.org", "claude.com/", "github.blog", "addyosmani.com",
+                "oreilly.com/radar", "martinfowler.com", "docs.temporal.io", "workos.com/blog", "aaif.io", "vercel.com/i/",
+                "infoworld.com", "sitepoint.com", "dzone.com", "venturebeat.com", "digital-strategy.ec.europa.eu",
+                "softwareimprovementgroup.com", "cov.com", "thenewstack.io", "leaddev.com", "pragmaticengineer.com", "cio.com"]
 TEMPLATE_KINDS = {"lab", "review", "exam"}
 
 

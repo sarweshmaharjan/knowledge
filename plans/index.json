@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "startDate": "2026-12-14",
  "hoursPerWeek": 7,
  "goals": [
@@ -98,6 +98,18 @@
    "color": "neonYellow",
    "icon": "person.3.sequence.fill",
    "file": "lead-engineer.json",
+   "topics": 16
+  },
+  {
+   "id": "ai-native",
+   "castle": "nexus",
+   "hero": "captain",
+   "bonus": true,
+   "title": "AI-Native Engineer",
+   "short": "AI-NATIVE",
+   "color": "neonBlue",
+   "icon": "cpu.fill",
+   "file": "ai-native.json",
    "topics": 16
   }
  ]
