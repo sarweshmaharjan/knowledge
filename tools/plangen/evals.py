@@ -18,6 +18,9 @@ Checks (ERROR blocks the build, WARN is reported):
   links      https only; hand-picked links on an allowlist of domains (no random blogs)
   safety     no names from your private blocklist (blocklist.local.txt), no patient-data words, in the plans
              AND in the repo's own docs and code (README, CLAUDE.md, tools, Swift), since both repos are public
+  secrets    no API keys, tokens or private keys in any text file of the repo (always on, CI included)
+
+  python3 tools/plangen/evals.py --repo-only    # just the repo scan (names + secrets): the pre-commit hook runs this
   exam       certification lines: every exam-guide objective in blueprint.py is taught by a learn quest,
              every learn quest has written questions, practice/mock quests are filled, answer slots are not biased
 """
@@ -189,15 +192,27 @@ def check_topic(r, goal, t):
             r.err(tid, f"patient-data word matched /{pat}/")
 
 
-REPO_EXTS = {".md", ".py", ".swift", ".json", ".yml", ".txt", ".plist"}
+REPO_EXTS = {".md", ".py", ".swift", ".json", ".yml", ".yaml", ".txt", ".plist", ".xcprivacy", ".entitlements",
+             ".pbxproj", ".sh", ".env", ".cfg", ".toml", ".ini", ""}
+# Credentials that must never be committed. Patterns match the real formats, not the words "API key".
+SECRETS = {
+    "Anthropic API key": r"sk-ant-[A-Za-z0-9_\-]{20,}",
+    "OpenAI API key": r"\bsk-(?:proj-)?[A-Za-z0-9]{32,}",
+    "AWS access key id": r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b",
+    "AWS secret key": r"(?i)aws_secret_access_key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{40}",
+    "GitHub token": r"\b(?:ghp|gho|ghs|ghr|ghu)_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{40,}",
+    # Split so this file never contains a key header itself. Covers PEM, OpenSSH and Apple .p8 keys.
+    "private key": "-----" + r"BEGIN (?:RSA |EC |OPENSSH |DSA |PGP |ENCRYPTED )?PRIVATE" + " KEY-----",
+    "Slack token": r"\bxox[baprs]-[A-Za-z0-9-]{10,}",
+    "Google API key": r"\bAIza[0-9A-Za-z_\-]{35}\b",
+    "JWT": r"\beyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}",
+}
 SKIP_DIRS = {".git", "__pycache__", "DerivedData", "build", "xcuserdata", "Assets.xcassets"}
 
 
 def check_repo_names(r):
-    """Blocklisted names anywhere in the repo's text files (docs, tools, app code), not only in plans.
-    Runs only where blocklist.local.txt exists (your Mac), so the names never leave it."""
-    if not BANNED_NAMES:
-        return
+    """Secrets (always) and blocklisted names (where blocklist.local.txt exists: your Mac, so the names
+    never leave it) anywhere in the repo's text files: docs, tools, app code, not only in plans."""
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     me = os.path.abspath(os.environ.get("STUDYQUEST_BLOCKLIST") or os.path.join(os.path.dirname(__file__), "blocklist.local.txt"))
     for d, dirs, files in os.walk(root):
@@ -210,9 +225,14 @@ def check_repo_names(r):
                 text = open(path, encoding="utf-8", errors="ignore").read().lower()
             except OSError:
                 continue
+            rel = os.path.relpath(path, root)
             for pat in BANNED_NAMES:
                 if re.search(pat, text):
-                    r.err(os.path.relpath(path, root), f"client/employer-internal name matched /{pat}/")
+                    r.err(rel, f"client/employer-internal name matched /{pat}/")
+            raw = open(path, encoding="utf-8", errors="ignore").read()
+            for what, pat in SECRETS.items():
+                if re.search(pat, raw):
+                    r.err(rel, f"looks like a committed secret ({what}). Remove it and rotate the key.")
 
 
 def check_schedule(r, plans):
@@ -339,6 +359,13 @@ def llm_eval(r, plans, n):
 
 def main():
     args = sys.argv[1:]
+    if "--repo-only" in args:
+        r = Report()
+        check_repo_names(r)
+        for line in r.errors:
+            print(line)
+        print(f"REPO SCAN: {len(r.errors)} errors")
+        sys.exit(1 if r.errors else 0)
     folder = args[0] if args and not args[0].startswith("--") else "StudyQuest/Resources/Plans"
     plans = []
     for f in sorted(glob.glob(os.path.join(folder, "*.json"))):

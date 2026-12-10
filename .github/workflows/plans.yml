@@ -1,15 +1,28 @@
 name: plans
 on:
   push:
-    paths: ["plans/**", "tools/plangen/**", ".github/workflows/plans.yml"]
+    paths: ["plans/**", "tools/**", ".github/**", "README.md"]
   pull_request:
   workflow_dispatch:
+
+# Least privilege: this job only reads the repo. Pull requests from forks get no secrets either way.
+permissions:
+  contents: read
+
+concurrency:
+  group: plans-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   evals:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Actions are pinned to full commit SHAs (a moved tag cannot change what runs). Dependabot bumps them.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: Rebuild plans (fails on eval errors)
@@ -20,5 +33,5 @@ jobs:
             n=$(basename "$f"); [ "$n" = index.json ] && continue
             cmp -s "$f" "plans/$n" || { echo "plans/$n is stale: run python3 tools/plangen/build.py plans"; exit 1; }
           done
-      - name: Evals + link check
+      - name: Evals + secret scan + link check
         run: python3 tools/plangen/evals.py plans --online
