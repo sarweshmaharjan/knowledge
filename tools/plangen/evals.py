@@ -16,7 +16,8 @@ Checks (ERROR blocks the build, WARN is reported):
   scenes     valid v2 scene names, label count per scene, alternatives never drawn as a sequence, labels <= 16 chars
   quiz       4 choices max/2 min, answer index valid, explanation present
   links      https only; hand-picked links on an allowlist of domains (no random blogs)
-  safety     no names from your private blocklist (blocklist.local.txt), no patient-data words
+  safety     no names from your private blocklist (blocklist.local.txt), no patient-data words, in the plans
+             AND in the repo's own docs and code (README, CLAUDE.md, tools, Swift), since both repos are public
   exam       certification lines: every exam-guide objective in blueprint.py is taught by a learn quest,
              every learn quest has written questions, practice/mock quests are filled, answer slots are not biased
 """
@@ -64,7 +65,7 @@ LINK_DOMAINS = ["docs.claude.com", "aws.amazon.com/blogs/", "platform.claude.com
                 "infoworld.com", "sitepoint.com", "dzone.com", "venturebeat.com", "digital-strategy.ec.europa.eu",
                 "softwareimprovementgroup.com", "cov.com", "thenewstack.io", "leaddev.com", "pragmaticengineer.com", "cio.com",
                 # Wealth Builder line (Dec 2026): Nepal regulators, budget briefs, financial press, negotiation research
-                "nrb.org.np", "myrepublica.nagariknetwork.com", "thehimalayantimes.com", "sharesansar.com", "nepalsaas.com",
+                "myrepublica.nagariknetwork.com", "thehimalayantimes.com", "sharesansar.com", "nepalsaas.com",
                 "kharchapatra.com", "nbsm.com.np", "ekantipur.com", "pioneerlaw.com", "kathmandupost.com", "b360nepal.com",
                 "mondaq.com", "anderson-review.ucla.edu", "pon.harvard.edu", "builtin.com"]
 TEMPLATE_KINDS = {"lab", "review", "exam"}
@@ -186,6 +187,32 @@ def check_topic(r, goal, t):
     for pat in PATIENT_WORDS:
         if re.search(pat, blob):
             r.err(tid, f"patient-data word matched /{pat}/")
+
+
+REPO_EXTS = {".md", ".py", ".swift", ".json", ".yml", ".txt", ".plist"}
+SKIP_DIRS = {".git", "__pycache__", "DerivedData", "build", "xcuserdata", "Assets.xcassets"}
+
+
+def check_repo_names(r):
+    """Blocklisted names anywhere in the repo's text files (docs, tools, app code), not only in plans.
+    Runs only where blocklist.local.txt exists (your Mac), so the names never leave it."""
+    if not BANNED_NAMES:
+        return
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    me = os.path.abspath(os.environ.get("STUDYQUEST_BLOCKLIST") or os.path.join(os.path.dirname(__file__), "blocklist.local.txt"))
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        for fn in files:
+            path = os.path.join(d, fn)
+            if os.path.splitext(fn)[1] not in REPO_EXTS or os.path.abspath(path) == me:
+                continue
+            try:
+                text = open(path, encoding="utf-8", errors="ignore").read().lower()
+            except OSError:
+                continue
+            for pat in BANNED_NAMES:
+                if re.search(pat, text):
+                    r.err(os.path.relpath(path, root), f"client/employer-internal name matched /{pat}/")
 
 
 def check_schedule(r, plans):
@@ -319,6 +346,7 @@ def main():
             continue
         plans.append(json.load(open(f)))
     r = Report()
+    check_repo_names(r)
     check_schedule(r, plans)
     check_exam(r, plans)
     for g in plans:
